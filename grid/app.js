@@ -206,7 +206,7 @@
     if (CFG.SHOW_PUBLIC_COUNT && ENDPOINT) {
       fetch(ENDPOINT + "?action=stats", { method: "GET" })
         .then((r) => r.json())
-        .then((d) => { if (d && d.ok && d.responses > 0) { const el = $("#publicCount"); el.dataset.n = d.responses; el.textContent = t("publicCount", { n: d.responses.toLocaleString() }); el.hidden = false; } })
+        .then((d) => { if (d && d.ok && d.grid_responses > 0) { const el = $("#publicCount"); el.dataset.n = d.grid_responses; el.textContent = t("publicCount", { n: d.grid_responses.toLocaleString() }); el.hidden = false; } })
         .catch(() => {});
     }
   }
@@ -483,7 +483,7 @@
   function buildPayload() {
     const p = S.profile;
     return {
-      action: "submit",
+      action: "grid_submit",
       submission_id: uuid(),
       form_version: CFG.FORM_VERSION || "",
       set_version: TAB.SET_VERSION || "",

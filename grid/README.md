@@ -2,14 +2,14 @@
 
 Live at `https://salimoyinlola.com/grid/` once pushed. It's a static page with no build step, set up the same way as the Taboo form in `../taboo/`. People describe their culture once, then go through a list of taboos and answer **Yes / No / Not sure** for each one.
 
-Answers are stored in a **private GitHub repository** (suggested name `salimcodes/AfriTabooGrid`) through its own Google Apps Script relay:
+Answers go to the **same private repository as the Taboo form** ([`salimcodes/AfriTabooBench`](https://github.com/salimcodes/AfriTabooBench)) through the **same Apps Script relay** (`../taboo/backend/Code.gs`). They are kept in their own `grid/` folder there:
 
 ```
-participant's browser ──POST──▶ Apps Script (holds the GitHub token) ──commit──▶ private repo AfriTabooGrid
-                                                                                  └─ GitHub Action rebuilds exports/*.csv
+participant's browser ──POST──▶ Apps Script relay (shared with /taboo/) ──commit──▶ AfriTabooBench/grid/submissions/
+                                                                                     └─ GitHub Action rebuilds grid/exports/*.csv
 ```
 
-Keep it separate from `AfriTabooBench` and from this website repo. This repo is public, and participants' ethnicity and religion must not end up here.
+Nothing is stored in this website repo. It is public, and participants' ethnicity and religion must not end up here.
 
 ## Files
 
@@ -18,13 +18,13 @@ Keep it separate from `AfriTabooBench` and from this website repo. This repo is 
 | `index.html` | The page: welcome and consent → your culture → the grid → thank-you |
 | `app.js` | Logic: profile, grid, rounds, autosave, submission queue |
 | `taboos.js` | **The taboos to show.** Empty for now; see "Adding taboos" below |
-| `config.js` | Backend URL, contact email, form version, round size |
+| `config.js` | Backend URL (the same as the Taboo form's), contact email, form version, round size |
 | `data.js` | Countries, ethnic-group and language suggestions, religions (copied from `../taboo/data.js`) |
 | `i18n.js` | Interface text in English and French |
 | `i18n-ar.js` | Interface text in Arabic (the page switches to right-to-left) |
 | `styles.css` | Taboo form styles plus the grid styles at the end |
-| `backend/Code.gs` | Apps Script relay: validates each submission and commits it to the private repo |
-| `backend/data-repo/` | Starter files to copy into the private data repo (exports builder and workflow) |
+
+The backend lives with the Taboo form: `../taboo/backend/Code.gs` (the relay, which handles both forms) and `../taboo/backend/data-repo/` (including `scripts/build_grid_exports.py`).
 
 ## Adding taboos
 
@@ -57,14 +57,29 @@ Until there are items, the grid step says "No taboos to show yet". Participants 
 
 Recruitment links work the same way: `?ref=CODE` tags submissions and `?lang=fr` / `?lang=ar` picks the language.
 
-## Setup (about 10 minutes, same steps as the Taboo form)
+## Setup (about 5 minutes: no new repo, token, or deployment)
 
-1. **Private data repo.** Create a private repo `salimcodes/AfriTabooGrid`. Copy in the contents of `backend/data-repo/` (including `.github/`) and an empty `submissions/` folder (add a `.gitkeep`).
-2. **Token.** GitHub → Settings → Developer settings → Fine-grained tokens. Give it access to **only** `AfriTabooGrid`, with **Contents: Read and write**, and an expiry date after data collection ends.
-3. **Relay.** At [script.google.com](https://script.google.com) create a **new** project (don't reuse the Taboo one) and paste in `backend/Code.gs`. Under Project Settings → Script properties, set `GITHUB_TOKEN` and `GITHUB_REPO` = `salimcodes/AfriTabooGrid`. Run `testGitHub` and confirm the log says both "Read OK" and "Write OK". Then Deploy → New deployment → Web app, with *Execute as: Me* and *Who has access: Anyone*, and copy the `/exec` URL.
-4. **Connect.** Paste the URL into `config.js` → `ENDPOINT` and push. Submit one test round, check that `submissions/AT-…/….json` appears and `exports/` rebuilds, then delete the test folder.
+`config.js` already points at the Taboo form's relay. That relay only accepts Grid answers once it is running the updated code:
 
-Until `ENDPOINT` is set, the page runs in **local test mode**: answers stay in the browser and can be downloaded as JSON.
+1. **Update the relay.** Open the existing AfriTaboo project at [script.google.com](https://script.google.com) and replace its code with the current `../taboo/backend/Code.gs`. Then **Deploy → Manage deployments → Edit → Version: New version → Deploy**. This keeps the same `/exec` URL, so the Taboo form carries on working. Its Script properties (token, repo) stay as they are.
+2. **Update the data repo.** Copy `../taboo/backend/data-repo/scripts/build_grid_exports.py` and the updated `../taboo/backend/data-repo/.github/workflows/build-exports.yml` into `AfriTabooBench`, and push.
+3. **Test.** Push this site, submit one round on `/grid/`, and check that `grid/submissions/AT-…/….json` appears in `AfriTabooBench`, then `grid/exports/` about a minute later. Delete the test folder afterwards.
+
+Until step 1 is done, Grid submissions are refused and stay queued on the participant's device, which retries them later. To try the page without sending anything, set `ENDPOINT: ""` (local test mode: answers stay in the browser and can be downloaded as JSON).
+
+## What lands in the data repo
+
+```
+grid/submissions/<participant-id>/<submission-id>.json   one file per round, never overwritten
+grid/exports/responses.csv         one row per answer, participant attributes attached (is_latest marks the answer that counts)
+grid/exports/taboo_summary.csv     per taboo: yes / no / not sure, share of "yes" among yes+no, number of countries
+grid/exports/taboo_by_country.csv  the same, split by country
+grid/exports/participants.csv      one row per participant
+grid/exports/submissions.csv       audit log and feedback
+grid/exports/SUMMARY.md            headline counts and the least-answered taboos
+```
+
+Participant IDs are shared with the Taboo form, so `grid/exports/*.csv` joins to `exports/*.csv` on `user_id`. To withdraw someone, delete `grid/submissions/<their ID>/` as well as `submissions/<their ID>/`.
 
 ## What each submission contains
 
@@ -77,7 +92,7 @@ Until `ENDPOINT` is set, the page runs in **local test mode**: answers stay in t
 ## Before launch
 
 - [ ] Add the taboos to `taboos.js` (with French and Arabic where possible) and set `SET_VERSION`.
-- [ ] Create the private repo, token and relay (above), set `ENDPOINT`, and send a test round.
+- [ ] Update the relay and the data repo (above), and send a test round.
 - [ ] Add `CONTACT_EMAIL` in `config.js`.
 - [ ] Have native speakers review the French (`i18n.js`) and Arabic (`i18n-ar.js`) text.
 - [ ] Pilot with a few people, then bump `FORM_VERSION` if you change any questions.

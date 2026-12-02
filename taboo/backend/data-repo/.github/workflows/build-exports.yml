@@ -1,10 +1,10 @@
 name: Build exports
 
-# Rebuilds exports/*.csv and exports/SUMMARY.md whenever a submission lands.
+# Rebuilds exports/ (Taboo form) and grid/exports/ (Grid form) whenever a submission lands.
 on:
   push:
     branches: [main]
-    paths: ["submissions/**", "literature/**", "scripts/**"]
+    paths: ["submissions/**", "grid/submissions/**", "literature/**", "scripts/**"]
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,8 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             python scripts/build_exports.py
-            git add exports
+            python scripts/build_grid_exports.py
+            git add exports grid/exports
             if git diff --cached --quiet; then echo "Exports up to date"; exit 0; fi
             git commit -q -m "Rebuild exports"
             git push origin HEAD:main && exit 0

@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Rebuild analysis-ready exports from submissions/<user_id>/<submission_id>.json (AfriTaboo Grid).
+"""Rebuild the Grid form exports from grid/submissions/<user_id>/<submission_id>.json.
 
-Writes:
-  exports/responses.csv         one row per answer (taboo x participant), participant attributes attached
-  exports/taboo_summary.csv     one row per taboo: yes / no / not-sure counts and share of "yes"
-  exports/taboo_by_country.csv  one row per taboo x country
-  exports/participants.csv      one row per participant (latest profile + counts)
-  exports/submissions.csv       one row per submission (audit log, feedback)
-  exports/SUMMARY.md            headline counts
+The Grid form ("is this a taboo in your culture?", salimoyinlola.com/grid) shares this repo with
+the Taboo form but keeps its files under grid/. Writes:
+  grid/exports/responses.csv         one row per answer (taboo x participant), participant attributes attached
+  grid/exports/taboo_summary.csv     one row per taboo: yes / no / not-sure counts and share of "yes"
+  grid/exports/taboo_by_country.csv  one row per taboo x country
+  grid/exports/participants.csv      one row per participant (latest profile + counts)
+  grid/exports/submissions.csv       one row per submission (audit log, feedback)
+  grid/exports/SUMMARY.md            headline counts
 
 If a participant answers the same taboo more than once (e.g. a retry with a new device),
 only their latest answer counts in the summaries; responses.csv keeps every row and marks
 the one that counts with is_latest = 1.
 
-Standard library only. Run from the repo root:  python scripts/build_exports.py
+Standard library only. Run from the repo root:  python scripts/build_grid_exports.py
 """
 import csv
 import json
@@ -22,8 +23,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SUB = ROOT / "submissions"
-OUT = ROOT / "exports"
+SUB = ROOT / "grid" / "submissions"
+OUT = ROOT / "grid" / "exports"
 ANSWERS = ["yes", "no", "unsure"]
 
 P_FIELDS = ["country", "country_other", "years_in_country", "ethnic_groups", "ethnic_prefer_not", "languages",
@@ -69,7 +70,7 @@ def counts_row(c):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     records = load()
 
     # Latest answer per (participant, taboo); records are sorted oldest first.

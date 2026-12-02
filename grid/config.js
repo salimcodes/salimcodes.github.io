@@ -1,14 +1,14 @@
 /*
  * AfriTaboo Grid configuration
  * ----------------------------
- * ENDPOINT: paste the Google Apps Script "Web app" URL here after deploying
- *           backend/Code.gs (see README.md). Leave empty to run in
- *           "local test mode": answers are kept on the device and can be
- *           downloaded as JSON, nothing is sent anywhere.
- *           This must be the GRID deployment, not the one in ../taboo/config.js.
+ * ENDPOINT: the same Apps Script relay as the Taboo form (../taboo/config.js).
+ *           It saves Grid answers to the same private repo, under grid/submissions/.
+ *           The relay must be running the current ../taboo/backend/Code.gs, which
+ *           understands Grid submissions (see README.md).
+ *           Leave empty to run in "local test mode": answers stay on the device.
  */
 window.AFRITABOO_GRID_CONFIG = {
-  ENDPOINT: "",
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbxm6VntiogWBRUg3Xfz_T44ZgSlnVmnszCuO-qJ-8ninJJlqRdWrMk9PvzhGHTB0Mv-/exec",
 
   // Shown in the study information. Leave empty to hide the contact line.
   CONTACT_EMAIL: "",

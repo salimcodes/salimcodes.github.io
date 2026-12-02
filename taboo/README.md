@@ -1,6 +1,6 @@
 # AfriTaboo: Phase 1 (Elicitation) form
 
-Live at `https://salimoyinlola.com/taboo/` once pushed. It's a static page with no build step. Responses are stored in a **private GitHub repository** (`salimcodes/AfriTabooBench`) through a small Google Apps Script relay.
+Live at `https://salimoyinlola.com/taboo/` once pushed. It's a static page with no build step. Responses are stored in a **private GitHub repository** (`salimcodes/AfriTabooBench`) through a small Google Apps Script relay. The Grid form (`../grid/`) uses the same relay and repo.
 
 ```
 participant's browser ──POST──▶ Apps Script (holds the GitHub token) ──commit──▶ private repo AfriTabooBench
@@ -19,7 +19,7 @@ The data repo is separate on purpose. This website repo is public, so anything c
 | `i18n.js` | All interface text in English and French |
 | `i18n-ar.js` | All interface text in Arabic (the page switches to right-to-left) |
 | `config.js` | **The only front-end file you need to edit**: backend URL, contact email, form version |
-| `backend/Code.gs` | Apps Script relay: validates each submission and commits it to the private repo |
+| `backend/Code.gs` | Apps Script relay: validates each submission and commits it to the private repo. It also serves the Grid form (`/grid/`), whose answers go to `grid/submissions/` in the same repo |
 | `backend/data-repo/` | Starter files to copy into the private data repo (exports builder and workflow) |
 
 ## Setup (about 10 minutes)
