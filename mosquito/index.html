@@ -35,7 +35,7 @@
   ║        H play / stop the synthesized mosquito hum                    ║
   ║                                                                      ║
   ║  Speaker notes: <aside class="notes">…</aside> inside a slide.       ║
-  ║  RESULTS + CONCLUSION are placeholders near the end: fill them in.   ║
+  ║  Results: final-context/HUMBUG_PRESENTATION.md (77 evaluations).    ║
   ╚══════════════════════════════════════════════════════════════════════╝
 -->
 <style>
@@ -58,18 +58,18 @@ html,body{height:100%;background:#000;color:var(--ink);overflow:hidden;font-fami
 @keyframes slidein{from{opacity:0}to{opacity:1}}
 .notes{display:none}
 
-.kicker{font-family:var(--mono);font-size:26px;letter-spacing:.18em;text-transform:uppercase;color:var(--hum)}
+.kicker{font-family:var(--mono);font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:var(--hum)}
 h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:.92}
 h1{font-size:200px}
 h2{font-size:112px}
-h3{font-size:64px}
-.sub{font-size:44px;color:var(--mute);font-weight:400;letter-spacing:-.01em}
+h3{font-size:74px}
+.sub{font-size:48px;color:var(--mute);font-weight:400;letter-spacing:-.01em}
 .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
-.cite{font-family:var(--mono);font-size:19px;color:var(--mute);letter-spacing:.04em}
+.cite{font-family:var(--mono);font-size:24px;color:var(--mute);letter-spacing:.04em}
 .mono{font-family:var(--mono)}
 .blood{color:var(--blood)} .hum{color:var(--hum)} .mint{color:var(--mint)} .night{color:var(--night)} .violet{color:var(--violet)} .mute{color:var(--mute)}
 .chips{display:flex;gap:16px;flex-wrap:wrap}
-.chip{font-family:var(--mono);font-size:26px;padding:12px 22px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);background:rgba(10,10,16,.65);backdrop-filter:blur(6px);white-space:nowrap}
+.chip{font-family:var(--mono);font-size:30px;padding:13px 26px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);background:rgba(10,10,16,.65);backdrop-filter:blur(6px);white-space:nowrap}
 .chip b{color:var(--hum);font-weight:600}
 .chip.ok{border-color:rgba(94,242,176,.5)} .chip.ok b{color:var(--mint)}
 .chip.bad{border-color:rgba(255,74,61,.5)} .chip.bad b{color:var(--blood)}
@@ -80,8 +80,8 @@ h3{font-size:64px}
 .abs{position:absolute}
 .big{font-size:260px;font-weight:800;letter-spacing:-.06em;line-height:.85}
 .huge{font-size:400px;font-weight:800;letter-spacing:-.07em;line-height:.8}
-.label{font-family:var(--mono);font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.tag{display:inline-block;font-family:var(--mono);font-size:18px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:rgba(255,207,74,.12);color:var(--hum)}
+.label{font-family:var(--mono);font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tag{display:inline-block;font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:rgba(255,207,74,.12);color:var(--hum)}
 .paper{background:#fff;border-radius:26px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .paper img{display:block;width:100%;height:auto}
 
@@ -118,7 +118,7 @@ h3{font-size:64px}
 .mozzie{position:absolute;left:0;top:0;width:120px;height:72px;will-change:transform;filter:drop-shadow(0 0 12px rgba(255,207,74,.35))}
 .mozzie .wing{transform-origin:46px 30px;animation:flap .035s linear infinite alternate}
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
-.hum-btn{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:24px;padding:14px 26px;border-radius:999px;border:1.5px solid rgba(255,207,74,.5);background:rgba(255,207,74,.08);color:var(--hum);transition:background .2s}
+.hum-btn{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:28px;padding:15px 28px;border-radius:999px;border:1.5px solid rgba(255,207,74,.5);background:rgba(255,207,74,.08);color:var(--hum);transition:background .2s}
 .hum-btn:hover{background:rgba(255,207,74,.2)}
 .hum-btn .dot{width:14px;height:14px;border-radius:50%;background:var(--hum)}
 body.humming .hum-btn .dot{animation:pulse .3s infinite}
@@ -140,7 +140,7 @@ body.humming .hum-btn .dot{animation:pulse .3s infinite}
 .shade-l{position:absolute;inset:0;background:linear-gradient(to right,rgba(6,6,11,.95) 0%,rgba(6,6,11,.6) 40%,transparent 70%)}
 .shade-all{position:absolute;inset:0;background:rgba(6,6,11,.72)}
 .cap{position:absolute;left:120px;right:120px;bottom:90px;display:flex;flex-direction:column;gap:22px}
-.credit{position:absolute;right:20px;bottom:14px;font-family:var(--mono);font-size:13px;color:rgba(255,255,255,.55);z-index:3}
+.credit{position:absolute;right:30px;bottom:22px;font-family:var(--mono);font-size:18px;line-height:1.45;color:rgba(255,255,255,.62);z-index:3;max-width:1250px;text-align:right}
 
 /* ---------- media slots ---------- */
 .media{position:relative;border-radius:28px;overflow:hidden;background:#11111a;min-height:160px}
@@ -165,7 +165,7 @@ body.humming .hum-btn .dot{animation:pulse .3s infinite}
 .bars{display:flex;flex-direction:column;gap:22px}
 .bar{display:grid;grid-template-columns:420px 1fr 200px;gap:28px;align-items:center}
 .bar .nm{font-size:34px;font-weight:700;letter-spacing:-.02em;text-align:right;line-height:1}
-.bar .nm small{display:block;font-family:var(--mono);font-size:17px;color:var(--mute);font-weight:400;letter-spacing:.06em;margin-top:6px}
+.bar .nm small{display:block;font-family:var(--mono);font-size:22px;color:var(--mute);font-weight:400;letter-spacing:.06em;margin-top:6px}
 .bar .track{height:46px;border-radius:12px;background:#15151f;position:relative;overflow:hidden}
 .bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:var(--hum)}
 .bar .v{font-family:var(--mono);font-size:34px;font-weight:600}
@@ -177,8 +177,8 @@ body.humming .hum-btn .dot{animation:pulse .3s infinite}
 .blk{display:flex;flex-direction:column;align-items:center;gap:18px}
 .slabs{position:relative}
 .slabs i{position:absolute;border-radius:6px;border:1.5px solid rgba(255,255,255,.25)}
-.blk .bl{font-family:var(--mono);font-size:20px;color:var(--mute);text-align:center;line-height:1.35}
-.blk .bl b{color:var(--ink);font-size:24px}
+.blk .bl{font-family:var(--mono);font-size:22px;color:var(--mute);text-align:center;line-height:1.35}
+.blk .bl b{color:var(--ink);font-size:26px}
 .arrow{font-size:44px;color:#444}
 
 /* ---------- gauges ---------- */
@@ -186,7 +186,7 @@ body.humming .hum-btn .dot{animation:pulse .3s infinite}
 .gauge{background:var(--panel);border:1.5px solid var(--line);border-radius:32px;padding:40px 30px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
 .gauge svg{width:260px;height:260px}
 .gauge .gv{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.gauge .gl{font-family:var(--mono);font-size:22px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.gauge .gl{font-family:var(--mono);font-size:26px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
 .gauge .ring{transform:rotate(-90deg);transform-origin:50% 50%}
 .slide.active .gauge .arc{animation:arcin 2s cubic-bezier(.3,.8,.2,1) var(--d,0s) both}
 @keyframes arcin{from{stroke-dashoffset:754}}
@@ -195,16 +195,16 @@ body.humming .hum-btn .dot{animation:pulse .3s infinite}
 .stats{display:flex;gap:26px;flex-wrap:wrap}
 .stat{background:var(--panel);border:1.5px solid var(--line);border-radius:26px;padding:24px 30px;min-width:230px}
 .stat .sv{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.stat .sl{font-family:var(--mono);font-size:18px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+.stat .sl{font-family:var(--mono);font-size:22px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
 .mcard{flex:1;background:var(--panel);border:1.5px solid var(--line);border-radius:36px;padding:48px;display:flex;flex-direction:column;gap:28px;position:relative;overflow:hidden}
 .mcard .glow{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.25;right:-200px;top:-260px}
 
 /* ---------- zoo table ---------- */
-.zoo{width:100%;border-collapse:collapse;font-size:25px}
-.zoo th{font-family:var(--mono);font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:right;padding:0 18px 16px;font-weight:400}
+.zoo{width:100%;border-collapse:collapse;font-size:27px}
+.zoo th{font-family:var(--mono);font-size:21px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:right;padding:0 18px 16px;font-weight:400}
 .zoo th:first-child,.zoo td:first-child{text-align:left}
-.zoo td{padding:9px 16px;text-align:right;border-top:1px solid var(--line);font-family:var(--mono)}
-.zoo td:first-child{font-family:var(--display);font-weight:700;font-size:28px}
+.zoo td{padding:7px 16px;text-align:right;border-top:1px solid var(--line);font-family:var(--mono)}
+.zoo td:first-child{font-family:var(--display);font-weight:700;font-size:30px}
 .zoo tr.win td{color:var(--mint)}
 .zoo .pb{display:inline-block;height:12px;border-radius:6px;background:var(--violet);vertical-align:middle;margin-right:12px}
 
@@ -247,7 +247,7 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
 .clip .cl{font-family:var(--display);font-weight:800;font-size:54px;line-height:1}
 .clip .ans{display:flex;flex-direction:column;align-items:flex-end;opacity:0;transform:translateY(8px);transition:all .5s}
 .clip .ans b{font-size:32px;font-weight:800}
-.clip .ans small{font-family:var(--mono);font-size:17px;color:var(--mute)}
+.clip .ans small{font-family:var(--mono);font-size:21px;color:var(--mute)}
 .revealed .clip .ans{opacity:1;transform:none}
 .revealed .clip[data-ans="1"]{border-color:var(--blood)} .revealed .clip[data-ans="1"] .ans b{color:var(--blood)}
 .revealed .clip[data-ans="0"]{border-color:var(--night)} .revealed .clip[data-ans="0"] .ans b{color:var(--night)}
@@ -256,9 +256,71 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
 .ht{position:relative;background:#101018;border:1.5px solid #23232f;border-radius:28px;padding:40px 34px;display:flex;flex-direction:column;gap:16px;min-height:470px}
 .ht .hi{font-family:var(--display);font-weight:800;font-size:110px;letter-spacing:-.04em;line-height:1}
 .ht b{font-size:54px;font-weight:800;letter-spacing:-.02em}
-.ht span{font-size:30px;color:var(--mute);line-height:1.3}
-.ht em{position:absolute;right:26px;top:26px;font-style:normal;font-family:var(--mono);font-size:18px;color:var(--hum);border:1px solid rgba(255,207,74,.4);border-radius:999px;padding:6px 14px}
+.ht span{font-size:33px;color:var(--mute);line-height:1.3}
+.ht em{position:absolute;right:26px;top:26px;font-style:normal;font-family:var(--mono);font-size:22px;color:var(--hum);border:1px solid rgba(255,207,74,.4);border-radius:999px;padding:6px 14px}
 .zoo td.pk{color:var(--night)}
+
+/* ---------- final pass ---------- */
+.drow{display:grid;grid-template-columns:240px 1fr 220px;gap:24px;align-items:center}
+.drow .dn{font-size:38px;font-weight:800;text-align:right;letter-spacing:-.02em}
+.drow .dt{height:46px;border-radius:12px;background:#15151f;overflow:hidden}
+.drow .dt i{display:block;height:100%;border-radius:12px;min-width:8px}
+.drow b{font-family:var(--mono);font-size:38px;font-weight:600}
+.mozcirc{position:relative;width:560px;height:560px;border-radius:50%;overflow:hidden;border:4px solid rgba(255,74,61,.65);box-shadow:0 0 90px rgba(255,74,61,.3)}
+.mozcirc video,.mozcirc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 50%}
+#forestsvg .tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.fburst{fill:none;stroke-width:6;transform-box:fill-box;transform-origin:center;animation:fb 1s ease-out forwards}
+@keyframes fb{from{transform:scale(.4);opacity:1}to{transform:scale(3.4);opacity:0}}
+.wall{width:170px;border-radius:10px 10px 0 0;background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.35) 46px 50px),repeating-linear-gradient(90deg,transparent 0 80px,rgba(0,0,0,.25) 80px 84px);display:flex;align-items:flex-start;justify-content:center;padding-top:20px;font-size:90px;font-weight:800;color:#06060b}
+/* arch: slabs deal out, then a signal wave runs through the network */
+.slabs i{transition:none}
+.slide.active .arch .slabs i{animation:deal .7s cubic-bezier(.2,.8,.2,1) calc(var(--bd) + var(--k)*.05s) both}
+@keyframes deal{from{transform:translate(calc(var(--k)*-8px),calc(var(--k)*8px));opacity:0}to{transform:none;opacity:1}}
+.slide.active .arch .slabs{animation:litup var(--T) ease-in-out calc(var(--w0) + var(--i)*.38s) infinite}
+@keyframes litup{0%,16%,100%{filter:none}6%{filter:brightness(1.9) drop-shadow(0 0 22px rgba(255,207,74,.75))}}
+.slide.active .arch .arrow{animation:arrowp var(--T) ease-in-out calc(var(--w0) + var(--i)*.38s - .2s) infinite}
+@keyframes arrowp{0%,16%,100%{color:#444;transform:none}6%{color:#ffcf4a;transform:translateX(8px)}}
+/* dense block */
+.dense{position:relative;width:1700px;height:540px;margin:0 auto}
+.dstk{position:absolute;top:150px;height:300px;width:220px;display:flex;justify-content:center;gap:4px}
+.dstk i{display:block;width:13px;height:300px;border-radius:4px;transition:width .7s,margin .7s,opacity .7s}
+.dense.pruned .dstk i.p{width:0;opacity:0;margin-left:-4px}
+.dense .v2{display:none} .dense.pruned .v2{display:inline} .dense.pruned .v1{display:none}
+.dlab{position:absolute;top:470px;width:220px;text-align:center;font-size:56px;font-weight:800;letter-spacing:-.03em}
+.dplus{position:absolute;top:270px;width:80px;text-align:center;font-family:var(--mono);font-size:34px;color:var(--hum)}
+.dstate{white-space:nowrap;display:inline-block;font-family:var(--mono);font-size:28px;padding:14px 26px;border-radius:999px;border:2px solid var(--hum);color:var(--hum);transition:all .5s}
+.dense.pruned ~ * .dstate,.dstate.pr{border-color:var(--mint);color:var(--mint)}
+/* compression slides */
+.tile{background:var(--panel);border:1.5px solid var(--line);border-radius:26px;padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.tile .tv{font-size:72px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.tile .tn{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.tile .ts{font-family:var(--mono);font-size:21px;color:var(--mute)}
+.tile.best{border-color:rgba(94,242,176,.6);box-shadow:0 0 50px rgba(94,242,176,.12)}
+.bits{display:flex;gap:6px}
+.bits i{display:block;width:34px;height:60px;border-radius:6px;background:var(--violet);transition:all .6s}
+.bits.cut i.x{width:0;margin-left:-6px;opacity:0}
+.bits.cut i{background:var(--mint)}
+.stat2{display:flex;flex-direction:column;gap:10px}
+.stat2 .row{gap:18px;align-items:baseline}
+.stat2 .k{font-family:var(--mono);font-size:24px;color:var(--mute);width:150px;text-transform:uppercase;letter-spacing:.1em}
+.stat2 .v{font-size:44px;font-weight:800;letter-spacing:-.02em}
+.mbchip{font-family:var(--mono);font-size:24px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute);transition:all .35s}
+.mbchip.on{border-color:var(--hum);color:var(--ink);background:rgba(255,207,74,.12);transform:translateY(-4px)}
+.cutrow{display:grid;grid-template-columns:330px 1fr 130px 130px;gap:22px;align-items:center}
+.cutrow .fn{font-size:32px;font-weight:800;text-align:right;letter-spacing:-.02em}
+.cutrow .dd{display:flex;flex-wrap:wrap;gap:8px}
+.cutrow .dd i{display:block;width:30px;height:30px;border-radius:50%;transition:transform .9s cubic-bezier(.5,0,.8,.4),opacity .9s,box-shadow .4s}
+.cutrow .dd i.out{transform:translateY(110px) scale(.4);opacity:0}
+.cutrow .dd i.star{box-shadow:0 0 0 5px #06060b,0 0 0 9px var(--hum)}
+.cutrow .c4,.cutrow .c1{font-family:var(--mono);font-size:38px;font-weight:600;text-align:right}
+.cuts.phase2 .c1{opacity:1} .cutrow .c1{opacity:0;transition:opacity .6s;color:var(--mint)}
+.pt{transition:opacity .8s}
+.pt.dim{opacity:.13}
+#zootable td{padding:5px 14px} #zootable td:first-child{font-size:28px}
+.zoo tr.grp td{font-family:var(--mono);font-size:20px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--hum);padding:14px 16px 6px;border-top:0}
+.bits{gap:5px} .bits i{width:20px;height:56px}
+.bits.cut i.x{margin-left:-5px}
 </style>
 </head>
 <body>
@@ -281,11 +343,37 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
 </section>
 
 <!-- ═════════════════════════════ 01 MOTIVATION ═════════════════════════════ -->
-<section class="slide divider" data-name="01 · Why">
+<section class="slide divider" data-name="01 · Why" data-anim="fly" style="flex-direction:row;align-items:center;gap:80px;padding:80px 110px">
   <div class="ghost">01</div>
-  <div class="num a">01 · MOTIVATION</div>
-  <h2 class="a" style="--d:.15s">The deadliest<br>animal on <span class="blood">Earth</span></h2>
-  <aside class="notes">Not sharks, not snakes. The mosquito, because of what it carries.</aside>
+  <div class="flyzone" data-n="2"></div>
+  <div class="col" style="gap:24px;flex:1">
+    <div class="num a">01 · MOTIVATION</div>
+    <h2 class="a" style="--d:.15s;font-size:140px">The deadliest<br>animal on <span class="blood">Earth</span></h2>
+    <div class="label a" style="--d:.5s;margin-top:20px">people killed per year · 2023</div>
+    <div class="col" style="gap:16px">
+      <div class="drow a left" style="--d:.7s"><span class="dn blood">mosquitoes</span><div class="dt"><i class="a gx" style="--d:.9s;width:100%;background:var(--blood)"></i></div><b class="count blood" data-to="760000" data-delay="900"></b></div>
+      <div class="drow a left" style="--d:.9s"><span class="dn">humans</span><div class="dt"><i class="a gx" style="--d:1.1s;width:78.9%;background:#8b8a98"></i></div><b class="count" data-to="600000" data-delay="1100"></b></div>
+      <div class="drow a left" style="--d:1.1s"><span class="dn">snakes</span><div class="dt"><i class="a gx" style="--d:1.3s;width:13.2%;background:#5a5a6c"></i></div><b class="count" data-to="100000" data-delay="1300"></b></div>
+      <div class="drow a left" style="--d:1.3s"><span class="dn">dogs</span><div class="dt"><i class="a gx" style="--d:1.5s;width:5.3%;background:#5a5a6c"></i></div><b class="count" data-to="40000" data-delay="1500"></b></div>
+      <div class="drow a left" style="--d:1.5s"><span class="dn">sharks</span><div class="dt"><i class="a gx" style="--d:1.7s;width:0;background:#5a5a6c"></i></div><b>&lt; 10</b></div>
+    </div>
+  </div>
+  <div class="col" style="align-items:center;gap:26px;width:600px">
+    <div class="mozcirc a pop" style="--d:.3s"><video src="media/mosquito-flight.webm" data-t0="11.3" data-t1="16.8" poster="media/mosquito-still.jpg" muted playsinline></video></div>
+    <svg viewBox="0 0 600 130" style="width:600px" class="draw">
+      <g class="a fade" style="--d:1.2s">
+        <line x1="30" y1="40" x2="570" y2="40" stroke="#8b8a98" stroke-width="3"/>
+        <g stroke="#8b8a98" stroke-width="3">
+          <line x1="30" y1="24" x2="30" y2="40"/><line x1="120" y1="30" x2="120" y2="40"/><line x1="210" y1="30" x2="210" y2="40"/><line x1="300" y1="24" x2="300" y2="40"/><line x1="390" y1="30" x2="390" y2="40"/><line x1="480" y1="30" x2="480" y2="40"/><line x1="570" y1="24" x2="570" y2="40"/>
+        </g>
+        <g fill="#8b8a98" font-family="JetBrains Mono" font-size="22" text-anchor="middle"><text x="30" y="16">0</text><text x="300" y="16">3</text><text x="570" y="16">6 mm</text></g>
+      </g>
+      <path d="M300 60 L300 72 L570 72 L570 60" fill="none" stroke="var(--blood)" stroke-width="5" style="--len:600;--d:1.6s"/>
+      <text x="435" y="118" text-anchor="middle" fill="#f2efe6" font-family="Bricolage Grotesque" font-weight="800" font-size="40" class="a fade" style="--d:2.2s">3–6 mm long</text>
+    </svg>
+  </div>
+  <div class="credit">deaths per year, 2023: Our World in Data, “The deadliest animals” (Ritchie &amp; Spooner) · body length: Wikipedia, “Mosquito” · video: Pristurus, CC BY-SA 3.0</div>
+  <aside class="notes">Not sharks, not snakes. The mosquito kills more people than any other animal, about 760,000 a year, because of what it carries (Our World in Data, 2023 estimates; more than 80% of those deaths are malaria). We humans come second, around 600,000. Sharks: single digits. And the culprit is 3 to 6 millimetres long.</aside>
 </section>
 
 <section class="slide full" data-name="1 · 597,000 deaths">
@@ -310,7 +398,7 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
     <div class="sub a" style="--d:2.4s;color:var(--ink)">of those are <b>children under 5</b></div>
   </div>
   <div class="grow"><div class="dots" id="dots95" style="grid-template-columns:repeat(10,1fr);width:820px"></div></div>
-  <div class="credit">WHO World Malaria Report 2024 · WHO African Region</div>
+  <div class="credit">WHO World Malaria Report 2024 · share of deaths in the WHO African Region and among children under 5</div>
   <aside class="notes">Each dot = 1% of global malaria deaths. 95 are in the WHO African Region. Then, of the African deaths, about 76% are children under five (yellow).</aside>
 </section>
 
@@ -329,6 +417,7 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
       <div id="kids15" class="row" style="gap:14px;margin-top:16px"></div>
     </div>
   </div>
+  <div class="credit">WHO World Malaria Report 2024: ≈ 569,000 deaths in the African Region × 76% under five ≈ one child every 73 s</div>
   <aside class="notes">Arithmetic from WHO 2024: ~569,000 malaria deaths in the WHO African Region × 76% under five ≈ 432,000 a year, about one every 73 seconds. 15 minutes = 900 s ÷ 73 ≈ 12 children during this presentation. (The ring runs the 15 minutes in ~3 seconds.)</aside>
 </section>
 
@@ -345,8 +434,8 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
 
 <section class="slide" data-name="1 · The idea" data-anim="forest" style="padding:60px 80px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">Sensors in the <span class="mint">forest</span></h3>
-    <div class="chips a" style="--d:.3s"><span class="chip"><b>listen</b> overnight</span><span class="chip"><b>decide</b> on the chip</span><span class="chip"><b>flag</b> where to spray</span></div>
+    <h3 class="a" style="white-space:nowrap">Sensors in the <span class="mint">forest</span></h3>
+    <div class="chips a" style="--d:.3s;flex-wrap:nowrap"><span class="chip" style="font-size:26px"><b>listen</b> overnight</span><span class="chip" style="font-size:26px"><b>decide</b> on the chip</span><span class="chip" style="font-size:26px"><b>flag</b> where to spray</span></div>
   </div>
   <div class="grow" style="position:relative;margin-top:30px">
     <svg id="forestsvg" viewBox="0 0 1760 800" style="width:100%;height:100%">
@@ -361,23 +450,28 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
       <g id="ftrees" clip-path="url(#fclip)"></g>
       <rect x="0" y="600" width="1760" height="40" fill="#0b120e"/>
       <ellipse id="fhot" cx="900" cy="430" rx="340" ry="230" fill="url(#hot)" opacity="0" style="transition:opacity .8s"/>
+      <g id="ffire"></g>
       <g id="fsensors"></g>
+      <g id="fbursts"></g>
       <g id="fflies" clip-path="url(#fclip)"></g>
+      <g clip-path="url(#fclip)"><g id="fmist" style="filter:blur(14px)"></g></g>
+      <g id="fbase" style="opacity:0;transition:opacity .5s"><rect x="845" y="34" width="70" height="116" rx="14" fill="#e8e6f0"/><rect x="855" y="50" width="50" height="78" rx="5" fill="#1b1b26"/><circle cx="880" cy="138" r="5" fill="#9a98a8"/><text x="935" y="84" fill="#f2efe6" font-family="JetBrains Mono" font-size="26">team's phone</text></g>
+      <g id="fpackets"><circle r="11" fill="#5ef2b0" style="opacity:0"/><circle r="11" fill="#ff4a3d" style="opacity:0"/><circle r="11" fill="#5ef2b0" style="opacity:0"/></g>
       <line x1="120" y1="720" x2="1640" y2="720" stroke="#2f2f44" stroke-width="4"/>
-      <text x="120" y="780" fill="#8b8a98" font-family="JetBrains Mono" font-size="24">18:00</text>
-      <text x="1640" y="780" fill="#8b8a98" font-family="JetBrains Mono" font-size="24" text-anchor="end">06:00</text>
+      <g fill="#8b8a98" font-family="JetBrains Mono" font-size="26"><text x="120" y="784">18:00</text><text x="500" y="784" text-anchor="middle">21:00</text><text x="880" y="784" text-anchor="middle">00:00</text><text x="1260" y="784" text-anchor="middle">03:00</text><text x="1640" y="784" text-anchor="end">06:00</text></g>
       <rect id="ftl" x="120" y="700" width="4" height="40" fill="var(--hum)"/>
+      <text id="fclock" x="120" y="688" text-anchor="middle" fill="#ffcf4a" font-family="JetBrains Mono" font-weight="600" font-size="28">18:00</text>
       <g id="fticks"></g>
     </svg>
     <div id="fcard" class="abs" style="right:30px;top:30px;width:500px;background:#f2efe6;color:#111;border-radius:30px;padding:26px 32px;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(.3,1.4,.5,1)">
-      <div class="mono" style="font-size:16px;letter-spacing:.12em;color:#666">06:00 · NIGHT REPORT</div>
+      <div class="mono" style="font-size:20px;letter-spacing:.12em;color:#666">06:00 · NIGHT REPORT</div>
       <div style="font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:10px;white-space:nowrap">zone <span style="color:#d8332a">B</span>: <span id="fcardn">0</span> hums</div>
       <div style="font-size:34px;font-weight:800;margin-top:6px;color:#d8332a">→ fumigate zone B</div>
-      <div class="mono" style="font-size:18px;margin-top:8px;color:#444">A 4 · B 38 · C 5 · 40 bytes sent</div>
+      <div class="mono" style="font-size:22px;margin-top:8px;color:#444">A 4 · B 38 · C 5 · 40 bytes sent</div>
     </div>
   </div>
-  <div class="cite a fade" style="--d:1s;margin-top:10px">illustration · counts are made up</div>
-  <aside class="notes">The deployment: cheap battery sensors strapped to trees in the forest and left overnight (~12 hours, dusk to dawn, when malaria mosquitoes fly). Each decides on the device, every 1.92 seconds, "mosquito or not", and keeps a count. In the morning each sends a few bytes. The team compares zones and fumigates where the counts are high (here zone B) instead of spraying everywhere. Raw audio would never fit through a weak rural link, and there is no socket in a forest: that's why the decision has to happen on a tiny battery-powered chip.</aside>
+  <div class="cite a fade" style="--d:1s;margin-top:6px">illustration · counts are made up</div>
+  <aside class="notes">The deployment: cheap battery sensors strapped to trees in the forest and left overnight (~12 hours, dusk to dawn, when malaria mosquitoes fly). Each decides on the device, every 1.92 seconds, "mosquito or not", and keeps a count. In the morning each sends a few bytes. Each detection pulses on the sensor. At dawn the three counts fly to the team's phone, zone B lights up, and the spray goes only there (the mist), instead of everywhere. Raw audio would never fit through a weak rural link, and there is no socket in a forest: that's why the decision has to happen on a tiny battery-powered chip.</aside>
 </section>
 
 <!-- ═════════════════════════════ 02 DATA ═════════════════════════════ -->
@@ -427,11 +521,18 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
 </section>
 
 <!-- ═════════════════════════════ 03 WHY HARD ═════════════════════════════ -->
-<section class="slide divider" data-name="03 · Why it's hard">
+<section class="slide divider" data-name="03 · Why it's hard" style="flex-direction:row;align-items:center;justify-content:space-between">
   <div class="ghost">03</div>
-  <div class="num a">03 · WHAT MAKES IT DIFFICULT</div>
-  <h2 class="a" style="--d:.15s">Two walls</h2>
-  <div class="row a" style="--d:.4s;gap:28px"><span class="chip">A · <b>frequency</b></span><span class="chip">B · <b>budget</b></span></div>
+  <div class="col" style="gap:34px">
+    <div class="num a" style="font-size:40px">03 · WHAT MAKES IT DIFFICULT</div>
+    <h2 class="a" style="--d:.15s;font-size:280px;line-height:.85">Two<br><span class="blood">walls</span></h2>
+    <div class="row a" style="--d:.5s;gap:30px"><span class="chip" style="font-size:46px;padding:20px 40px">A · <b>frequency</b></span><span class="chip" style="font-size:46px;padding:20px 40px">B · <b>budget</b></span></div>
+  </div>
+  <div class="row" style="gap:50px;align-items:flex-end;height:640px;margin-right:60px">
+    <div class="wall a gy" style="--d:.7s;height:560px;background-color:var(--night)">A</div>
+    <div class="wall a gy" style="--d:1s;height:640px;background-color:var(--hum)">B</div>
+  </div>
+  <aside class="notes">Two walls between us and a working sensor. A: frequency, the training recordings don't sound like the field. B: the budget, it all has to run on a tiny chip.</aside>
 </section>
 
 <section class="slide" data-name="3 · Hard for a machine" style="gap:50px;justify-content:center;padding:80px 110px">
@@ -467,10 +568,10 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
     <div class="col" style="gap:18px;margin-top:20px">
       <div class="row a left" style="--d:2.6s;gap:20px"><i style="width:26px;height:26px;border-radius:6px;background:var(--blood)"></i><span class="sub" style="color:var(--ink)"><b id="nm1">338</b> real hums</span></div>
       <div class="row a left" style="--d:4.2s;gap:20px"><i style="width:26px;height:26px;border-radius:6px;background:var(--hum)"></i><span class="sub" style="color:var(--ink)"><b>222</b> false alarms at 1%</span></div>
-      <div class="row a left" style="--d:5.6s;gap:20px"><i style="width:26px;height:26px;border-radius:6px;background:var(--mint)"></i><span class="sub" style="color:var(--ink)">found: <b class="mute">88</b> baseline · <b class="mint">250</b> ours</span></div>
+      <div class="row a left" style="--d:5.6s;gap:20px"><i style="width:26px;height:26px;border-radius:6px;background:var(--mint)"></i><span class="sub" style="color:var(--ink)">found: <b class="mute">82</b> baseline · <b class="mint">266</b> ours</span></div>
     </div>
   </div>
-  <aside class="notes">12 hours ÷ 1.92 s = 22,500 decisions a night. At 1.5% prevalence ≈ 338 mosquito windows. If 1% of the ~22,000 empty windows fire, that's 222 false alarms, already comparable to the real count. At 5% it'd be over 1,000 false alarms and the count would be garbage. So the chit fixes false alarms at ≤1% and asks for recall at that threshold; PR-AUC is the second number. Recall 0.26 (baseline) finds ~88 of the 338; recall 0.74 (our compressed MobileNetV2) finds ~250.</aside>
+  <aside class="notes">12 hours ÷ 1.92 s = 22,500 decisions a night. At 1.5% prevalence ≈ 338 mosquito windows. If 1% of the ~22,000 empty windows fire, that's 222 false alarms, already comparable to the real count. At 5% it'd be over 1,000 false alarms and the count would be garbage. So the chit fixes false alarms at ≤1% and asks for recall at that threshold; PR-AUC is the second number. Recall 0.243 (original baseline, INT8) finds ~82 of the 338; recall 0.787 (our pruned DenseNet, INT8 QAT) finds ~266.</aside>
 </section>
 
 <section class="slide" data-name="3A · The surprise" data-anim="spectrum" style="gap:24px;padding:70px 110px">
@@ -511,21 +612,8 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
     <div class="gauge a" style="--d:.5s"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="120" fill="none" stroke="#1d1d29" stroke-width="22"/><circle class="ring arc" cx="140" cy="140" r="120" fill="none" stroke="var(--mint)" stroke-width="22" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="190" style="--d:.7s"/><text x="140" y="160" text-anchor="middle" font-size="62" font-weight="800" fill="#f2efe6" font-family="Bricolage Grotesque">100 ms</text></svg><div class="gl">per window @ 50 M MAC/s</div></div>
     <div class="gauge a" style="--d:.65s"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="120" fill="none" stroke="#1d1d29" stroke-width="22"/><circle class="ring arc" cx="140" cy="140" r="120" fill="none" stroke="var(--blood)" stroke-width="22" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="190" style="--d:.85s"/><text x="140" y="160" text-anchor="middle" font-size="62" font-weight="800" fill="#f2efe6" font-family="Bricolage Grotesque">4 µJ</text></svg><div class="gl">energy per window</div></div>
   </div>
-  <div class="row a" style="--d:1.4s;gap:18px;justify-content:center"><span class="chip">target: <b>Cortex-M4/M7-class</b> · emulated</span><span class="chip">feature extraction <b>counts</b></span><span class="chip">≈ <b>5 M MACs</b> max</span><span class="chip">scored in <b>int8</b></span></div>
+  <div class="row a" style="--d:1.4s;gap:16px;justify-content:center;flex-wrap:wrap"><span class="chip">target: <b>Cortex-M4/M7-class</b> · emulated</span><span class="chip">feature extraction <b>counts</b></span><span class="chip">≈ <b>5 M MACs</b> max</span><span class="chip">scored in <b>int8</b></span></div>
   <aside class="notes">The chit card: int8 weights ≤ 16 KB (flash), peak activations ≤ 32 KB (SRAM), ≤ 100 ms per window at an assumed 50 M MAC/s (≈ 5 M MACs total, INCLUDING the log-mel feature extraction), and ≤ 4 µJ per window. Target class: a Cortex-M4/M7-class microcontroller (emulated: counted, not measured). Accuracy must be reported in int8.</aside>
-</section>
-
-<section class="slide" data-name="3B · Where the µJ go" style="gap:50px;justify-content:center">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">Weights eat the budget</h3>
-    <div class="chips a" style="--d:.2s"><span class="chip"><span style="color:#8b8a98">■</span> MACs</span><span class="chip"><span class="blood">■</span> weights</span><span class="chip"><span class="night">■</span> activations</span></div>
-  </div>
-  <div class="row a" style="--d:.1s;gap:16px;font-size:44px;font-weight:800;letter-spacing:-.02em;flex-wrap:wrap;align-items:center">
-    <span>E =</span><span class="chip" style="font-size:28px">MACs × <b>0.23 pJ</b></span><span>+</span><span class="chip bad" style="font-size:28px">weight bytes × <b>160 pJ</b></span><span>+</span><span class="chip" style="font-size:28px">act. bytes × <b>1.25 pJ</b></span><span class="mono mute" style="font-size:24px;font-weight:400;margin-left:14px">1 weight byte ≈ 700 MACs</span>
-  </div>
-  <div class="bars" id="ebars"></div>
-  <div class="row a" style="--d:2.2s;justify-content:center;gap:24px"><span class="big blood" style="font-size:120px">70–88%</span><span class="sub" style="color:var(--ink)">of the energy is<br>reading weights</span></div>
-  <aside class="notes">Card-formula breakdown per 1.92-s window (including features). Baseline CNN 1.36 µJ = 0.37 MACs + 0.95 weights + 0.04 activations. BC-ResNet-1.25: 2.59 = 0.33 + 2.00 + 0.25. MobileNetV2: 2.63 = 0.21 + 2.32 + 0.09. To get under 1 µJ, weights must cost well under 1 µJ: ~4 KB of weights or less. That's the whole game later: fewer weights (pruning), fewer bits per weight (quantization).</aside>
 </section>
 
 <!-- ═════════════════════════════ 04 MODELS ═════════════════════════════ -->
@@ -538,10 +626,10 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
 <section class="slide" data-name="4 · Baseline" style="gap:30px;padding:80px 100px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
     <div class="col" style="gap:10px"><div class="kicker a">the baseline</div><h3 class="a" style="--d:.1s">3 convs. That's it.</h3></div>
-    <div class="cite a fade">humbug_baseline.ipynb</div>
+    <div class="chips a" style="--d:.2s"><span class="chip">input <b>128 × 30</b> log-mel</span></div>
   </div>
   <div class="arch" data-arch='[{"l":"log-mel","s":"128×30","w":60,"h":300,"n":1,"c":"#6a74ff"},{"l":"conv 3×3 s2","s":"8 · 64×15","w":42,"h":170,"n":4,"c":"#b07cff"},{"l":"conv 3×3 s2","s":"16 · 32×8","w":28,"h":100,"n":7,"c":"#b07cff"},{"l":"conv 3×3 s2","s":"32 · 16×4","w":18,"h":60,"n":11,"c":"#b07cff"},{"l":"avg pool","s":"32","w":14,"h":14,"n":12,"c":"#5ef2b0"},{"l":"linear","s":"2","w":30,"h":30,"n":1,"c":"#ff4a3d"}]'></div>
-  <aside class="notes">The course baseline: paper log-mel (128 bands from 0 Hz × 30 frames), three strided 3×3 convolutions (8, 16, 32 channels), global average pool, linear → 2 classes. 5,954 params, 1.59 M MACs of which 932k are the log-mel, 11.8 KB peak activations, 1.36 µJ per window. Card's published baseline: recall 0.26, PR-AUC 0.80. Our 3-seed re-run: 0.34 ± 0.03. It fits every budget line. It just doesn't work.</aside>
+  <aside class="notes">The course baseline: paper log-mel (128 bands from 0 Hz × 30 frames), three strided 3×3 convolutions (8, 16, 32 channels), global average pool, linear → 2 classes. 5,954 params, 1.59 M MACs of which 932k are the log-mel, 11.8 KB peak activations, 1.358 µJ per window. FP32 validation recall 85.4%, pooled test 25.0%; INT8 24.3%. It fits every budget line. It just doesn't work.</aside>
 </section>
 
 <section class="slide" data-name="4 · Baseline memorises the room" style="flex-direction:row;gap:120px;align-items:flex-end;justify-content:center;padding-bottom:140px">
@@ -551,82 +639,66 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
     <div class="label a" style="--d:.3s">val · <b style="color:var(--ink)">same rooms</b></div>
   </div>
   <div class="col" style="align-items:center;gap:24px">
-    <div class="big blood a pop" style="--d:2.4s;font-size:130px">0.18</div>
-    <div class="a gy" style="--d:1.2s;width:280px;height:114px;border-radius:24px 24px 8px 8px;background:var(--blood)"></div>
+    <div class="big blood a pop" style="--d:2.4s;font-size:130px">0.25</div>
+    <div class="a gy" style="--d:1.2s;width:280px;height:159px;border-radius:24px 24px 8px 8px;background:var(--blood)"></div>
     <div class="label a" style="--d:1.3s">test · <b style="color:var(--ink)">new rooms</b></div>
   </div>
   <div class="col a" style="--d:3s;gap:20px;align-self:center;width:520px">
     <h3 style="font-size:84px">It learned<br>the <span class="blood">room</span>,<br>not the <span class="hum">hum</span>.</h3>
   </div>
-  <aside class="notes">One baseline run (DS-CNN notebook): val recall@1%FA 0.845, PR-AUC 0.986; test 0.180, PR-AUC 0.771. Validation shares recording sites with training. The model exploited the rumble and site acoustics.</aside>
+  <aside class="notes">The original, untweaked course run: FP32 recall at 1% false alarms 85.4% on validation, 25.0% on the pooled unseen test set (Tanzania field + UK lab); 24.3% after INT8. Validation shares recording sites with training. The model exploited the rumble and site acoustics.</aside>
 </section>
 
-<section class="slide" data-name="4 · Step 1: change the architecture (DS-CNN)" style="gap:34px;padding:80px 100px">
+<section class="slide" data-name="4 · Step 1: change the architecture (DS-CNN)" data-anim="dscnn" style="gap:20px;padding:70px 100px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="col" style="gap:10px"><div class="kicker a">step 1 · change the baseline architecture</div><h3 class="a" style="--d:.1s">Depthwise-separable CNN</h3></div>
+    <div class="col" style="gap:10px"><div class="kicker a">step 1 · change the architecture</div><h3 class="a" style="--d:.1s">Depthwise-<span class="mint">separable</span> CNN</h3></div>
     <div class="chips a" style="--d:.2s"><span class="chip">48 bands · <b>160–3,200 Hz</b></span></div>
   </div>
-  <div class="row grow" style="gap:60px;align-items:center;justify-content:center">
-    <div class="col" style="align-items:center;gap:18px">
-      <div class="a pop" style="--d:.4s;width:300px;height:300px;border-radius:20px;background:repeating-linear-gradient(45deg,#3a2f66 0 14px,#2b2350 14px 28px);border:2px solid var(--violet)"></div>
-      <div class="label a" style="--d:.5s">standard conv<br><b style="color:var(--ink)">k·k·C<sub>in</sub>·C<sub>out</sub></b></div>
-    </div>
-    <div class="big a fade" style="--d:.8s;font-size:120px;color:#444">→</div>
-    <div class="col" style="align-items:center;gap:18px">
-      <div class="row" style="gap:20px;align-items:flex-end">
-        <div class="a pop" style="--d:1s;width:90px;height:300px;border-radius:14px;background:repeating-linear-gradient(0deg,#1b5b47 0 14px,#13392f 14px 28px);border:2px solid var(--mint)"></div>
-        <div class="a pop" style="--d:1.3s;width:300px;height:40px;border-radius:10px;background:var(--hum)"></div>
-      </div>
-      <div class="label a" style="--d:1.2s">depthwise + pointwise<br><b style="color:var(--ink)">k·k·C<sub>in</sub> + C<sub>in</sub>·C<sub>out</sub></b></div>
-    </div>
-    <div class="col a" style="--d:1.6s;gap:20px;margin-left:40px">
-      <div class="big mint" style="font-size:150px">~7×</div>
-      <div class="label">fewer weights<br>(3×3, 32 → 32)</div>
-    </div>
-  </div>
-  <div class="row a" style="--d:2s;gap:18px;justify-content:center"><span class="chip">wide <b>12–20–28–32</b></span><span class="chip">compact <b>8–12–16–24</b></span><span class="chip">temporal <b>max-pool</b></span></div>
-  <aside class="notes">First move, as the card's MCU levers suggest: depthwise-separable convs. A standard 3×3 conv from 32 to 32 channels has 9,216 weights; depthwise (288) + pointwise (1,024) = 1,312, ~7× fewer, and weights are what cost energy. Two widths: wide (12–20–28–32 output channels) and compact (8–12–16–24). Focused log-mel: 48 bands 160–3,200 Hz, 1,024-pt FFT. Kernels 5×3, 5×3, 3×5, 3×3, then 2×15 max-pool so a short mosquito pass can dominate, keeping 3 coarse frequency cells, then linear.</aside>
+  <canvas id="dsccv" width="1720" height="640" class="grow" style="width:1720px;height:640px;align-self:center"></canvas>
+  <div class="row a" style="--d:3.6s;gap:18px;justify-content:center"><span class="chip">wide <b>12 · 20 · 28 · 32</b></span><span class="chip">compact <b>8 · 12 · 16 · 24</b></span><span class="chip">then <b>max-pool</b> over time</span></div>
+  <aside class="notes">First move: depthwise-separable convs. Every square on the left is one weight of a standard 3×3 conv from 32 to 32 channels: 9,216. Split it into a depthwise 3×3 (one small filter per channel, 288 weights, green) and a pointwise 1×1 that mixes channels (1,024, yellow): 1,312, about 7× fewer, and weights are what cost energy. Two widths: wide (12–20–28–32 channels) and compact (8–12–16–24). Focused log-mel: 48 bands 160–3,200 Hz, 1,024-pt FFT. Then a max-pool over time so a short mosquito pass can dominate, then linear. FP32 pooled recall: wide 72.7%, compact 67.4% (3 seeds).</aside>
 </section>
 
-<section class="slide" data-name="4 · Small DenseNet" style="gap:34px;padding:80px 100px">
+<section class="slide" data-name="4 · Small DenseNet" data-anim="dense" style="gap:16px;padding:70px 100px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
     <div class="col" style="gap:10px"><div class="kicker a">model · Huang et al. 2017, shrunk</div><h3 class="a" style="--d:.1s">Dense<span class="hum">Net</span>, small</h3></div>
     <div class="chips a" style="--d:.2s"><span class="chip">48 bands · <b>160–3,200 Hz</b></span></div>
   </div>
-  <div class="arch" style="transform:scale(1.05);gap:22px" data-arch='[{"l":"log-mel","s":"48×30","w":60,"h":220,"n":1,"c":"#6a74ff"},{"l":"stem 5×3 s2","s":"8 · 24×15","w":40,"h":140,"n":4,"c":"#b07cff"},{"l":"dense block 1","s":"+4 +4 +4 → 20","w":40,"h":140,"n":10,"c":"#ff8a5c"},{"l":"pool + 1×1","s":"12 · 12×7","w":26,"h":80,"n":6,"c":"#5ef2b0"},{"l":"dense block 2","s":"+4 +4 → 20","w":26,"h":80,"n":10,"c":"#ff8a5c"},{"l":"avg pool","s":"20","w":14,"h":14,"n":10,"c":"#5ef2b0"},{"l":"linear","s":"2","w":30,"h":30,"n":1,"c":"#ff4a3d"}]'></div>
-  <div class="row a" style="--d:1.8s;gap:18px;justify-content:center"><span class="chip">each layer <b>concatenates</b> all earlier ones</span><span class="chip">growth <b>4</b> → pruned to <b>2</b></span></div>
-  <aside class="notes">Small DenseNet (from the DS-CNN notebook): focused log-mel 48×30; stem 8 channels (5×3, stride 2) → dense block 1: 3 layers, each adds 4 channels and concatenates them to everything before (20 channels) → transition: 2×2 average pool + 1×1 to 12 channels → dense block 2: 2 layers adding 4 each (20 channels) → global average pool → 2 logits. Pruned version: structured channel pruning keeps the 2 strongest new channels per layer (growth 2), then 3 epochs of fine-tuning. Numbers in the benchmark table.</aside>
+  <div class="row grow" style="gap:0;align-items:center">
+    <div class="dense" id="densebox" style="width:1210px">
+      <svg viewBox="0 0 1210 540" style="position:absolute;inset:0;width:1210px;height:540px" class="draw"><path d="M150 140 C 150 -8, 450 -8, 450 140" fill="none" stroke="#8b8a98" stroke-width="4" stroke-dasharray="2 0" style="--len:900;--d:1.30s" opacity=".8"/><path d="M150 140 C 150 -76, 750 -76, 750 140" fill="none" stroke="#8b8a98" stroke-width="4" stroke-dasharray="2 0" style="--len:900;--d:2.05s" opacity=".8"/><path d="M150 140 C 150 -144, 1050 -144, 1050 140" fill="none" stroke="#8b8a98" stroke-width="4" stroke-dasharray="2 0" style="--len:900;--d:2.80s" opacity=".8"/><path d="M450 140 C 450 -8, 750 -8, 750 140" fill="none" stroke="#ff8a5c" stroke-width="4" stroke-dasharray="2 0" style="--len:900;--d:2.15s" opacity=".8"/><path d="M450 140 C 450 -76, 1050 -76, 1050 140" fill="none" stroke="#ff8a5c" stroke-width="4" stroke-dasharray="2 0" style="--len:900;--d:2.90s" opacity=".8"/><path d="M750 140 C 750 -8, 1050 -8, 1050 140" fill="none" stroke="#ffcf4a" stroke-width="4" stroke-dasharray="2 0" style="--len:900;--d:2.95s" opacity=".8"/></svg>
+      <div class="dstk a pop" style="--d:0.3s;left:40px"><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i></div><div class="dstk a pop" style="--d:1.0s;left:340px"><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#ff8a5c"></i><i style="background:#ff8a5c"></i><i class="p" style="background:#ff8a5c"></i><i class="p" style="background:#ff8a5c"></i></div><div class="dstk a pop" style="--d:1.7s;left:640px"><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#ff8a5c"></i><i style="background:#ff8a5c"></i><i class="p" style="background:#ff8a5c"></i><i class="p" style="background:#ff8a5c"></i><i style="background:#ffcf4a"></i><i style="background:#ffcf4a"></i><i class="p" style="background:#ffcf4a"></i><i class="p" style="background:#ffcf4a"></i></div><div class="dstk a pop" style="--d:2.4s;left:940px"><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#5a5a6c"></i><i style="background:#ff8a5c"></i><i style="background:#ff8a5c"></i><i class="p" style="background:#ff8a5c"></i><i class="p" style="background:#ff8a5c"></i><i style="background:#ffcf4a"></i><i style="background:#ffcf4a"></i><i class="p" style="background:#ffcf4a"></i><i class="p" style="background:#ffcf4a"></i><i style="background:#5ef2b0"></i><i style="background:#5ef2b0"></i><i class="p" style="background:#5ef2b0"></i><i class="p" style="background:#5ef2b0"></i></div><div class="dlab a fade" style="--d:0.5s;left:40px"><span class="v1">8</span><span class="v2 mint">8</span></div><div class="dlab a fade" style="--d:1.2s;left:340px"><span class="v1">12</span><span class="v2 mint">10</span></div><div class="dlab a fade" style="--d:1.9s;left:640px"><span class="v1">16</span><span class="v2 mint">12</span></div><div class="dlab a fade" style="--d:2.6s;left:940px"><span class="v1">20</span><span class="v2 mint">14</span></div><div class="dplus a fade" style="--d:0.9s;left:260px"><span class="v1">+4</span><span class="v2 mint">+2</span></div><div class="dplus a fade" style="--d:1.6s;left:560px"><span class="v1">+4</span><span class="v2 mint">+2</span></div><div class="dplus a fade" style="--d:2.3s;left:860px"><span class="v1">+4</span><span class="v2 mint">+2</span></div>
+    </div>
+    <div class="col" style="gap:26px;flex:1">
+      <div class="sub a" style="--d:.4s;color:var(--ink);font-size:50px;line-height:1.1">every layer sees<br><b class="hum">all</b> earlier maps</div>
+      <div class="label a" style="--d:.6s">dense block 1 · channels</div>
+      <div class="a" style="--d:3s"><span class="dstate" id="dstate">growth 4 · 2,746 params</span></div>
+    </div>
+  </div>
+  <div class="row a" style="--d:2.6s;gap:14px;justify-content:center;flex-wrap:wrap"><span class="chip">stem <b>5×3</b></span><span class="mono mute" style="font-size:30px">→</span><span class="chip">dense block <b>1</b></span><span class="mono mute" style="font-size:30px">→</span><span class="chip">pool + <b>1×1</b></span><span class="mono mute" style="font-size:30px">→</span><span class="chip">dense block <b>2</b></span><span class="mono mute" style="font-size:30px">→</span><span class="chip">avg pool → <b>2</b></span></div>
+  <aside class="notes">Small DenseNet (from the DS-CNN notebook): focused log-mel 48×30; stem 8 channels (5×3, stride 2) → dense block 1: 3 layers, each adds 4 new channels and CONCATENATES them to everything before (8 → 12 → 16 → 20): the arcs show every earlier map flowing into every later layer → transition: pooling + 1×1 to 12 channels → dense block 2: 2 more layers → global average pool → 2 logits. The slide flips between the full model (growth 4, 2,746 params) and the pruned one: structured channel pruning keeps the 2 strongest new channels per layer (growth 2, 1,360 params), then fine-tuning. Numbers in the benchmark table.</aside>
 </section>
 
-<section class="slide" data-name="4 · MobileNetV2" style="gap:30px;padding:80px 100px">
+<section class="slide" data-name="4 · MobileNetV2" data-anim="mbv2" style="gap:16px;padding:70px 100px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
     <div class="col" style="gap:10px"><div class="kicker a">model · Sandler et al. 2018, shrunk</div><h3 class="a" style="--d:.1s">Mobile<span class="blood">Net</span>V2</h3></div>
     <div class="chips a" style="--d:.2s"><span class="chip">input <b>40 × 30</b></span></div>
   </div>
-  <div class="row grow" style="gap:70px;align-items:center">
-    <svg viewBox="0 0 760 460" style="width:760px;height:460px" class="draw">
-      <rect x="20" y="170" width="90" height="120" rx="12" fill="#2a1a24" stroke="var(--blood)" stroke-width="3" class="a pop" style="--d:.3s"/>
-      <rect x="230" y="40" width="110" height="380" rx="14" fill="#2b2350" stroke="var(--violet)" stroke-width="3" class="a pop" style="--d:.6s"/>
-      <rect x="420" y="40" width="110" height="380" rx="14" fill="#13392f" stroke="var(--mint)" stroke-width="3" class="a pop" style="--d:.9s"/>
-      <rect x="650" y="170" width="90" height="120" rx="12" fill="#2a1a24" stroke="var(--blood)" stroke-width="3" class="a pop" style="--d:1.2s"/>
-      <path d="M110 230 L230 230 M340 230 L420 230 M530 230 L650 230" stroke="#555" stroke-width="4" fill="none" style="--len:600;--d:.4s"/>
-      <path d="M65 170 C 65 0, 695 0, 695 170" stroke="var(--hum)" stroke-width="4" fill="none" stroke-dasharray="10 10" style="--len:1200;--d:1.4s"/>
-      <text x="285" y="450" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="20">1×1 expand ×3</text>
-      <text x="475" y="450" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="20">3×3 depthwise</text>
-      <text x="695" y="320" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="20">1×1 project</text>
-      <text x="380" y="40" text-anchor="middle" fill="var(--hum)" font-family="JetBrains Mono" font-size="20" dy="-14">skip</text>
-    </svg>
-    <div class="col grow" style="gap:16px">
-      <div class="label a" style="--d:.5s">blocks (t, c, n, s)</div>
-      <div class="chips a" style="--d:.6s"><span class="chip">stem <b>8</b></span><span class="chip">1, <b>8</b>, 1, 1</span><span class="chip">3, <b>12</b>, 2, 2</span><span class="chip">3, <b>16</b>, 2, 2</span><span class="chip">3, <b>24</b>, 2, 1</span><span class="chip">head <b>48</b></span></div>
+  <div class="row grow" style="gap:40px;align-items:center">
+    <svg id="mbsvg" viewBox="0 0 1240 640" style="width:1180px;height:610px"></svg>
+    <div class="col grow" style="gap:30px">
+      <div class="label a" style="--d:.3s" id="mbkind">a normal residual block</div>
+      <div class="a" style="--d:.4s;font-size:58px;font-weight:800;letter-spacing:-.03em;line-height:1.05" id="mbshape">wide → <span class="mute">narrow</span><br>→ wide</div>
+      <div class="sub" style="color:var(--ink);font-size:40px;opacity:0;transition:opacity .8s" id="mbpoint">the <span class="hum">skip</span> joins the <b class="blood">thin</b> ends,<br>so little has to stay in memory</div>
+      <div class="chips a" style="--d:3.6s;margin-top:10px"><span class="chip">stem <b>8</b></span><span class="chip">blocks <b>8 · 12 · 16 · 24</b></span><span class="chip">head <b>48</b></span></div>
     </div>
   </div>
-  <aside class="notes">MobileNetV2 inverted residual: 1×1 expand (×3) → ReLU6 → 3×3 depthwise → ReLU6 → 1×1 linear projection (no activation: the linear bottleneck), skip when shapes match. Table 2 of the paper, shrunk to the MCU: stem 8; (t=1,c=8,n=1,s=1), (3,12,2,2), (3,16,2,2), (3,24,2,1); head 1×1 to 48, pool, dropout, linear. 14,506 params (just under 16 KB), 0.93 M MACs, 2.63 µJ (88% of it weights). Int8 test recall 0.743 ± 0.019 (3 seeds); Tanzania 0.863, UK lab 0.410. Our best raw accuracy.</aside>
+  <aside class="notes">Watch the block turn inside out. A normal ResNet bottleneck goes wide → narrow → wide and the skip connects the wide ends. MobileNetV2's inverted residual goes narrow → wide → narrow: a 1×1 conv EXPANDS the thin input ×3, a cheap 3×3 depthwise filters it, a 1×1 linear projection squeezes it back, and the skip connects the THIN ends. The moving slices show the tensor swelling and shrinking. Only the thin tensors are kept around for the skip, which keeps memory low. Shrunk from Table 2 of the paper: stem 8; stages 8, 12, 16, 24 channels (expansion 3); head 48. 14,506 params, 0.93 M MACs, 2.63 µJ. INT8 pooled recall 74.3% (3 seeds), our best raw score.</aside>
 </section>
 
 <section class="slide" data-name="4 · BC-ResNet" data-anim="bcres" style="gap:30px;padding:80px 100px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="col" style="gap:10px"><div class="kicker a">model · Kim et al. 2021 · ResNet (BC)</div><h3 class="a" style="--d:.1s">BC-<span class="night">ResNet</span>-1.25</h3></div>
+    <div class="col" style="gap:10px"><div class="kicker a">model · Kim et al. 2021</div><h3 class="a" style="--d:.1s">BC-<span class="night">ResNet</span>-1.25</h3></div>
     <div class="chips a" style="--d:.2s"><span class="chip">broadcasted <b>residual</b></span></div>
   </div>
   <div class="row grow" style="gap:50px;align-items:center;justify-content:center">
@@ -643,326 +715,234 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
 
 <section class="slide" data-name="4 · TC-ResNet" data-anim="tcres" style="gap:30px;padding:80px 100px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="col" style="gap:10px"><div class="kicker a">model · Choi et al. 2019 · ResNet (TC)</div><h3 class="a" style="--d:.1s">TC-<span class="mint">ResNet</span>8</h3></div>
-    <div class="chips a" style="--d:.2s"><span class="chip"><b>40 bands</b> = 40 channels</span><span class="chip">1-D, kernel <b>9</b> ≈ 0.6 s</span></div>
+    <div class="col" style="gap:10px"><div class="kicker a">model · Choi et al. 2019</div><h3 class="a" style="--d:.1s">TC-<span class="mint">ResNet</span>8</h3></div>
+    <div class="chips a" style="--d:.2s;flex-wrap:nowrap"><span class="chip"><b>40 bands</b> = 40 channels</span><span class="chip">1-D · kernel <b>9</b> ≈ 0.6 s</span></div>
   </div>
   <div class="grow" style="position:relative">
-    <canvas id="tccv" width="1680" height="470" style="width:1680px;height:470px"></canvas>
+    <canvas id="tccv" width="1680" height="470" style="width:1720px;height:481px"></canvas>
   </div>
   <aside class="notes">TC-ResNet (Temporal Convolution for real-time keyword spotting): treat the 40 mel bands as 40 input channels, convolve ONLY along time. The first layer sees all frequencies at once. Layout: stem 40→8 (k=3), three residual blocks 8→12→16→20 with k=9 stride 2 (frames 30→15→8→4), 1×1 strided shortcuts, average over time, linear. Widths halved from the paper (~66k) to fit 16 KB: 14,586 params, 555k MACs of which 432k are features, peak activations only 1.7 KB, 2.47 µJ (95% weights). Int8 0.723 (seed 0; fp32 over 3 seeds 0.720 ± 0.021). Best on the Tanzania field (0.886), weakest on UK lab (0.285): no notion of "nearby frequency" so a shifted wingbeat looks new.</aside>
 </section>
 
-<section class="slide" data-name="4 · MFCC: 20 numbers" data-anim="mfcc" style="gap:30px;padding:80px 100px">
+<section class="slide" data-name="4 · MFCC: 20 numbers" data-anim="mfcc" style="gap:20px;padding:70px 100px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="col" style="gap:10px"><div class="kicker a">features · MFCC flux</div><h3 class="a" style="--d:.1s">What if <span class="hum">20 numbers</span> are enough?</h3></div>
+    <div class="col" style="gap:10px"><div class="kicker a">features · MFCC</div><h3 class="a" style="--d:.1s">What if <span class="hum">20 numbers</span> are enough?</h3></div>
+    <div class="chips a" style="--d:.2s"><span class="chip">MLP <b>20 → 32 → 2</b> · <b>738</b> params</span></div>
   </div>
-  <canvas id="mfcccv" width="1680" height="520" class="grow" style="width:1680px;height:520px"></canvas>
-  <div class="row a" style="--d:.4s;gap:18px;justify-content:center"><span class="chip">log-mel <b>128×30</b></span><span class="mono mute" style="font-size:30px">→ DCT →</span><span class="chip">MFCC <b>20×30</b></span><span class="mono mute" style="font-size:30px">→ mean |Δt| →</span><span class="chip">flux <b>20</b></span><span class="mono mute" style="font-size:30px">→</span><span class="chip">MLP <b>20 → 32 → 2</b></span></div>
-  <aside class="notes">MFCC = DCT-II across the mel bands, keep 20 coefficients per frame. "Flux" = the mean absolute change between consecutive frames, per coefficient → 20 inputs per window, using only within-window differences (no absolute loudness, no rig rumble). Candidates: log-mel 2D CNN (control), MFCC 2D CNN (same net, shorter axis), MFCC 1D CNN (coefficients as channels, 2,522 params), flux logistic regression (42 params!), flux MLP with 1 hidden layer (738 params) or 2 hidden layers (1,234).</aside>
+  <canvas id="mfcccv" width="1680" height="520" style="width:1440px;height:446px;align-self:center"></canvas>
+  <div class="label a" style="--d:2.8s">FP32 pooled test recall · 3 seeds</div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:22px">
+    <div class="tile best a pop" style="--d:3s"><div class="tv mint"><span class="count" data-to="34.8" data-dec="1" data-suf="%" data-delay="3000"></span></div><div class="tn">2-layer flux MLP</div><div class="ts">738 params · 704 MACs</div></div>
+    <div class="tile a pop" style="--d:3.15s"><div class="tv"><span class="count" data-to="34.0" data-dec="1" data-suf="%" data-delay="3150"></span></div><div class="tn">3-layer flux MLP</div><div class="ts">1,234 params</div></div>
+    <div class="tile a pop" style="--d:3.3s"><div class="tv"><span class="count" data-to="30.9" data-dec="1" data-suf="%" data-delay="3300"></span></div><div class="tn">temporal 1D CNN</div><div class="ts">2,522 params</div></div>
+    <div class="tile a pop" style="--d:3.45s"><div class="tv"><span class="count" data-to="27.3" data-dec="1" data-suf="%" data-delay="3450"></span></div><div class="tn">flux logistic</div><div class="ts">42 params</div></div>
+    <div class="tile a pop" style="--d:3.6s"><div class="tv blood"><span class="count" data-to="20.2" data-dec="1" data-suf="%" data-delay="3600"></span></div><div class="tn">2D CNN on MFCC</div><div class="ts">coefficient × time</div></div>
+  </div>
+  <aside class="notes">MFCC = DCT across the mel bands, keep 20 coefficients per frame. "Flux" = the mean absolute frame-to-frame change of each coefficient → 20 inputs per window. The best MFCC model in the three-seed sweep is the two-layer MLP, 20 → 32 → 2 with one ReLU hidden layer: 34.8% FP32, 34.6% INT8, only 738 parameters and 704 model MACs. But the full pipeline still costs about 1.01 M MAC-equivalents, because the 128-band frontend runs first. Other MFCC models: three-layer flux MLP 34.0%, temporal 1D CNN 30.9%, flux logistic regression 27.3%, 2D CNN on the coefficient-by-time matrix 20.2%.</aside>
 </section>
 
-<section class="slide" data-name="4 · Benchmark (all models)" style="gap:24px;padding:56px 90px">
+<section class="slide" data-name="4 · Benchmark (all models)" style="gap:18px;padding:56px 90px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
     <h3 class="a">Every model, <span class="hum">one table</span></h3>
-    <div class="cite a fade">int8 · test recall @ 1% FA · energy incl. features (card formula)</div>
+    <div class="cite a fade">pooled test recall @ 1% false alarms · µJ: INT8, incl. features</div>
   </div>
-  <table class="zoo a fade" style="--d:.2s" id="zootable"></table>
-  <aside class="notes">Every model in our notebooks (architectures on the previous slides; DenseNets from the DS-CNN notebook). Params bar is to scale. Peak act. = peak activation memory (SRAM) from the course profiler, int8, including tensors kept alive for skip connections; the card allows 32 KB. BC-ResNet-1.25 is the hungriest at 23.4 KB because its frequency-wise blocks keep full-resolution maps; TC-ResNet needs only 1.6 KB since its maps are 1-D. For the pruned finalists we show the unpruned peak as an upper bound. Recall numbers are int8, mean of 3 seeds unless marked (TC-ResNet: deployed seed 0). Pipelines differ slightly between notebooks (features, augmentation), so compare within rows with care. The bottom two are our compressed finalists, coming up after the break.</aside>
-</section>
-
-<section class="slide" data-name="4 · Recall vs energy" data-anim="scatter" style="gap:20px;padding:70px 100px">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">Up and to the <span class="mint">left</span></h3>
-    <div class="cite a fade">hover a dot</div>
-  </div>
-  <svg id="zoosvg" viewBox="0 0 1720 800" class="grow" style="width:100%"></svg>
-  <aside class="notes">x: energy per window (log scale), y: int8 test recall. Card's wall at 4 µJ, our own wall at 1 µJ. Everything that works well (MobileNetV2, BC-ResNet, TC-ResNet) sits between 2.4 and 2.7 µJ: fine for the card, too expensive for us. The DS-CNNs and the Small DenseNet show that a smaller architecture can live under 1 µJ (Small DenseNet: 0.732 at 0.78 µJ, the best uncompressed model under our line). The question for the break: can we squeeze the best models under 1 µJ without losing recall?</aside>
+  <table class="zoo" id="zootable" style="font-size:25px"><tr><th>model</th><th>input</th><th style="text-align:left">params</th><th>MACs</th><th>peak act.</th><th style="text-align:left">µJ / window</th><th>FP32</th><th>INT8</th></tr><tr class="grp a fade" style="--d:0.20s"><td colspan="8">log-mel</td></tr><tr class="a fade" style="--d:0.29s"><td><span style="color:#8b8a98">●</span> Original baseline</td><td>128×30</td><td style="text-align:left"><span class="pb" style="width:69px;background:#8b8a98"></span>5,954</td><td>1.59 M</td><td class="pk">11.5 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:0.59s;width:77px;background:#55556a"></span><span style="color:var(--ink)">1.36</span></td><td class="mute">25.0%</td><td><b>24.3%</b></td></tr><tr class="a fade" style="--d:0.38s"><td><span style="color:#8b8a98">●</span> Base CNN · 40 bands + noise</td><td>40×30</td><td style="text-align:left"><span class="pb" style="width:69px;background:#8b8a98"></span>5,954</td><td>0.63 M</td><td class="pk">3.6 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:0.68s;width:63px;background:#55556a"></span><span style="color:var(--ink)">1.11</span></td><td class="mute">61.7%</td><td><b>61.7%</b></td></tr><tr class="a fade" style="--d:0.47s"><td><span style="color:#8b8a98">●</span> Base CNN · 32 bands</td><td>32×30</td><td style="text-align:left"><span class="pb" style="width:69px;background:#8b8a98"></span>5,954</td><td>0.36 M</td><td class="pk">2.9 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:0.77s;width:60px;background:#55556a"></span><span style="color:var(--ink)">1.05</span></td><td class="mute">72.1%</td><td><b>72.2%</b></td></tr><tr class="a fade" style="--d:0.56s"><td><span style="color:#5ef2b0">●</span> DS-CNN wide</td><td>48×30</td><td style="text-align:left"><span class="pb" style="width:34px;background:#5ef2b0"></span>2,954</td><td>0.75 M</td><td class="pk">6.3 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:0.86s;width:40px;background:var(--mint)"></span><span style="color:var(--mint)">0.696</span></td><td class="mute">72.7%</td><td><b>72.0%</b></td></tr><tr class="a fade" style="--d:0.65s"><td><span style="color:#5ef2b0">●</span> DS-CNN compact</td><td>48×30</td><td style="text-align:left"><span class="pb" style="width:17px;background:#5ef2b0"></span>1,478</td><td>0.59 M</td><td class="pk">4.2 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:0.95s;width:23px;background:var(--mint)"></span><span style="color:var(--mint)">0.406</span></td><td class="mute">67.4%</td><td><b>67.3%</b></td></tr><tr class="a fade" style="--d:0.74s"><td><span style="color:#ff8a5c">●</span> Small DenseNet</td><td>48×30</td><td style="text-align:left"><span class="pb" style="width:32px;background:#ff8a5c"></span>2,746</td><td>1.04 M</td><td class="pk">14.1 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:1.04s;width:44px;background:var(--mint)"></span><span style="color:var(--mint)">0.777</span></td><td class="mute">–</td><td><b>73.2%</b></td></tr><tr class="a fade" style="--d:0.83s"><td><span style="color:#b07cff">●</span> TC-ResNet8</td><td>40×30</td><td style="text-align:left"><span class="pb" style="width:170px;background:#b07cff"></span>14,586</td><td>0.33 M</td><td class="pk">1.6 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:1.13s;width:138px;background:#55556a"></span><span style="color:var(--ink)">2.41</span></td><td class="mute">72.1%</td><td><b>71.6%</b></td></tr><tr class="a fade" style="--d:0.92s"><td><span style="color:#6a74ff">●</span> BC-ResNet-1.25</td><td>40×30</td><td style="text-align:left"><span class="pb" style="width:146px;background:#6a74ff"></span>12,507</td><td>1.46 M</td><td class="pk">23.4 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:1.22s;width:148px;background:#55556a"></span><span style="color:var(--ink)">2.59</span></td><td class="mute">–</td><td><b>70.6%</b></td></tr><tr class="a fade" style="--d:1.01s"><td><span style="color:#ff4a3d">●</span> MobileNetV2</td><td>40×30</td><td style="text-align:left"><span class="pb" style="width:169px;background:#ff4a3d"></span>14,506</td><td>0.93 M</td><td class="pk">11.7 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:1.31s;width:150px;background:#55556a"></span><span style="color:var(--ink)">2.63</span></td><td class="mute">–</td><td><b>74.3%</b></td></tr><tr class="grp a fade" style="--d:1.10s"><td colspan="8">MFCC</td></tr><tr class="a fade" style="--d:1.19s"><td><span style="color:#ffcf4a">●</span> 2-layer flux MLP</td><td>20</td><td style="text-align:left"><span class="pb" style="width:9px;background:#ffcf4a"></span>738</td><td>1.01 M</td><td class="pk">52 B</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:1.49s;width:20px;background:var(--mint)"></span><span style="color:var(--mint)">0.351</span></td><td class="mute">34.8%</td><td><b>34.6%</b></td></tr><tr class="a fade" style="--d:1.28s"><td><span style="color:#ffcf4a">●</span> 3-layer flux MLP</td><td>20</td><td style="text-align:left"><span class="pb" style="width:14px;background:#ffcf4a"></span>1,234</td><td>1.01 M</td><td class="pk">52 B</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:1.58s;width:25px;background:var(--mint)"></span><span style="color:var(--mint)">0.43</span></td><td class="mute">34.0%</td><td><b>34.0%</b></td></tr><tr class="a fade" style="--d:1.37s"><td><span style="color:#ffcf4a">●</span> 1D CNN</td><td>20×30</td><td style="text-align:left"><span class="pb" style="width:29px;background:#ffcf4a"></span>2,522</td><td>1.03 M</td><td class="pk">720 B</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:1.67s;width:37px;background:var(--mint)"></span><span style="color:var(--mint)">0.641</span></td><td class="mute">30.9%</td><td><b>30.8%</b></td></tr><tr class="a fade" style="--d:1.46s"><td><span style="color:#ffcf4a">●</span> flux logistic</td><td>20</td><td style="text-align:left"><span class="pb" style="width:3px;background:#ffcf4a"></span>42</td><td>1.01 M</td><td class="pk">22 B</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:1.76s;width:14px;background:var(--mint)"></span><span style="color:var(--mint)">0.239</span></td><td class="mute">27.3%</td><td><b>27.5%</b></td></tr><tr class="a fade" style="--d:1.55s"><td><span style="color:#ffcf4a">●</span> 2D CNN</td><td>20×30</td><td style="text-align:left"><span class="pb" style="width:69px;background:#ffcf4a"></span>5,954</td><td>1.12 M</td><td class="pk">1.8 KB</td><td style="text-align:left;white-space:nowrap"><span class="pb a gx" style="--d:1.85s;width:69px;background:#55556a"></span><span style="color:var(--ink)">1.22</span></td><td class="mute">20.2%</td><td><b>20.1%</b></td></tr></table>
+  <aside class="notes">The reference for everything that follows. FP32 is the starting accuracy; the INT8 column (post-training quantization unless noted) is what deploys, and its energy is the starting cost. Peak act. = peak model activation memory at int8 (the card allows 32 KB; BC-ResNet is the hungriest at 23.4 KB; DenseNet includes its concatenation buffers). Small DenseNet INT8 is the 3-seed PTQ result. The comparisons are full pipelines: features and training differ between rows. Notice the pattern: the best recalls (MobileNetV2, TC-ResNet, BC-ResNet) cost 2.4–2.6 µJ; the MFCC models are cheap but plateau near 35%.</aside>
 </section>
 
 <!-- ═════════════════════════════ 05 THE BREAK: OUR BUDGET ═════════════════════════════ -->
-<section class="slide divider center" data-name="05 · BREAK: our own budget" data-anim="morph">
-  <div class="num a">05 · INTERMISSION</div>
-  <div class="huge" style="font-size:520px;line-height:.9"><span id="morphv" class="hum">4</span><span style="font-size:200px"> µJ</span></div>
-  <h2 class="a" style="--d:2.4s;font-size:110px">We set our <span class="mint">own</span> budget.</h2>
-  <aside class="notes">The card allows 4 µJ per window. We decided that's not the right compass. We impose 1 µJ, 4× tighter, and keep every other budget line. Why? Next slides.</aside>
-</section>
-
-<section class="slide full" data-name="5 · Energy is the compass">
+<section class="slide full" data-name="05 · BREAK: our own budget" data-anim="morph">
   <div class="bg"><img src="media/africa-night.jpg" alt="Africa at night" style="object-position:50% 45%" class="kenburns"></div>
   <div class="shade-l"></div>
-  <div class="abs" style="left:120px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:40px;width:900px">
-    <div class="kicker a">energy as the compass</div>
-    <div class="a" style="--d:.3s"><div class="big hum" style="font-size:200px">~600 M</div><div class="sub" style="color:var(--ink)">people in sub-Saharan Africa<br>live without electricity</div></div>
-    <div class="a" style="--d:1.2s"><div class="big blood" style="font-size:200px"><span class="count" data-to="94" data-suf="%" data-delay="1200"></span></div><div class="sub" style="color:var(--ink)">of malaria cases are in Africa</div></div>
+  <div class="abs" style="left:110px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:16px;width:900px">
+    <div class="kicker a">05 · intermission · our own budget</div>
+    <div class="huge" style="font-size:300px;line-height:1;display:flex;align-items:baseline;gap:26px"><span id="morphv" class="hum">4</span><span style="font-size:130px;letter-spacing:-.03em">µJ</span></div>
+    <h2 class="a" style="--d:2.4s;font-size:96px">We set our <span class="mint">own</span> budget.</h2>
+    <div class="row a" style="--d:3.2s;gap:24px;align-items:baseline;margin-top:24px"><span class="big hum" style="font-size:120px">~600 M</span><span class="sub" style="color:var(--ink);font-size:40px">people in sub-Saharan Africa<br>live without electricity</span></div>
   </div>
-  <div class="credit">Africa at night · NASA GSFC / NOAA NGDC · public domain · IEA Tracking SDG7 · WHO WMR 2024</div>
-  <aside class="notes">Look at this map: the darkness is where people live without the grid. Roughly 600 million people in sub-Saharan Africa have no electricity access (IEA, Tracking SDG7; about 4 in 5 of the world's unelectrified), and 94% of malaria cases are in Africa. The places that need mosquito surveillance most are exactly the places where there is no socket to plug a sensor into, and where someone has to walk to replace a battery. Energy isn't an engineering detail here: it decides whether the device exists at all.</aside>
+  <div class="abs col" style="right:90px;top:90px;width:660px;gap:22px">
+    <div class="mcard a left" style="--d:.6s;padding:34px 38px;gap:12px;flex:none"><div class="glow" style="background:#8b8a98"></div>
+      <div class="label">the card's target</div>
+      <div style="font-size:48px;font-weight:800;letter-spacing:-.03em">Cortex-M4/M7<span class="mute">-class</span></div>
+      <div class="mono mute" style="font-size:24px;white-space:nowrap">emulated · counted · <b style="color:var(--ink)">4 µJ</b> per window</div>
+    </div>
+    <div class="mcard a left" style="--d:2.2s;padding:34px 38px;gap:14px;flex:none;border-color:rgba(255,207,74,.5)"><div class="glow" style="background:var(--hum)"></div>
+      <div class="label">the chip we pick</div>
+      <div style="font-size:60px;font-weight:800;letter-spacing:-.03em">Ambiq <span class="hum">Apollo3 Blue</span></div>
+      <div class="chips" style="gap:12px"><span class="chip" style="font-size:24px;padding:10px 18px">Cortex-<b>M4F</b></span><span class="chip" style="font-size:24px;padding:10px 18px"><b>48</b> MHz</span><span class="chip" style="font-size:24px;padding:10px 18px"><b>1 MB</b> flash</span><span class="chip" style="font-size:24px;padding:10px 18px"><b>384 KB</b> SRAM</span><span class="chip" style="font-size:24px;padding:10px 18px">≈ <b>6 µA/MHz</b></span></div>
+      <div class="mono" style="font-size:26px;white-space:nowrap">same budgets · <b class="mint">1 µJ</b> per window</div>
+    </div>
+    <div class="row a" style="--d:3.8s;gap:22px;align-items:center">
+      <svg viewBox="0 0 120 120" style="width:104px;height:104px" class="float"><circle cx="60" cy="60" r="56" fill="#c9c9d3"/><circle cx="60" cy="60" r="47" fill="#e6e6ee"/><text x="60" y="68" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="22" fill="#222">CR2032</text></svg>
+      <div class="sub" style="color:var(--ink);font-size:32px">one coin cell, no socket:<br><b class="hum">22,500</b> decisions a night</div>
+    </div>
+  </div>
+  <div class="credit">Africa at night: NASA GSFC / NOAA NGDC (public domain) · electricity access: IEA, Tracking SDG7 · chip: Ambiq Apollo3 Blue product page · card: capstone targets.md</div>
+  <aside class="notes">The break. The card allows 4 µJ per window on a generic Cortex-M4/M7-class microcontroller, emulated: the budgets are counted with the course profiler (16 KB int8 weights, 32 KB peak activations, 100 ms at an assumed 50 M MAC/s), not measured on a part. We tie ourselves to a real chip, the Ambiq Apollo3 Blue: Cortex-M4F at 48 MHz (96 MHz burst), 1 MB flash, 384 KB SRAM, around 6 µA/MHz, built for always-on listening. Same class, so every budget carries over, but we tighten energy to 1 µJ, 4× stricter. Why: roughly 600 million people in sub-Saharan Africa have no electricity (IEA), and that's where malaria is. The sensor runs on one coin cell in a forest, 12 hours × 1.92 s = 22,500 decisions a night. (The SparkFun Edge board that carried this chip is retired; the chip itself is still sold.)</aside>
 </section>
 
-<section class="slide" data-name="5 · No socket, one coin cell" data-anim="battery" style="flex-direction:row;gap:100px;align-items:center;justify-content:center">
-  <svg viewBox="0 0 420 420" style="width:460px;height:460px" class="a pop">
-    <circle cx="210" cy="210" r="190" fill="#c9c9d3"/><circle cx="210" cy="210" r="168" fill="#e6e6ee"/>
-    <circle cx="210" cy="210" r="190" fill="none" stroke="#8d8d99" stroke-width="6"/>
-    <text x="210" y="200" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="78" fill="#222">CR2032</text>
-    <text x="210" y="260" text-anchor="middle" font-family="JetBrains Mono" font-size="28" fill="#555">3 V · 225 mAh</text>
-    <text x="210" y="300" text-anchor="middle" font-family="JetBrains Mono" font-size="28" fill="#555">≈ 2.4 kJ</text>
-  </svg>
-  <div class="col" style="gap:30px;width:860px">
-    <div class="kicker a">model energy · one night</div>
-    <div class="row a" style="--d:.3s;gap:24px;align-items:baseline"><span class="big" style="font-size:150px"><span class="count" data-to="22500" data-delay="300"></span></span><span class="sub">windows</span></div>
-    <div class="row a" style="--d:.6s;gap:24px;align-items:baseline"><span class="mono mute" style="font-size:60px">×</span><span class="big hum" style="font-size:150px">0.96 µJ</span></div>
-    <div class="row a" style="--d:1s;gap:24px;align-items:baseline"><span class="mono mute" style="font-size:60px">=</span><span class="big mint" style="font-size:150px">22 mJ</span></div>
-    <div class="sub a" style="--d:1.6s;color:var(--ink)">The model stops being the battery bill.<br><span class="mute">Next bill: the microphone.</span></div>
-  </div>
-  <aside class="notes">Card formula only: 22,500 windows × 0.96 µJ ≈ 22 mJ per night for inference. A CR2032 coin cell holds ~225 mAh × 3 V ≈ 2.4 kJ. HONEST CAVEAT: the card formula counts data movement and arithmetic at 45 nm, not the whole chip. A real Cortex-M4 at 48 MHz draws ~0.3 mA (~1 mW); our 14 ms burst would be ~10–15 µJ. Still well under a joule per night. Either way the always-on microphone and sleep current become the dominant cost, which is exactly where we want to be: the ML is no longer what stops the device from existing.</aside>
-</section>
-
-<section class="slide" data-name="5 · From a class of chips to one chip" style="flex-direction:row;gap:50px;align-items:stretch;padding:90px 100px">
-  <div class="mcard a left" style="--d:.1s"><div class="glow" style="background:#8b8a98"></div>
-    <div class="label">the chit card's target</div>
-    <h3>Cortex-M4/M7<span class="mute">-class</span></h3>
-    <div class="mono mute" style="font-size:26px">no part number · emulated</div>
-    <div class="chips" style="margin-top:20px"><span class="chip">16 KB · 32 KB</span><span class="chip">50 M MAC/s <b>assumed</b></span><span class="chip">45 nm energy <b>table</b></span></div>
-    <div class="big mute" style="font-size:190px;margin-top:auto;line-height:.9">4 µJ</div>
-    <div class="label">counted, not measured</div>
-  </div>
-  <div class="big a fade" style="--d:.5s;align-self:center;font-size:120px;color:#444">→</div>
-  <div class="mcard a left" style="--d:.7s"><div class="glow" style="background:var(--hum)"></div>
-    <div class="label">the one we pick</div>
-    <h3>Ambiq <span class="hum">Apollo3 Blue</span></h3>
-    <div class="mono mute" style="font-size:26px">a real part · Cortex-M4F</div>
-    <div class="chips" style="margin-top:20px"><span class="chip"><b>48 MHz</b> · 96 turbo</span><span class="chip"><b>1 MB</b> · <b>384 KB</b></span><span class="chip">≈ <b>6 µA/MHz</b></span></div>
-    <div class="big mint" style="font-size:190px;margin-top:auto;line-height:.9">1 µJ</div>
-    <div class="label">same class · same budgets · tighter energy</div>
-  </div>
-  <aside class="notes">Two microcontrollers, to be precise. (1) The chit card's constraint is a CLASS, not a chip: "MCU: a microcontroller (Cortex-M4/M7-class, emulated)" (capstone/targets.md). It names no part number; budgets are counted with the course profiler (16 KB int8 weights, 32 KB peak activations, 100 ms at an assumed 50 M MAC/s, 4 µJ with the Horowitz 45 nm table). (2) The chip we tie our models to: Ambiq Apollo3 Blue, Cortex-M4F, 48 MHz nominal with 96 MHz TurboSPOT, 1 MB flash, 384 KB SRAM, about 6 µA/MHz (Ambiq datasheet / product page). It's inside the card's class, so the budgets carry over unchanged; we only tighten the energy line to 1 µJ.</aside>
-</section>
-
-<section class="slide" data-name="5 · Meet our microcontroller" data-anim="chip" style="flex-direction:row;gap:70px;align-items:center;padding:70px 100px">
-  <svg id="chipsvg" viewBox="0 0 760 760" style="width:760px;height:760px" class="a pop">
-    <defs><radialGradient id="dieglow"><stop offset="0" stop-color="#ffcf4a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf4a" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="380" cy="380" r="360" fill="url(#dieglow)" class="pulse"/>
-    <g id="pins" fill="#b9b9c6"></g>
-    <rect x="170" y="170" width="420" height="420" rx="26" fill="#17171f" stroke="#3b3b4e" stroke-width="4"/>
-    <circle cx="210" cy="210" r="12" fill="#2a2a38"/>
-    <rect x="270" y="270" width="220" height="220" rx="10" fill="#22202c" stroke="var(--hum)" stroke-width="2" opacity=".9"/>
-    <g id="diegrid" stroke="rgba(255,207,74,.25)" stroke-width="1"></g>
-    <text x="380" y="545" text-anchor="middle" font-family="JetBrains Mono" font-size="22" fill="#8b8a98" letter-spacing="3">CORTEX-M4F</text>
-    <text x="380" y="248" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="34" fill="#f2efe6">APOLLO3 BLUE</text>
-    <g id="flow"></g>
-  </svg>
-  <div class="col grow" style="gap:26px">
-    <div class="kicker a">our microcontroller</div>
-    <h2 class="a" style="--d:.15s;font-size:120px">Ambiq<br><span class="hum">Apollo3 Blue</span></h2>
-    <div class="chips a" style="--d:.5s"><span class="chip">Arm <b>Cortex-M4F</b></span><span class="chip"><b>48 MHz</b> (96 burst)</span><span class="chip"><b>1 MB</b> flash</span><span class="chip"><b>384 KB</b> SRAM</span><span class="chip">≈ <b>6 µA/MHz</b></span><span class="chip">BLE <b>5</b></span></div>
-    <div class="row a" style="--d:.9s;gap:18px;flex-wrap:wrap"><span class="tag">on the SparkFun Edge board</span><span class="tag" style="background:rgba(94,242,176,.12);color:var(--mint)">2 MEMS mics</span><span class="tag" style="background:rgba(106,116,255,.15);color:var(--night)">coin-cell powered</span></div>
-  </div>
-  <aside class="notes">The card names no chip, only "a Cortex-M4/M7-class MCU". We tie our models to a real one: the Ambiq Apollo3 Blue. Why this one: (1) it's a Cortex-M4F, exactly the card's class; at 48 MHz with SIMD MACs ≈ the card's 50 M MAC/s; (2) sub-threshold design, around 6 µA/MHz, one of the lowest-power M4s, built for always-on listening; (3) 1 MB flash / 384 KB SRAM, so our 16 KB / 32 KB budgets are a small corner of it; (4) it's the chip on the SparkFun Edge board, built with Google for TensorFlow Lite Micro keyword spotting, with two MEMS microphones on board and a CR2032 holder. Keyword spotting is the closest cousin of our task. Alternatives we considered: STM32L4 (Cortex-M4, ultra-low-power), nRF52840 (M4F + BLE). Specs checked against Ambiq's datasheet/product page. Note: the SparkFun Edge board itself is now retired by SparkFun; the Apollo3 Blue chip is still sold (e.g. Digi-Key AMA3B1KK).</aside>
-</section>
-
-<section class="slide" data-name="5 · The two models on the chip" style="gap:44px;padding:80px 110px;justify-content:center">
+<!-- ═════════════════════════════ 06 COMPRESSION ═════════════════════════════ -->
+<section class="slide" data-name="6 · Step 0: INT8" data-anim="bits" style="gap:40px;justify-content:center;padding:80px 110px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">Two models, <span class="hum">one chip</span></h3>
-    <div class="chips a" style="--d:.2s"><span class="chip"><span class="blood">■</span> MobileNetV2 · prune60 + 4-bit</span><span class="chip"><span class="night">■</span> BC-ResNet · prune40 + 4-bit</span></div>
-  </div>
-  <div class="col" style="gap:40px">
-    <div class="col a" style="--d:.3s;gap:12px">
-      <div class="row" style="justify-content:space-between"><span class="label">flash · 1 MB</span><span class="mono" style="font-size:24px"><b class="blood">4.6 KB</b> + <b class="night">3.5 KB</b> = 0.8%</span></div>
-      <div style="height:64px;background:#15151f;border-radius:14px;position:relative;overflow:hidden;display:flex"><div class="a gx" style="--d:.8s;width:0.45%;min-width:14px;background:var(--blood)"></div><div class="a gx" style="--d:1s;width:0.35%;min-width:11px;background:var(--night)"></div><div class="a gx" style="--d:.5s;position:absolute;left:0;top:0;bottom:0;width:1.6%;border-right:3px dashed var(--hum)"></div></div>
-      <div class="cite">dashed: card limit 16 KB</div>
-    </div>
-    <div class="col a" style="--d:1.2s;gap:12px">
-      <div class="row" style="justify-content:space-between"><span class="label">SRAM · 384 KB</span><span class="mono" style="font-size:24px">peak ≤ <b class="blood">11.7 KB</b> / <b class="night">23.4 KB</b> · budget <b class="hum">32 KB</b> = 8%</span></div>
-      <div style="height:64px;background:#15151f;border-radius:14px;overflow:hidden;position:relative"><div class="a gx" style="--d:1.5s;width:8.3%;height:100%;background:repeating-linear-gradient(45deg,rgba(255,207,74,.35) 0 10px,transparent 10px 20px)"></div><div class="a gx" style="--d:1.7s;position:absolute;left:0;top:0;height:50%;width:3.05%;background:var(--blood)"></div><div class="a gx" style="--d:1.9s;position:absolute;left:0;bottom:0;height:50%;width:6.1%;background:var(--night)"></div></div>
-    </div>
-    <div class="col a" style="--d:2s;gap:12px">
-      <div class="row" style="justify-content:space-between"><span class="label">one window · 1,920 ms</span><span class="mono" style="font-size:24px">busy <b class="blood">14 ms</b> / <b class="night">17 ms</b> · &lt; 1%</span></div>
-      <div style="height:64px;background:#15151f;border-radius:14px;position:relative;overflow:hidden"><div class="a gx" style="--d:2.3s;position:absolute;left:0;top:0;height:50%;width:0.73%;min-width:10px;background:var(--blood)"></div><div class="a gx" style="--d:2.5s;position:absolute;left:0;bottom:0;height:50%;width:0.89%;min-width:12px;background:var(--night)"></div><div class="abs" style="left:2%;top:0;bottom:0;display:flex;align-items:center;font-family:var(--mono);font-size:20px;color:var(--mute)">… sleep …</div></div>
-    </div>
-  </div>
-  <aside class="notes">Our two finalists, mapped onto the Apollo3 Blue. Weights: 4.6 KB (MobileNetV2 channel-pruned to 60% + 4-bit QAT) and 3.5 KB (BC-ResNet pruned to 40% + 4-bit), both could live in flash side by side and still use under 1% of it. Activations: peak at most 11.7 KB (MobileNetV2) and 23.4 KB (BC-ResNet), measured on the unpruned models with the course profiler incl. skip tensors; pruning only lowers them. Both under the 32 KB budget, which is itself 8% of the chip's SRAM. Time: 14 ms and 17 ms of compute per 1.92-s window at 50 M MAC/s: the core sleeps more than 99% of the time. That's what an always-listening battery device needs.</aside>
-</section>
-
-<section class="slide" data-name="5 · Road to < 1 µJ" style="gap:34px;padding:70px 100px">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="col" style="gap:10px"><div class="kicker a">compression ladder · MobileNetV2</div><h3 class="a" style="--d:.1s">Down the ladder</h3></div>
-    <div class="chips a" style="--d:.2s"><span class="chip"><span class="hum">■</span> energy µJ</span><span class="chip"><span class="mint">●</span> recall</span></div>
-  </div>
-  <svg id="laddersvg" viewBox="0 0 1720 700" class="grow" style="width:100%"></svg>
-  <aside class="notes">Every config: 3 seeds, scored in int8 ONNX Runtime; fine-tuning distilled from the unpruned model (α 0.5, T 2). int8: 2.63 µJ, 0.743. 4-bit QAT (first/last layer kept at 8 bits): 1.59 µJ, 0.742, free accuracy-wise but not enough. Magnitude pruning 75% (needs a 1-byte index per kept weight): 1.58 µJ, 0.678, worst per byte. Channel pruning to 60%: 1.52, 0.713. Prune60 + 4-bit: 0.96 µJ, 0.740 ✓, crosses the line with essentially no loss. Prune40 + 4-bit: 0.75, 0.730. Prune25 + 4-bit: 0.46, 0.648: the cliff below ~40% of the parameters.</aside>
-</section>
-
-<section class="slide" data-name="5 · Every config, every model" style="gap:24px;padding:60px 90px">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">Left of the red line = under 1 µJ</h3>
-    <div class="cite a fade">humbug_Salim_run.ipynb</div>
-  </div>
-  <div class="paper a blur" style="--d:.2s;padding:18px"><img src="media/nb/Salim_run_c15_0.png" alt="recall vs energy for every config"></div>
-  <aside class="notes">The full picture from our compression notebook: grey baseline, blue BC-ResNet-1.25, red MobileNetV2; triangles = channel-pruned + 4-bit QAT. Left panel all test sites, right panel UK lab only, where BC-ResNet stays on top at every compression level.</aside>
-</section>
-
-<section class="slide" data-name="5 · The two finalists" style="flex-direction:row;gap:50px;align-items:stretch;padding:90px 100px">
-  <div class="mcard a left" style="--d:.1s"><div class="glow" style="background:var(--blood)"></div>
-    <div class="label">winner · best recall</div>
-    <h3>MobileNetV2</h3><div class="mono mute" style="font-size:26px">channel-pruned to 60% + 4-bit QAT</div>
-    <div class="big mint" style="font-size:170px">0.740</div><div class="label">recall · was 0.743</div>
-    <div class="chips"><span class="chip ok"><b>0.96 µJ</b> · 2.7× less</span><span class="chip">4.6 KB</span><span class="chip">14 ms</span></div>
-  </div>
-  <div class="mcard a left" style="--d:.5s"><div class="glow" style="background:var(--night)"></div>
-    <div class="label">alternative · best on UK lab</div>
-    <h3>BC-ResNet-1.25</h3><div class="mono mute" style="font-size:26px">channel-pruned to 40% + 4-bit QAT</div>
-    <div class="big" style="font-size:170px">0.678</div><div class="label">recall · UK lab <b class="hum">0.440</b></div>
-    <div class="chips"><span class="chip ok"><b>0.89 µJ</b> · 2.9× less</span><span class="chip">3.5 KB</span><span class="chip">17 ms</span></div>
-  </div>
-  <aside class="notes">Recommendation: MobileNetV2, channel-pruned to 60% + 4-bit QAT: 0.740 ± 0.020 (essentially the uncompressed 0.743) at 0.96 µJ, 2.7× less energy. If you want margin under 1 µJ (e.g. the real energy per byte is higher than the card's), take the 40% version: 0.75 µJ for about one point of recall. If the UK lab / Culex case matters most, BC-ResNet pruned to 40% + 4-bit: 0.678 overall but 0.44 on test B, at 0.89 µJ. Caveat: 4-bit weights need int4 kernels on the MCU, or unpacking on the fly.</aside>
-</section>
-
-<!-- ═════════════════════════════ 06 QUANTIZATION ═════════════════════════════ -->
-<section class="slide divider" data-name="06 · Quantization">
-  <div class="ghost">06</div>
-  <div class="num a">06 · QUANTIZATION TECHNIQUES</div>
-  <h2 class="a" style="--d:.15s">Fewer <span class="hum">bits</span>,<br>same hum</h2>
-</section>
-
-<section class="slide" data-name="6 · What quantization does" data-anim="quant" style="gap:30px;padding:80px 100px">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">Snap every number to a <span class="hum">grid</span></h3>
-    <div class="row a" style="--d:.2s;gap:20px;align-items:baseline"><span class="big hum" id="qbits" style="font-size:150px">8</span><span class="sub">bits · <span id="qlev">256</span> levels</span></div>
-  </div>
-  <canvas id="quantcv" width="1680" height="600" class="grow" style="width:1680px;height:600px"></canvas>
-  <aside class="notes">Quantization maps float weights/activations to integers: x ≈ scale × (q − zero_point). 8 bits = 256 levels; 4 bits = 16; 2 bits = 4. Fewer bits → fewer bytes read from flash (our dominant energy term) and cheaper integer math, at the price of rounding error. Watch the error (shaded) explode as we go from 8 to 2 bits.</aside>
-</section>
-
-<section class="slide" data-name="6 · PTQ vs QAT" style="gap:60px;justify-content:center;padding:80px 110px">
-  <div class="col" style="gap:20px">
-    <div class="row a left" style="--d:.1s;gap:24px">
-      <span class="tag" style="width:120px;text-align:center">PTQ</span>
-      <span class="chip">train <b>fp32</b></span><span class="mono mute" style="font-size:36px">→</span>
-      <span class="chip">calibrate on <b>512</b> windows</span><span class="mono mute" style="font-size:36px">→</span>
-      <span class="chip">export <b>int8</b></span>
-    </div>
-    <div class="cite a fade" style="--d:.4s;margin-left:144px">post-training · ONNX Runtime static, QDQ, per tensor</div>
-  </div>
-  <div class="col" style="gap:20px">
-    <div class="row a left" style="--d:.8s;gap:24px">
-      <span class="tag" style="width:120px;text-align:center;background:rgba(94,242,176,.12);color:var(--mint)">QAT</span>
-      <span class="chip">train fp32</span><span class="mono mute" style="font-size:36px">→</span>
-      <span class="chip ok">train <b>with fake-quant</b> ⟳</span><span class="mono mute" style="font-size:36px">→</span>
-      <span class="chip">export <b>int8 / int4</b></span>
-    </div>
-    <div class="cite a fade" style="--d:1.1s;margin-left:144px">quantization-aware · straight-through gradients · per channel</div>
-  </div>
-  <div class="col" style="gap:20px">
-    <div class="row a left" style="--d:1.5s;gap:24px">
-      <span class="tag" style="width:120px;text-align:center;background:rgba(176,124,255,.15);color:var(--violet)">HGQ2</span>
-      <span class="chip">each weight <b>learns its own bit-width</b></span><span class="mono mute" style="font-size:36px">+</span><span class="chip">penalty <b>β · EBOPs</b></span>
-    </div>
-    <div class="cite a fade" style="--d:1.8s;margin-left:144px">high-granularity quantization · Sun et al.</div>
-  </div>
-  <aside class="notes">Three families we tried. PTQ: train in float, then calibrate scales on 512 training windows and convert (ONNX Runtime static int8, QDQ format, weights and activations): the chit's required int8 number. QAT: insert fake-quantizers in training so the network learns to live with rounding; straight-through estimator for gradients; per-channel symmetric weights (Brevitas for the MLP, our own FakeQuant for the CNNs). HGQ2: learned precision: every weight/activation gets a trainable bit-width, with a penalty on effective bit-operations (EBOPs) weighted by β.</aside>
-</section>
-
-<section class="slide" data-name="6 · int8 is free" style="gap:44px;justify-content:center">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">fp32 → int8: <span class="mint">free</span></h3>
-    <div class="chips a" style="--d:.2s"><span class="chip"><span class="mute">■</span> fp32</span><span class="chip"><span class="mint">■</span> int8</span></div>
+    <div class="col" style="gap:10px"><div class="kicker a">06 · compression · step 0</div><h3 class="a" style="--d:.1s">INT8: <span class="mint">almost free</span></h3></div>
+    <div class="col a" style="--d:.3s;gap:12px;align-items:flex-end"><div class="bits" id="bitsrow"></div><div class="mono" style="font-size:28px"><span id="bitsn" class="hum">32</span> bits per number</div></div>
   </div>
   <div class="bars" id="int8bars"></div>
-  <aside class="notes">Static int8 PTQ costs essentially nothing on every model we tried: baseline 0.180 → 0.176 (single run), TC-ResNet 0.725 → 0.723, flux MLP 0.348 → 0.346, compact DS-CNN 0.674 → 0.673. TC-ResNet is plain conv+BN+ReLU, so ONNX folds every BN into its conv. And int8 is 4× fewer bytes than fp32.</aside>
+  <div class="row a" style="--d:2.6s;gap:24px;justify-content:center;align-items:baseline"><span class="big mint" style="font-size:130px">&lt; 1 pt</span><span class="sub" style="color:var(--ink)">of recall lost. This INT8 cost is<br>our <b class="hum">starting point</b> for every cut.</span></div>
+  <aside class="notes">Post-training quantization: train in float, then snap trained weights and activations to INT8 (calibrated on training windows). Original run 25.0% → 24.3% at 1.358 µJ per window; wide DS-CNN 72.7% → 72.03% at 0.696 µJ; two-layer MFCC MLP 34.8% → 34.6% at 0.351 µJ. Each model lost less than one percentage point. 4× fewer bytes than float, and the card requires INT8 anyway, so these INT8 energies are the starting cost for every comparison that follows.</aside>
 </section>
 
-<section class="slide" data-name="6 · Bit-width sweep" style="gap:34px;padding:70px 100px">
+<section class="slide" data-name="6 · Prune" data-anim="prune" style="gap:22px;padding:66px 100px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="col" style="gap:10px"><div class="kicker a">flux MLP · 20 → 32 → 2 · 3 seeds</div><h3 class="a" style="--d:.1s">The <span class="blood">first layer</span> is fragile</h3></div>
-    <div class="cite a fade">humbug_flux_quantization.ipynb · Brevitas · HGQ2</div>
+    <div class="col" style="gap:10px"><div class="kicker a">MobileNetV2 · INT8 · step 1</div><h3 class="a" style="--d:.1s">Remove <span class="mint">channels</span> or zero <span class="blood">weights</span>?</h3></div>
   </div>
-  <div class="bars" id="bitbars" style="gap:16px"></div>
-  <aside class="notes">Pooled test recall @ 1% FA (and projected µJ). int8 static 0.346 (0.351 µJ). Uniform 8-bit QAT 0.340. Uniform 6-bit QAT 0.333 at 0.325 µJ. Uniform 4-bit: collapse, 0.071 PTQ / 0.105 QAT. Mixed 8→4 (first layer 8-bit, output 4-bit): 0.343 PTQ, as good as int8. Mixed 4→8 (first layer 4-bit): 0.077 / 0.115. So: the first layer that reads the features is the fragile one; keep it wide. HGQ2 β=3e-6: 0.337 at 0.342 µJ, smallest loss for an energy reduction (−0.9 ± 0.3 points).</aside>
-</section>
-
-<section class="slide" data-name="6 · The floor" style="gap:50px;justify-content:center;padding:80px 110px">
-  <h3 class="a">Bits can't touch the <span class="night">front end</span></h3>
-  <div class="col" style="gap:20px">
-    <div class="row" style="justify-content:space-between"><span class="label a">flux MLP · µJ per window</span><span class="mono a" style="font-size:26px">0.351 → 0.297 (4-bit)</span></div>
-    <div style="height:120px;display:flex;border-radius:18px;overflow:hidden;background:#15151f">
-      <div class="a gx" style="--d:.3s;width:66%;background:var(--night);display:flex;align-items:center;padding-left:30px;font-size:40px;font-weight:800">features · 0.232</div>
-      <div class="a gx" style="--d:1.1s;width:34%;background:repeating-linear-gradient(45deg,var(--hum) 0 14px,#8a6c1f 14px 28px);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#111">model</div>
+  <canvas id="prunecv" width="1720" height="420" style="width:1720px;height:420px"></canvas>
+  <div class="row" style="gap:60px;align-items:flex-start">
+    <div class="stat2 grow a" style="--d:3.4s">
+      <div class="row"><span class="k">energy</span><span class="v">2.63 → <span class="mint">1.52 µJ</span></span><span class="chip ok"><b>−42%</b></span></div>
+      <div class="row"><span class="k">recall</span><span class="v">74.3 → 71.3%</span><span class="chip">−3.0 pts</span></div>
+      <div class="row"><span class="k">MACs</span><span class="v">931 k → <span class="mint">695 k</span></span></div>
     </div>
-    <div class="row a" style="--d:1.8s;gap:20px;justify-content:center;margin-top:30px"><span class="big night" style="font-size:150px">⅔</span><span class="sub" style="color:var(--ink)">of the energy is the log-mel / MFCC,<br>before the model even runs</span></div>
-  </div>
-  <aside class="notes">The feature extractor alone costs ~0.232 µJ per window, about two-thirds of the int8 flux-MLP system. Every bit-width variant keeps that cost. For tiny models, the next lever is a cheaper front end (smaller FFT, fewer bands), not more quantization. Same story for TC-ResNet (78% of MACs are features).</aside>
-</section>
-
-<section class="slide" data-name="6 · 4-bit on the CNNs" style="gap:44px;justify-content:center">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">4-bit QAT on CNNs: <span class="mint">free again</span></h3>
-    <div class="cite a fade">first + last layer kept at 8 bits</div>
-  </div>
-  <div class="bars" id="qat4bars"></div>
-  <div class="row a" style="--d:2s;justify-content:center;gap:20px"><span class="chip ok">weight bytes <b>≈ halved</b></span><span class="chip">recall within <b>0.01</b></span><span class="chip bad">alone, still <b>&gt; 1 µJ</b></span></div>
-  <aside class="notes">On the CNNs, 4-bit per-channel QAT with mixed precision (first and last layers at 8 bits, the fragile ones) scores the same as int8 on every model, within 0.01: MobileNetV2 0.743 → 0.742 with weights 14.5 KB → 8.0 KB; BC-ResNet 0.706 → 0.707, 12.5 → 8.1 KB; baseline 0.339 → 0.346, 6.0 → 3.1 KB. But alone it only takes MobileNetV2 to 1.59 µJ: you need pruning + 4-bit together to cross 1 µJ.</aside>
-</section>
-
-<!-- ═════════════════════════════ 07 RESULTS (PLACEHOLDER) ═════════════════════════════ -->
-<section class="slide divider" data-name="07 · Results">
-  <div class="ghost">07</div>
-  <div class="num a">07 · RESULTS</div>
-  <h2 class="a" style="--d:.15s">Results</h2>
-  <div class="chips a" style="--d:.4s"><span class="chip">coming <b>soon</b></span></div>
-</section>
-
-<section class="slide" data-name="7 · Results (placeholder)" style="gap:40px;padding:80px 100px">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">Headline result</h3><span class="tag a">placeholder</span>
-  </div>
-  <div class="row grow" style="gap:40px;align-items:stretch">
-    <figure class="media contain grow a fade" style="--d:.2s" data-id="res-1" data-label="Main result figure"></figure>
-    <div class="col" style="width:520px;gap:30px">
-      <div class="tbd grow a" style="--d:.4s"><b>recall @ 1% FA</b>number goes here</div>
-      <div class="tbd grow a" style="--d:.6s"><b>µJ / window</b>number goes here</div>
+    <div class="stat2 grow a" style="--d:3.8s">
+      <div class="row"><span class="k">energy</span><span class="v">2.63 → 1.58 µJ</span><span class="chip"><b>−40%</b></span></div>
+      <div class="row"><span class="k">recall</span><span class="v">74.3 → <span class="blood">67.8%</span></span><span class="chip bad"><b>−6.5 pts</b></span></div>
+      <div class="row"><span class="k">MACs</span><span class="v">931 k → <span class="blood">931 k</span></span></div>
     </div>
   </div>
-  <aside class="notes">PLACEHOLDER: drag the final figure into the slot; replace the two boxes with the headline numbers.</aside>
+  <div class="row a" style="--d:4.4s;gap:18px;justify-content:center"><span class="chip">Small DenseNet, growth 4 → 2: <b>0.777 → 0.458 µJ</b> (−41%) · recall <b>73.16 → 60.51%</b></span></div>
+  <aside class="notes">Structured channel pruning removes whole channels: the network is physically smaller. MobileNetV2 to a 60% parameter target, fine-tuned with distillation: recall 74.3% → 71.3% (−3.0), energy 2.63 → 1.52 µJ (−42%), MACs 931,056 → 694,930. Unstructured magnitude pruning keeps the shapes and zeroes 75% of the weights; with indexed sparse storage the projected energy falls 40% (to 1.58 µJ) but recall falls 6.5 points (67.8%) and the MACs stay at 931,056 because execution stays dense. Channels win: more energy saved, more recall kept. Same idea on Small DenseNet (4 → 2 new channels per layer): 0.777 → 0.458 µJ (−41%) but a bigger recall drop, 73.16% → 60.51% (INT8 PTQ).</aside>
 </section>
 
-<section class="slide" data-name="7 · Results 2 (placeholder)" style="gap:40px;padding:80px 100px">
+<section class="slide" data-name="6 · Win recall back" style="gap:30px;padding:70px 100px">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <h3 class="a">Test A vs Test B</h3><span class="tag a">placeholder</span>
+    <div class="col" style="gap:10px"><div class="kicker a">step 2 · recover recall</div><h3 class="a" style="--d:.1s">Win recall back, <span class="hum">same energy</span></h3></div>
   </div>
   <div class="row grow" style="gap:40px;align-items:stretch">
-    <figure class="media contain grow a fade" style="--d:.2s" data-id="res-2" data-label="Tanzania field (A)"></figure>
-    <figure class="media contain grow a fade" style="--d:.4s" data-id="res-3" data-label="UK lab (B)"></figure>
+    <div class="mcard a left" style="--d:.2s;gap:22px"><div class="glow" style="background:var(--mint)"></div>
+      <div class="label">knowledge distillation · compact DS-CNN</div>
+      <svg viewBox="0 0 760 210" style="width:100%;height:210px">
+        <rect x="20" y="20" width="230" height="170" rx="24" fill="#13392f" stroke="var(--mint)" stroke-width="4"/>
+        <text x="135" y="100" text-anchor="middle" fill="#f2efe6" font-family="Bricolage Grotesque" font-weight="800" font-size="40">teacher</text>
+        <text x="135" y="142" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="24">wide · 2,954</text>
+        <rect x="560" y="55" width="160" height="110" rx="20" fill="#13392f" stroke="var(--mint)" stroke-width="4"/>
+        <text x="640" y="110" text-anchor="middle" fill="#f2efe6" font-family="Bricolage Grotesque" font-weight="800" font-size="36">student</text>
+        <text x="640" y="146" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="22">1,478 B</text>
+        <path id="kdpath" d="M250 105 C 360 40, 450 170, 560 110" fill="none" stroke="#2f2f44" stroke-width="4" stroke-dasharray="8 8"/>
+        <g fill="#5ef2b0"><circle r="9"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#kdpath"/></animateMotion></circle><circle r="9"><animateMotion dur="1.6s" begin="-.55s" repeatCount="indefinite"><mpath href="#kdpath"/></animateMotion></circle><circle r="9"><animateMotion dur="1.6s" begin="-1.1s" repeatCount="indefinite"><mpath href="#kdpath"/></animateMotion></circle></g>
+      </svg>
+      <div style="height:64px;border-radius:14px;background:#15151f;overflow:hidden;display:flex"><div class="a gx" style="--d:.8s;width:67.29%;background:#3d6e5e"></div><div class="a gx" style="--d:1.8s;width:3.5%;background:var(--mint);box-shadow:0 0 24px var(--mint)"></div></div>
+      <div class="row" style="justify-content:space-between;align-items:baseline"><span class="big" style="font-size:96px"><span class="mute" style="font-size:56px">67.29 →</span> <span class="mint count" data-to="70.79" data-dec="2" data-suf="%" data-delay="1800"></span></span><span class="chip ok"><b>0.406 µJ</b> · unchanged</span></div>
+      <div class="cite">the teacher only costs training time · 3 seeds</div>
+    </div>
+    <div class="mcard a left" style="--d:.6s;gap:22px"><div class="glow" style="background:var(--hum)"></div>
+      <div class="label">quantization-aware training · INT8</div>
+      <div class="col" style="gap:14px;margin-top:8px">
+        <div class="row" style="justify-content:space-between"><span style="font-size:36px;font-weight:800">Pruned DenseNet</span><span class="chip ok"><b>0.458 µJ</b> · unchanged</span></div>
+        <div style="height:64px;border-radius:14px;background:#15151f;overflow:hidden;display:flex"><div class="a gx" style="--d:1.2s;width:72.57%;background:#7a6630"></div><div class="a gx" style="--d:2.2s;width:6.14%;background:var(--hum);box-shadow:0 0 24px var(--hum)"></div></div>
+        <div class="row" style="justify-content:space-between;align-items:baseline"><span class="big" style="font-size:96px"><span class="mute" style="font-size:56px">72.57 →</span> <span class="hum count" data-to="78.71" data-dec="2" data-suf="%" data-delay="2200"></span></span><span class="cite">PTQ → +3 QAT epochs · 1 seed</span></div>
+      </div>
+      <div class="col" style="gap:10px;margin-top:auto;border-top:1.5px solid var(--line);padding-top:22px">
+        <div class="row" style="justify-content:space-between"><span style="font-size:30px;font-weight:700">wide DS-CNN, matched schedule</span><span class="mono" style="font-size:30px">72.67 → <b>72.48%</b></span></div>
+        <div class="cite">same epochs, QAT alone adds nothing · 0.696 µJ</div>
+      </div>
+    </div>
   </div>
-  <aside class="notes">PLACEHOLDER.</aside>
+  <div class="cite a fade" style="--d:2.8s;text-align:center">with the validation threshold carried into test: DenseNet PTQ 54.35% at 0.159% false alarms · QAT 51.15% at 0.095%</div>
+  <aside class="notes">Neither of these changes the inference cost. Distillation: going wide → compact DS-CNN cut INT8 energy 42% (0.696 → 0.406 µJ) but recall fell to 67.29%. Training the compact model against the wide one as a teacher brought it to 70.79% at the same 0.406 µJ, 1,478 weight bytes, 589,644 total MACs; the teacher is only used during training. QAT: with matched fine-tuning, wide DS-CNN reached 72.67% with PTQ and 72.48% with QAT, both at 0.696 µJ, so QAT itself is not magic. The single-seed pruned DenseNet trial went from 72.57% (same-start PTQ) to 78.71% after three extra QAT epochs, both at 0.458 µJ. Caveat: when each model carries its validation threshold into test, DenseNet PTQ gives 54.35% recall at 0.159% false alarms and QAT 51.15% at 0.095%.</aside>
 </section>
 
-<!-- ═════════════════════════════ 08 CONCLUSION (PLACEHOLDER) ═════════════════════════════ -->
-<section class="slide divider" data-name="08 · Conclusion">
-  <div class="ghost">08</div>
-  <div class="num a">08 · CONCLUSION</div>
-  <h2 class="a" style="--d:.15s">What we learned</h2>
+<section class="slide" data-name="6 · Pack 4-bit weights" style="gap:24px;padding:66px 100px">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="col" style="gap:10px"><div class="kicker a">MobileNetV2 · step 3</div><h3 class="a" style="--d:.1s">Pack <span class="hum">4-bit</span> weights</h3></div>
+    <div class="chips a" style="--d:.2s"><span class="chip"><span class="hum">■</span> energy µJ</span><span class="chip"><span class="mint">●</span> recall</span></div>
+  </div>
+  <svg id="packsvg" viewBox="0 0 1720 620" class="grow" style="width:100%"></svg>
+  <div class="row a" style="--d:3.6s;gap:30px;justify-content:center;align-items:baseline"><span class="big mint" style="font-size:120px">−63%</span><span class="sub" style="color:var(--ink)">energy, recall <b>74.3 → 74.0%</b></span></div>
+  <aside class="notes">At the same pruned MobileNetV2 shape, mixed 4/8-bit weight QAT: weight storage falls from 8,097 to 4,607 bytes, energy another 37% (1.52 → 0.96 µJ) at the same 694,930 MACs, and recall goes from 71.3% to 74.0%. Across both steps: 2.63 → 0.96 µJ, about 63% less energy, with recall 74.3% → 74.0%. Caveats: recall evaluated in ONNX Runtime INT8; the energy projection assumes packed weight reads; the mixed-width run had extra fine-tuning and different export settings.</aside>
 </section>
 
-<section class="slide" data-name="8 · Conclusion (placeholder)" style="gap:40px;justify-content:center;padding:90px 110px">
-  <div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="a">Three takeaways</h3><span class="tag a">placeholder</span></div>
-  <div class="row" style="gap:36px;height:520px;align-items:stretch">
-    <div class="tbd grow a" style="--d:.2s"><b class="hum" style="font-size:120px">1</b>takeaway</div>
-    <div class="tbd grow a" style="--d:.4s"><b class="mint" style="font-size:120px">2</b>takeaway</div>
-    <div class="tbd grow a" style="--d:.6s"><b class="blood" style="font-size:120px">3</b>takeaway</div>
+<section class="slide" data-name="6 · Fewer bits, little saved" data-anim="mbits" style="gap:30px;padding:70px 100px">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="col" style="gap:10px"><div class="kicker a">2-layer MFCC MLP · Brevitas &amp; HGQ2 · 3 seeds</div><h3 class="a" style="--d:.1s">Fewer bits, <span class="night">little saved</span></h3></div>
   </div>
-  <aside class="notes">PLACEHOLDER. Candidates from the notebooks: (1) listen above 150 Hz, the rig rumble lies; (2) weights are the energy, so prune + 4-bit together to cross 1 µJ at no recall cost; (3) the UK lab / Culex case (test B) is the open problem: noise mixing is next.</aside>
+  <div class="row a" style="--d:.2s;gap:16px;flex-wrap:wrap" id="mbchips"></div>
+  <div class="row a" style="--d:.3s;gap:80px;align-items:flex-end;margin-top:10px">
+    <div class="col" style="gap:4px"><div class="label">config</div><div id="mbname" style="font-size:72px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap">INT8</div></div>
+    <div class="col" style="gap:4px"><div class="label">recall</div><div id="mbrec" class="big" style="font-size:120px">34.6%</div></div>
+    <div class="col" style="gap:4px"><div class="label">µJ / window</div><div id="mbe" class="big hum" style="font-size:120px">0.351</div></div>
+  </div>
+  <div class="col a" style="--d:.5s;gap:12px">
+    <div style="height:110px;display:flex;border-radius:18px;overflow:hidden;background:#15151f">
+      <div style="width:58%;background:var(--night);display:flex;align-items:center;padding-left:28px;font-size:38px;font-weight:800">frontend · 0.232</div>
+      <div id="mbrest" style="width:29.75%;background:repeating-linear-gradient(45deg,var(--hum) 0 14px,#8a6c1f 14px 28px);transition:width .7s cubic-bezier(.3,1.3,.5,1)"></div>
+    </div>
+    <div class="row" style="justify-content:space-between"><span class="cite">0</span><span class="cite">0.4 µJ</span></div>
+  </div>
+  <div class="row a" style="--d:.8s;gap:22px;justify-content:center"><span class="chip bad">4 bits in the <b>first layer</b>: recall collapses</span><span class="chip">the <b>frontend</b> never shrinks</span></div>
+  <aside class="notes">The slide cycles through every precision we tried on the MFCC MLP (projected µJ). Brevitas: uniform 8-bit QAT 34.0% at 0.356; 6-bit 33.3% at 0.325 (about 9% less); 4-bit 0.297 (17% less) but recall collapses to 10.5%. First layer 8 bits + second 4 bits: 33.7% at 0.351 (1% less). 4 bits in the first layer: 11.5% at 0.302. The first layer is the sensitive one. HGQ2 learns the widths: vs static INT8 (34.6% at 0.351), the light penalty reached 34.3% at 0.346 (1% less), the strong one 33.7% at 0.342 (3% less) even though it cut classifier bit-operations by about 38%. Why so little? The same MFCC frontend costs about 0.232 µJ in arithmetic alone, about two-thirds of the window, and no bit-width touches it.</aside>
+</section>
+
+<!-- ═════════════════════════════ 07 RESULTS ═════════════════════════════ -->
+<section class="slide" data-name="7 · Two cuts" data-anim="cuts" style="gap:22px;padding:66px 100px">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="col" style="gap:10px"><div class="kicker a">07 · results · 77 INT8-or-lower evaluations</div><h3 class="a" style="--d:.1s" id="cutsh">Cut 1 · <span class="blood">4 µJ</span>: <span class="mint">77 / 77</span> pass</h3></div>
+    <div class="row a" style="--d:.2s;gap:24px"><span class="label" style="width:130px;text-align:right;white-space:nowrap">≤ 4 µJ</span><span class="label" style="width:130px;text-align:right;color:var(--mint);white-space:nowrap">≤ 1 µJ</span></div>
+  </div>
+  <div class="col cuts" id="cutsbox" style="gap:16px"></div>
+  <div class="row" style="gap:20px;justify-content:center;opacity:0;transition:opacity .6s" id="cutsnote"><span class="chip" style="border-color:var(--hum)"><span class="hum">◎</span> out: 32-band Base CNN + INT8 QAT · <b>75.03%</b> at <b>1.05 µJ</b>, the 2nd-best recall</span></div>
+  <aside class="notes">Every evaluation in the deployment ranking already fits the card's counted limits (16 KiB weights, 32 KiB peak activations, 100 ms at 50 MMAC/s). Cut 1, the card's 4 µJ: the most expensive is 2.63 µJ, so all 77 of 77 pass. Cut 2, our 1 µJ: 51 of 77 remain; the dots that fall are the ones above 1 µJ. The cost of the tighter target: the 32-band Base CNN with INT8 QAT reaches 75.03% recall, the second-highest in the whole ranking, but at 1.05 µJ it drops out. Per family (4 µJ → 1 µJ): log-mel 2D CNN 23 → 13, DS-CNN 7 → 7, Small DenseNet 4 → 4, TC-ResNet8 5 → 2, BC-ResNet 9 → 3, MobileNetV2 9 → 4, MFCC 20 → 18.</aside>
+</section>
+
+<section class="slide" data-name="7 · Pareto frontier" data-anim="pareto" style="gap:14px;padding:60px 100px">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="col" style="gap:10px"><div class="kicker a">all 77 evaluations · INT8 or lower</div><h3 class="a" style="--d:.1s;white-space:nowrap">The <span class="mint">Pareto</span> frontier</h3></div>
+    <div class="cite a fade" style="--d:.2s">hover a dot for its configuration</div>
+  </div>
+  <svg id="parsvg" viewBox="0 0 1720 760" class="grow" style="width:100%"></svg>
+  <div class="chips a" style="--d:.3s;justify-content:center;gap:12px" id="parlegend"></div>
+  <aside class="notes">x: estimated energy per window (log scale), y: pooled test recall at the 1% false-alarm benchmark. Hollow dots are projected costs (packed or simulated fits), filled are counted. All 77 sit under the card's 4 µJ. Then our 1 µJ wall slides in and the 26 points to its right fade. A configuration is on the frontier when nothing else gets at least as much recall for at most as much energy. Seven points, the same at both ceilings: Base CNN with 25% of filters (22.4% at 0.170 µJ), MFCC flux logistic QAT (28.7%, 0.239), flux MLP 6-bit QAT (33.3%, 0.325), flux MLP INT8 (34.6%, 0.351), half-width Base CNN (59.7%, 0.360), distilled compact DS-CNN (70.79%, 0.406), pruned DenseNet INT8 QAT (78.71%, 0.458). From half-width Base CNN to compact DS-CNN: +0.046 µJ buys +11.09 points; to pruned DenseNet: +0.052 µJ buys +7.92 more.</aside>
+</section>
+
+<section class="slide" data-name="7 · The finalists" style="flex-direction:row;gap:44px;align-items:stretch;padding:80px 100px">
+  <div class="mcard a left" style="--d:.1s;gap:20px"><div class="glow" style="background:var(--hum)"></div>
+    <div class="label">highest recall · nominal benchmark</div>
+    <h3 style="font-size:66px">Pruned <span class="hum">DenseNet</span></h3><div class="mono mute" style="font-size:28px">growth 2 · INT8 QAT · 1 seed</div>
+    <div class="row" style="gap:36px;align-items:center">
+      <div class="gauge" style="padding:0;background:none;border:0"><svg viewBox="0 0 280 280" style="width:250px;height:250px"><circle cx="140" cy="140" r="120" fill="none" stroke="#1d1d29" stroke-width="24"/><circle class="ring arc" cx="140" cy="140" r="120" fill="none" stroke="var(--hum)" stroke-width="24" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="161" style="--d:.5s"/><text x="140" y="158" text-anchor="middle" font-size="56" font-weight="800" fill="#f2efe6" font-family="Bricolage Grotesque">78.7%</text></svg></div>
+      <div class="col" style="gap:8px"><div class="big hum" style="font-size:110px"><span class="count" data-to="0.458" data-dec="3" data-delay="600"></span></div><div class="label">µJ per window</div></div>
+    </div>
+    <div class="chips"><span class="chip"><b>1,360 B</b> weights</span><span class="chip"><b>9.8 KB</b> peak act.</span><span class="chip"><b>14.4</b> ms</span></div>
+    <div class="cite" style="margin-top:auto">validation threshold carried to test: <b style="color:var(--ink)">51.15%</b> at 0.095% false alarms</div>
+  </div>
+  <div class="mcard a left" style="--d:.5s;gap:20px"><div class="glow" style="background:var(--mint)"></div>
+    <div class="label">lower energy · 3 seeds</div>
+    <h3 style="font-size:66px">Compact <span class="mint">DS-CNN</span></h3><div class="mono mute" style="font-size:28px">distilled · INT8 PTQ · 3 seeds</div>
+    <div class="row" style="gap:36px;align-items:center">
+      <div class="gauge" style="padding:0;background:none;border:0"><svg viewBox="0 0 280 280" style="width:250px;height:250px"><circle cx="140" cy="140" r="120" fill="none" stroke="#1d1d29" stroke-width="24"/><circle class="ring arc" cx="140" cy="140" r="120" fill="none" stroke="var(--mint)" stroke-width="24" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="220" style="--d:.9s"/><text x="140" y="158" text-anchor="middle" font-size="56" font-weight="800" fill="#f2efe6" font-family="Bricolage Grotesque">70.8%</text></svg></div>
+      <div class="col" style="gap:8px"><div class="big mint" style="font-size:110px"><span class="count" data-to="0.406" data-dec="3" data-delay="1000"></span></div><div class="label">µJ per window</div></div>
+    </div>
+    <div class="chips"><span class="chip"><b>1,478 B</b> weights</span><span class="chip"><b>4.2 KB</b> peak act.</span><span class="chip"><b>11.8</b> ms</span></div>
+    <div class="cite" style="margin-top:auto">threshold carried to test: supervised PTQ <b style="color:var(--ink)">53.76%</b> at 0.25% FA · QAT <b style="color:var(--ink)">57.64%</b> at 0.127% (1 seed)</div>
+  </div>
+  <aside class="notes">Lead with the pruned DenseNet on the nominal benchmark: 78.71% at 0.458 µJ, the strongest result we have, with lots of room under 1 µJ (1,360 weight bytes, 10,080 B peak activations, 14.35 ms at 50 MMAC/s). It is a single-seed follow-up; with the validation threshold carried into test it gives 51.15% recall at 0.095% false alarms. When the threshold must carry over to unseen recordings, the compact DS-CNN is the safer pick: 3 seeds, 70.79% (distilled) at 0.406 µJ (1,478 B, 4,320 B peak, 11.79 ms). With a transferred threshold the supervised INT8 PTQ student reaches 53.76% at 0.25% false alarms (the distilled one 50.32% at 0.14%), and the single-seed INT8 QAT run 57.64% at 0.127%, the highest transferred-threshold recall under 1 µJ and 1% false alarms. Both fit the Apollo3 Blue with room to spare.</aside>
 </section>
 
 <!-- ═════════════════════════════ END ═════════════════════════════ -->
-<section class="slide title" data-name="Thanks" data-anim="fly">
+<section class="slide title" data-name="Thanks" data-anim="fly" style="gap:26px">
   <div class="flyzone" data-n="3"></div>
-  <div class="kicker a">Small Doctor</div>
-  <h1 class="a" style="--d:.15s;font-size:220px">Thank <span class="hum">you</span></h1>
-  <div class="cite a fade" style="--d:.5s;line-height:1.7;max-width:1500px">
-    Data: Kiskin et al., HumBugDB, NeurIPS 2021 (CC BY 4.0) · Course: AIMS Edge ML for Science, aims-fastml-labs · Stats: WHO World Malaria Report 2024; IEA Tracking SDG7<br>
-    Models: Sandler et al. 2018 (MobileNetV2) · Kim et al. 2021 (BC-ResNet) · Choi et al. 2019 (TC-ResNet) · Horowitz ISSCC 2014 (energy table) · HGQ2 (Sun et al.)<br>
+  <div class="kicker a">Small Doctor · what we learned</div>
+  <div class="row" style="gap:24px;align-items:stretch">
+    <div class="tile a pop" style="--d:.2s;flex:1"><div class="tv hum">150 Hz</div><div class="tn">listen above the rumble</div><div class="ts">the training "mosquito" was the rig</div></div>
+    <div class="tile a pop" style="--d:.4s;flex:1"><div class="tv mint">channels</div><div class="tn">prune whole channels, pack bits</div><div class="ts">MobileNetV2 2.63 → 0.96 µJ</div></div>
+    <div class="tile a pop" style="--d:.6s;flex:1"><div class="tv blood">0.46 µJ</div><div class="tn">small nets + QAT win</div><div class="ts">pruned DenseNet 78.7%</div></div>
+  </div>
+  <h1 class="a" style="--d:.8s;font-size:210px">Thank <span class="hum">you</span></h1>
+  <div class="cite a fade" style="--d:1.1s;line-height:1.6;max-width:1680px;font-size:20px">
+    Data: Kiskin et al., HumBugDB, NeurIPS 2021 (CC BY 4.0) · Course: AIMS Edge ML for Science · Stats: WHO World Malaria Report 2024; IEA Tracking SDG7; Our World in Data<br>
+    Models: Huang et al. 2017 (DenseNet) · Sandler et al. 2018 (MobileNetV2) · Kim et al. 2021 (BC-ResNet) · Choi et al. 2019 (TC-ResNet) · Hinton et al. 2015 (distillation) · Brevitas · HGQ2 · Horowitz ISSCC 2014<br>
     Sounds: HumBugDB clips (CC BY 4.0) · Photos/video (Wikimedia Commons): NASA GSFC / NOAA NGDC (public domain) · Subhashish Panigrahi (CC BY-SA 3.0) · Pristurus (CC BY-SA 3.0)
   </div>
+  <aside class="notes">Three things to remember. (1) Listen above 150 Hz: the low rumble in the training data was the recording rig. (2) Weights are the energy: remove whole channels and pack fewer bits (MobileNetV2 2.63 → 0.96 µJ at the same recall). (3) Under our 1 µJ budget, small architectures with QAT do best: pruned DenseNet 78.71% at 0.458 µJ (single seed); compact DS-CNN 70.79% at 0.406 µJ over three seeds.</aside>
 </section>
 
 </div></div>
@@ -1089,48 +1069,69 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
       kids.forEach((el, i) => { const on = e * 12 >= i + 1 - 1e-6; el.style.opacity = on ? 1 : .12; el.style.transform = on ? 'none' : 'translateY(6px)'; }); });
   };
 
-  /* forest deployment: three sensors, one night, one hotspot */
+  /* forest deployment: three sensors, one night, one hotspot, one spray */
   let forestBuilt = false;
   function buildForest(){
     if (forestBuilt) return; forestBuilt = true;
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    let st = ''; for (let i = 0; i < 70; i++) st += `<circle cx="${rnd()*1760}" cy="${rnd()*330}" r="${(rnd()*1.6+.4).toFixed(1)}" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`;
+    let st = ''; for (let i = 0; i < 70; i++) st += `<circle cx="${rnd()*1760}" cy="${rnd()*330}" r="${(rnd()*1.6+.4).toFixed(1)}" opacity="${(rnd()*.6+.2).toFixed(2)}"><animate attributeName="opacity" values=".15;.9;.15" dur="${(2+rnd()*4).toFixed(1)}s" begin="-${(rnd()*4).toFixed(1)}s" repeatCount="indefinite"/></circle>`;
     $('#fstars').innerHTML = st;
     const pine = (x, base, hgt, w, col) => { let d = ''; const n = 3; for (let j = 0; j < n; j++){ const top = base - hgt + j*hgt*.24, bot = base - hgt*.55 + j*hgt*.2, ww = w*(.55 + j*.25); d += `M${x} ${top} L${x-ww} ${bot} L${x+ww} ${bot}Z`; }
-      return `<rect x="${x-w*.08}" y="${base-hgt*.2}" width="${w*.16}" height="${hgt*.2}" fill="${col}"/><path d="${d}" fill="${col}"/>`; };
+      return `<g class="tree" style="animation-duration:${(3.5+rnd()*3).toFixed(2)}s;animation-delay:-${(rnd()*4).toFixed(2)}s"><rect x="${x-w*.08}" y="${base-hgt*.2}" width="${w*.16}" height="${hgt*.2}" fill="${col}"/><path d="${d}" fill="${col}"/></g>`; };
     let tr = '';
     for (let x = -40; x < 1800; x += 70 + rnd()*40) tr += pine(x, 610, 260 + rnd()*120, 60 + rnd()*20, '#0d1a18');
     for (let x = -20; x < 1800; x += 120 + rnd()*80) tr += pine(x, 620, 330 + rnd()*140, 80 + rnd()*30, '#10261f');
     $('#ftrees').innerHTML = tr;
+    let ff = ''; for (let i = 0; i < 28; i++){ const fx = rnd()*1760, fy = 380 + rnd()*210;
+      ff += `<circle cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" r="4" fill="#fff3a0" style="filter:drop-shadow(0 0 6px #ffe066)"><animate attributeName="opacity" values="0;1;0" dur="${(2+rnd()*3).toFixed(1)}s" begin="-${(rnd()*3).toFixed(1)}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${(rnd()*30-15).toFixed(0)} ${(-rnd()*24).toFixed(0)};0 0" dur="${(4+rnd()*4).toFixed(1)}s" repeatCount="indefinite"/></circle>`; }
+    $('#ffire').innerHTML = ff;
     const S = [['A', 380], ['B', 900], ['C', 1420]]; let sn = '';
     S.forEach(([L, x]) => { sn += `<rect x="${x-14}" y="330" width="28" height="290" fill="#1d2b24"/>
       <rect x="${x-34}" y="440" width="68" height="44" rx="10" fill="#e8e6f0"/><rect x="${x-34}" y="452" width="68" height="6" fill="#9a98a8"/>
       <circle cx="${x+20}" cy="472" r="6" fill="#5ef2b0" class="pulse"/><circle cx="${x-18}" cy="472" r="3" fill="#333"/><circle cx="${x-8}" cy="472" r="3" fill="#333"/>
       <g fill="none" stroke="#5ef2b0" stroke-width="3"><circle cx="${x}" cy="462" r="40" opacity="0"><animate attributeName="r" values="40;200" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.5s" repeatCount="indefinite"/></circle></g>
-      <text x="${x}" y="395" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="44" fill="#f2efe6" stroke="#0b0b12" stroke-width="8" paint-order="stroke">${L} · <tspan id="fz${L}">0</tspan></text>`; });
+      <text x="${x}" y="395" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="48" fill="#f2efe6" stroke="#0b0b12" stroke-width="8" paint-order="stroke">${L} · <tspan id="fz${L}">0</tspan></text>`; });
     $('#fsensors').innerHTML = sn;
     const body = MOZ.replace('<svg class="mozzie" viewBox="0 0 120 72">','').replace('</svg>','');
-    const paths = [[900,'M820 300 C 900 220, 1010 300, 960 360 S 800 380, 820 300'], [900,'M980 420 C 1100 380, 1080 540, 990 520 S 900 430, 980 420'], [900,'M760 420 C 700 330, 860 300, 880 380 S 800 520, 760 420'], [900,'M880 260 C 980 180, 1060 240, 1000 300 S 860 320, 880 260'], [380,'M330 300 C 420 240, 470 360, 400 380 S 280 360, 330 300'], [1420,'M1480 300 C 1560 260, 1580 380, 1490 380 S 1400 330, 1480 300']];
-    $('#fflies').innerHTML = paths.map(([_, d], i) => `<g><g transform="scale(.5) translate(-60,-36)">${body}</g><animateMotion dur="${4+i*.9}s" repeatCount="indefinite" rotate="auto" path="${d}"/></g>`).join('');
+    const paths = ['M820 300 C 900 220, 1010 300, 960 360 S 800 380, 820 300', 'M980 420 C 1100 380, 1080 540, 990 520 S 900 430, 980 420', 'M760 420 C 700 330, 860 300, 880 380 S 800 520, 760 420', 'M880 260 C 980 180, 1060 240, 1000 300 S 860 320, 880 260', 'M330 300 C 420 240, 470 360, 400 380 S 280 360, 330 300', 'M1480 300 C 1560 260, 1580 380, 1490 380 S 1400 330, 1480 300'];
+    $('#fflies').innerHTML = paths.map((d, i) => `<g><g transform="scale(.5) translate(-60,-36)">${body}</g><animateMotion dur="${4+i*.9}s" repeatCount="indefinite" rotate="auto" path="${d}"/></g>`).join('');
+    let ms = ''; for (let i = 0; i < 46; i++){ const a = rnd()*6.283, rr = Math.sqrt(rnd()); const mx = 900 + Math.cos(a)*rr*330, my = 440 + Math.sin(a)*rr*190, r0 = 40 + rnd()*50;
+      ms += `<circle cx="${mx.toFixed(0)}" cy="${my.toFixed(0)}" data-x="${mx.toFixed(0)}" data-r="${r0.toFixed(0)}" r="${r0.toFixed(0)}" fill="#d9f2e6" style="opacity:0"/>`; }
+    $('#fmist').innerHTML = ms;
   }
   const mix = (a, b, t) => { const pa = a.match(/\w\w/g).map(v=>parseInt(v,16)), pb = b.match(/\w\w/g).map(v=>parseInt(v,16)); return '#' + pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,'0')).join(''); };
   ANIMS.forest = s => {
     buildForest();
-    const ticks = $('#fticks'); ticks.innerHTML = ''; const cur = $('#ftl'), card = $('#fcard'), hot = $('#fhot'), moon = $('#fmoon');
-    card.style.opacity = 0; card.style.transform = 'translateY(20px)'; hot.style.opacity = 0;
+    const ticks = $('#fticks'); ticks.innerHTML = ''; $('#fbursts').innerHTML = '';
+    const cur = $('#ftl'), card = $('#fcard'), hot = $('#fhot'), moon = $('#fmoon'), clock = $('#fclock'), base = $('#fbase');
+    const pk = $$('#fpackets circle'), mist = $$('#fmist circle'), flies = [...$('#fflies').children];
+    card.style.opacity = 0; card.style.transform = 'translateY(20px)'; hot.style.opacity = 0; base.style.opacity = 0;
+    pk.forEach(c => c.style.opacity = 0); mist.forEach(c => c.style.opacity = 0); flies.forEach(f => f.style.opacity = 1);
     const cnt = {A:0, B:0, C:0}; ['A','B','C'].forEach(L => $('#fz'+L).textContent = 0);
+    const SX = {A:380, B:900, C:1420};
     const zones = [...'AAAA', ...'B'.repeat(38), ...'CCCCC'].map(z => ({z, t: Math.min(.98, Math.max(.03, .5 + (Math.random()-.5)*.8))})).sort((a,b)=>a.t-b.t);
-    let shown = 0; const t0 = performance.now(); const D = 8000;
-    return raf(now => { const p = Math.min(1, (now - t0) / D);
+    let shown = 0, carded = false; const t0 = performance.now(); const D = 8000;
+    return raf(now => { const el = now - t0, p = Math.min(1, el / D);
       cur.setAttribute('x', 120 + p*1520);
+      const hrs = (18 + p*12) % 24, hh = Math.floor(hrs), mm = Math.floor((hrs - hh)*4)*15;
+      clock.textContent = String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0'); clock.setAttribute('x', Math.max(150, Math.min(1610, 122 + p*1520)));
       const dawn = Math.max(0, (p - .72) / .28);
       $('#fsky0').setAttribute('stop-color', dawn < .5 ? mix('070a2a','3b2a5e',dawn*2) : mix('3b2a5e','ff9b5a',(dawn-.5)*2));
       $('#fsky1').setAttribute('stop-color', dawn < .5 ? mix('151040','7a4a6a',dawn*2) : mix('7a4a6a','ffd27a',(dawn-.5)*2));
       moon.setAttribute('cx', 160 + p*1440); moon.setAttribute('cy', 110 + Math.pow((p - .5)*2, 2)*120 + dawn*160);
       while (shown < zones.length && zones[shown].t <= p){ const {z, t} = zones[shown]; const x = 120 + t*1520;
         ticks.insertAdjacentHTML('beforeend', `<rect x="${x-2}" y="690" width="4" height="30" rx="2" fill="${z==='B'?'#ff4a3d':'#8b8a98'}"/>`);
+        const b = document.createElementNS(NS, 'circle'); b.setAttribute('cx', SX[z]); b.setAttribute('cy', 462); b.setAttribute('r', 40); b.setAttribute('class', 'fburst'); b.setAttribute('stroke', z==='B' ? '#ff4a3d' : '#ffcf4a');
+        $('#fbursts').appendChild(b); setTimeout(() => b.remove(), 1050);
         cnt[z]++; $('#fz'+z).textContent = cnt[z]; shown++; }
-      if (p >= 1 && card.style.opacity !== '1'){ hot.style.opacity = 1; card.style.opacity = 1; card.style.transform = 'none'; countTo($('#fcardn'), 38, 0, 900); }
+      if (el > D){ const q = Math.min(1, (el - D) / 1100); base.style.opacity = 1;
+        pk.forEach((c, i) => { const x0 = [380,900,1420][i], y0 = 450, x2 = 880, y2 = 95, cx = (x0 + x2)/2, cyy = 40;
+          const qq = Math.max(0, Math.min(1, q*1.2 - i*.08)), u = 1 - qq;
+          c.setAttribute('cx', u*u*x0 + 2*u*qq*cx + qq*qq*x2); c.setAttribute('cy', u*u*y0 + 2*u*qq*cyy + qq*qq*y2); c.style.opacity = qq > 0 && qq < 1 ? 1 : 0; }); }
+      if (el > D + 1100 && !carded){ carded = true; hot.style.opacity = 1; card.style.opacity = 1; card.style.transform = 'none'; countTo($('#fcardn'), 38, 0, 900); }
+      if (el > D + 2300){ const m = (el - D - 2300) / 1000;
+        mist.forEach((c, i) => { const k = Math.max(0, Math.min(1, m*.9 - i*.012)); c.style.opacity = (k*.2).toFixed(3); c.setAttribute('r', (c.dataset.r*(.35 + k*.9)).toFixed(1)); c.setAttribute('cx', (+c.dataset.x + Math.sin(m*.8 + i)*16).toFixed(1)); });
+        flies.slice(0, 4).forEach(f => f.style.opacity = Math.max(0, 1 - m/1.8)); }
     });
   };
 
@@ -1139,7 +1140,7 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
     x.fillStyle='#06060b'; x.fillRect(0,0,760,760);
     for (let i=0;i<n*n;i++){ x.fillStyle='#1d1d2a'; x.fillRect((i%n)*sz,Math.floor(i/n)*sz,sz-1.2,sz-1.2); }
     const idx = [...Array(n*n).keys()]; for (let i=idx.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
-    const mos = idx.slice(0,338), fa = idx.slice(338,560), found = mos.slice(0,250);
+    const mos = idx.slice(0,338), fa = idx.slice(338,560), found = mos.slice(0,266);
     const paint = (k,col) => { x.fillStyle=col; x.fillRect((k%n)*sz,Math.floor(k/n)*sz,sz-1.2,sz-1.2); };
     const T=[];
     T.push(setTimeout(()=>mos.forEach(k=>paint(k,'#ff4a3d')), 2500));
@@ -1153,11 +1154,11 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
     const svg = $('#specsvg'); const X0=80, X1=1660, Y0=560, H=470;
     const lx = f => X0 + (Math.log10(f)-1)/(Math.log10(4000)-1)*(X1-X0);
     let h = `<rect x="${lx(300)}" y="40" width="${lx(1000)-lx(300)}" height="${Y0-40}" fill="rgba(255,207,74,.07)"/>
-      <text x="${(lx(300)+lx(1000))/2}" y="80" text-anchor="middle" fill="#ffcf4a" font-family="JetBrains Mono" font-size="22" letter-spacing="2">WINGBEAT 300–1000 Hz</text>
+      <text x="${(lx(300)+lx(1000))/2}" y="80" text-anchor="middle" fill="#ffcf4a" font-family="JetBrains Mono" font-size="28" letter-spacing="2">WINGBEAT 300–1000 Hz</text>
       <rect x="${X0}" y="40" width="${lx(100)-X0}" height="${Y0-40}" fill="rgba(255,74,61,.07)"/>
-      <text x="${(X0+lx(100))/2}" y="80" text-anchor="middle" fill="#ff4a3d" font-family="JetBrains Mono" font-size="22" letter-spacing="2">RUMBLE</text>
+      <text x="${(X0+lx(100))/2}" y="80" text-anchor="middle" fill="#ff4a3d" font-family="JetBrains Mono" font-size="28" letter-spacing="2">RUMBLE</text>
       <line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="#333" stroke-width="2"/>`;
-    [10,30,100,300,1000,4000].forEach(f=> h += `<line x1="${lx(f)}" y1="${Y0}" x2="${lx(f)}" y2="${Y0+10}" stroke="#555"/><text x="${lx(f)}" y="${Y0+44}" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="22">${f>=1000?f/1000+' k':f} Hz</text>`);
+    [10,30,100,300,1000,4000].forEach(f=> h += `<line x1="${lx(f)}" y1="${Y0}" x2="${lx(f)}" y2="${Y0+10}" stroke="#555"/><text x="${lx(f)}" y="${Y0+48}" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="28">${f>=1000?f/1000+' k':f} Hz</text>`);
     const curve = fn => { let d=''; for (let i=0;i<=300;i++){ const lf = 1 + i/300*(Math.log10(4000)-1); const v = fn(lf); d += (i?'L':'M') + lx(10**lf).toFixed(1)+' '+(Y0 - v*H).toFixed(1); } return d; };
     const g = (lf,m,w,a) => a*Math.exp(-Math.pow((lf-m)/w,2));
     const train = lf => .02 + g(lf,1.35,.28,.92) + g(lf,2.7,.05,.12) + g(lf,3.0,.05,.08);
@@ -1194,12 +1195,12 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
         const X = gx + (lx-gx)*morph, Y = gy + (ly-gy)*morph;
         x.fillStyle = `rgba(${Math.floor(60+v*195)},${Math.floor(40+v*v*180)},${Math.floor(120-v*40)},1)`; x.fillRect(X,Y,(18+(8*morph)),8.4*(1-morph*.35)); }
       if (morph>=1){ const k = Math.floor((e*6)%(T-8)); x.strokeStyle='#5ef2b0'; x.lineWidth=4; x.strokeRect(40+k*28-3, 34, 9*28, F*9.6+8);
-        x.fillStyle='#5ef2b0'; x.font='22px JetBrains Mono'; x.fillText('kernel · 9 frames · all 40 bands', 40+k*28, 26); }
+        x.fillStyle='#5ef2b0'; x.font='28px JetBrains Mono'; x.fillText('kernel · 9 frames · all 40 bands', 40+k*28, 26); }
       // stages
       const st = [['stem','40→8','30'],['block 1','8→12','15'],['block 2','12→16','8'],['block 3','16→20','4']];
       st.forEach((s,i)=>{ const a = Math.min(1,Math.max(0,e-2.2-i*.35)); x.globalAlpha=a; const X=960+i*175, w=150;
         const hh = 340*(+s[2])/30+40; x.fillStyle='#13392f'; x.strokeStyle='#5ef2b0'; x.lineWidth=2; x.fillRect(X, 420-hh, w, hh); x.strokeRect(X,420-hh,w,hh);
-        x.fillStyle='#f2efe6'; x.font='bold 26px Bricolage Grotesque'; x.fillText(s[0], X+10, 420-hh-40); x.fillStyle='#8b8a98'; x.font='19px JetBrains Mono'; x.fillText(s[1]+' · '+s[2]+' fr', X+6, 420-hh-12); x.globalAlpha=1; });
+        x.fillStyle='#f2efe6'; x.font='bold 32px Bricolage Grotesque'; x.fillText(s[0], X+6, 420-hh-44); x.fillStyle='#8b8a98'; x.font='23px JetBrains Mono'; x.fillText(s[1]+' · '+s[2]+' fr', X+4, 420-hh-12); x.globalAlpha=1; });
     });
   };
 
@@ -1209,63 +1210,187 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
     const flux = M.map(r=>{ let s=0; for(let t=1;t<30;t++) s+=Math.abs(r[t]-r[t-1]); return s/29; });
     return raf(now => { const e=(now-t0)/1000; x.clearRect(0,0,1680,520);
       // log-mel block
-      for (let f=0;f<64;f++) for (let t=0;t<30;t++){ const v=Math.random()*.15 + (f===20||f===40?.6:0)*Math.exp(-Math.pow((t-15)/6,2)); x.fillStyle=`rgba(106,116,255,${.15+v})`; x.fillRect(20+t*9, 470-f*7, 8, 6); }
-      x.fillStyle='#8b8a98'; x.font='20px JetBrains Mono'; x.fillText('log-mel', 20, 505);
+      for (let f=0;f<64;f++) for (let t=0;t<30;t++){ const v=.07 + (f===20||f===40?.6:0)*Math.exp(-Math.pow((t-15)/6,2)); x.fillStyle=`rgba(106,116,255,${.15+v})`; x.fillRect(20+t*9, 470-f*7, 8, 6); }
+      x.fillStyle='#8b8a98'; x.font='28px JetBrains Mono'; x.fillText('log-mel', 20, 510);
       // DCT -> MFCC
       const a1 = Math.min(1,Math.max(0,e-.5)); x.globalAlpha=a1;
       for (let k=0;k<20;k++) for (let t=0;t<30;t++){ const v=(M[k][t]+.5)/1.3; x.fillStyle=`rgba(255,207,74,${Math.max(.08,Math.min(1,v))})`; x.fillRect(420+t*11, 470-k*22, 10, 20); }
-      x.fillStyle='#8b8a98'; x.fillText('MFCC 20 × 30', 420, 505);
+      x.fillStyle='#8b8a98'; x.fillText('MFCC 20 × 30', 420, 510);
       // flux bars
       const a2 = Math.min(1,Math.max(0,e-1.4)); x.globalAlpha=a2;
       for (let k=0;k<20;k++){ const w = flux[k]*240*Math.min(1,(e-1.4)/1); x.fillStyle='#5ef2b0'; x.fillRect(860, 470-k*22, Math.max(0,w), 18); }
-      x.fillStyle='#8b8a98'; x.fillText('flux · 20 numbers', 860, 505);
+      x.fillStyle='#8b8a98'; x.fillText('flux · 20 numbers', 860, 510);
       // MLP
       const a3 = Math.min(1,Math.max(0,e-2.4)); x.globalAlpha=a3;
-      const L = [[20,1240],[32,1420],[2,1600]]; const ys = (n,i)=> 260 + (i-(n-1)/2)*(n>20?13:n>2?20:60);
+      const L = [[20,1200],[32,1370],[2,1520]]; const ys = (n,i)=> 260 + (i-(n-1)/2)*(n>20?13:n>2?20:60);
       x.strokeStyle='rgba(255,255,255,.06)'; x.lineWidth=1;
       for (let i=0;i<20;i++) for (let j=0;j<32;j++){ x.beginPath(); x.moveTo(L[0][1],ys(20,i)); x.lineTo(L[1][1],ys(32,j)); x.stroke(); }
       for (let j=0;j<32;j++) for (let o=0;o<2;o++){ x.beginPath(); x.moveTo(L[1][1],ys(32,j)); x.lineTo(L[2][1],ys(2,o)); x.stroke(); }
       const pulse = (e*1.2)%1;
       L.forEach(([n,X],li)=>{ for(let i=0;i<n;i++){ x.beginPath(); x.arc(X,ys(n,i),li===2?18:6,0,7); x.fillStyle= li===2 ? (i? '#ff4a3d':'#6a74ff') : `rgba(242,239,230,${.4+.6*Math.max(0,1-Math.abs(pulse*3-li))})`; x.fill(); } });
-      x.fillStyle='#ff4a3d'; x.font='bold 22px Bricolage Grotesque'; x.fillText('mosquito', 1630, ys(2,1)+8); x.fillStyle='#6a74ff'; x.fillText('none', 1630, ys(2,0)+8);
+      x.fillStyle='#ff4a3d'; x.font='bold 28px Bricolage Grotesque'; x.fillText('mosquito', 1552, ys(2,1)+9); x.fillStyle='#6a74ff'; x.fillText('none', 1552, ys(2,0)+9);
       x.globalAlpha=1;
     });
   };
 
-  ANIMS.scatter = s => { buildScatter(); return ()=>{}; };
+  /* ---------- part 4 animations ---------- */
+  const ease = u => u < .5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+  const clamp = v => Math.max(0, Math.min(1, v));
+  ANIMS.dscnn = s => {
+    const c = $('#dsccv'), x = c.getContext('2d'); const N = 9216, G = 96, P = 5, OX = 30, OY = 40, Q = 11, DX = 760, DY = 40, PY = DY + 9*Q + 70;
+    let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const idx = [...Array(N).keys()]; for (let i = N - 1; i > 0; i--){ const j = Math.floor(rnd()*(i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    const keep = new Map();
+    for (let k = 0; k < 1312; k++){ const m = k < 288 ? k : k - 288; keep.set(idx[k], {tx: DX + (m % 32)*Q, ty: (k < 288 ? DY : PY) + Math.floor(m / 32)*Q, col: k < 288 ? '#5ef2b0' : '#ffcf4a', del: rnd()*.7}); }
+    const t0 = performance.now();
+    return raf(now => { const e = (now - t0)/1000; x.clearRect(0, 0, 1720, 640);
+      const grow = clamp((e - .2)/1.0), fade = clamp((e - 1.8)/.8), mv = e - 2.2;
+      for (let i = 0; i < N; i++){ const gx = OX + (i % G)*P, gy = OY + Math.floor(i / G)*P, k = keep.get(i);
+        if (Math.floor(i / G) > grow*G) continue;
+        if (!k){ if (fade < 1){ x.globalAlpha = (1 - fade)*.85; x.fillStyle = '#b07cff'; x.fillRect(gx, gy, P - 1, P - 1); } continue; }
+        const u = ease(clamp((mv - k.del)/1.1)); x.globalAlpha = 1; x.fillStyle = u > 0 ? k.col : '#b07cff';
+        const S = (P - 1) + (Q - 2 - (P - 1))*u; x.fillRect(gx + (k.tx - gx)*u, gy + (k.ty - gy)*u, S, S); }
+      x.globalAlpha = 1;
+      x.fillStyle = '#8b8a98'; x.font = '28px JetBrains Mono'; x.fillText('standard 3×3 conv · 32 → 32', OX, OY + G*P + 46);
+      x.fillStyle = '#f2efe6'; x.font = '800 64px Bricolage Grotesque'; x.fillText(fmt(Math.round(9216*Math.min(1, grow))) + ' weights', OX, OY + G*P + 116);
+      const a2 = clamp((mv - .4)/.8); x.globalAlpha = a2;
+      x.fillStyle = '#444'; x.font = '800 110px Bricolage Grotesque'; x.fillText('→', 560, 300);
+      x.fillStyle = '#5ef2b0'; x.font = '28px JetBrains Mono'; x.fillText('depthwise 3×3 · 288', DX + 32*Q + 28, DY + 60);
+      x.fillStyle = '#ffcf4a'; x.fillText('pointwise 1×1 · 1,024', DX + 32*Q + 28, PY + 40);
+      x.fillStyle = '#f2efe6'; x.font = '800 64px Bricolage Grotesque'; x.fillText('1,312 weights', DX, PY + 32*Q + 70);
+      const a3 = clamp((mv - 1.6)/.6); x.globalAlpha = a3;
+      x.fillStyle = '#5ef2b0'; x.font = '800 200px Bricolage Grotesque'; x.fillText('7×', DX + 32*Q + 30, PY + 280);
+      x.fillStyle = '#f2efe6'; x.font = '30px JetBrains Mono'; x.fillText('fewer weights', DX + 32*Q + 40, PY + 330);
+      x.globalAlpha = 1;
+    });
+  };
+
+  ANIMS.mbv2 = s => {
+    const svg = $('#mbsvg'); const cy = 340, xs = [60, 370, 680, 990], w = 170;
+    const HR = [340, 110, 110, 340], HI = [110, 340, 340, 110];
+    const CR = ['#55556a', '#3d3d50', '#3d3d50', '#55556a'], CI = ['#ff4a3d', '#b07cff', '#5ef2b0', '#ff4a3d'];
+    const LR = [['input', '48 ch'], ['1×1 reduce', '16'], ['3×3 conv', '16'], ['1×1 expand', '48']], LI = [['input', '16 ch'], ['1×1 expand', '×3 → 48'], ['3×3 depthwise', '48'], ['1×1 project', '16 · linear']];
+    svg.innerHTML = `<path id="mbenv" fill="rgba(255,255,255,.05)"/><path id="mbskip" fill="none" stroke="#ffcf4a" stroke-width="5" stroke-dasharray="14 10"/>` +
+      xs.map((x0, i) => `<rect id="mbr${i}" x="${x0}" width="${w}" rx="18" fill-opacity=".85" stroke-width="4"/><text id="mbl${i}" x="${x0 + w/2}" y="${cy + 228}" text-anchor="middle" fill="#f2efe6" font-family="Bricolage Grotesque" font-weight="800" font-size="36"></text><text id="mbs${i}" x="${x0 + w/2}" y="${cy + 268}" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="28"></text>`).join('') +
+      `<g id="mbsl"></g><g id="mbdots"></g><text id="mbskipt" text-anchor="middle" fill="#ffcf4a" font-family="JetBrains Mono" font-weight="600" font-size="30">skip</text>`;
+    const sl = $('#mbsl', svg), dots = $('#mbdots', svg);
+    sl.innerHTML = Array.from({length: 7}, () => `<rect width="12" rx="6" fill="#ffcf4a" fill-opacity=".85"/>`).join('');
+    dots.innerHTML = Array.from({length: 3}, () => `<circle r="10" fill="#ffcf4a"/>`).join('');
+    const SL = [...sl.children], DT = [...dots.children], R = xs.map((_, i) => $('#mbr' + i, svg)), TL = xs.map((_, i) => $('#mbl' + i, svg)), TS = xs.map((_, i) => $('#mbs' + i, svg));
+    const kind = $('#mbkind'), shape = $('#mbshape'), point = $('#mbpoint');
+    kind.textContent = 'a normal residual block'; shape.innerHTML = 'wide → <span class="mute">narrow</span><br>→ wide'; point.style.opacity = 0;
+    let flipped = false; const t0 = performance.now();
+    return raf(now => { const e = (now - t0)/1000; const m = ease(clamp((e - 1.8)/1.4));
+      const H = HR.map((a, i) => a + (HI[i] - a)*m), Ls = m < .5 ? LR : LI, Cs = m < .5 ? CR : CI;
+      svg.style.opacity = clamp(e/.6);
+      R.forEach((r, i) => { r.setAttribute('y', cy - H[i]/2); r.setAttribute('height', H[i]); r.setAttribute('fill', Cs[i]); r.setAttribute('stroke', Cs[i]); TL[i].textContent = Ls[i][0]; TS[i].textContent = Ls[i][1]; });
+      let top = '', bot = ''; xs.forEach((x0, i) => { top += `${i ? 'L' : 'M'}${x0} ${cy - H[i]/2} L${x0 + w} ${cy - H[i]/2} `; bot = `L${x0 + w} ${cy + H[i]/2} L${x0} ${cy + H[i]/2} ` + bot; });
+      $('#mbenv', svg).setAttribute('d', top + bot + 'Z');
+      const p0 = [xs[0] + w/2, cy - H[0]/2 - 8], p3 = [xs[3] + w/2, cy - H[3]/2 - 8], c = Math.max(26, Math.min(p0[1], p3[1]) - 200);
+      $('#mbskip', svg).setAttribute('d', `M${p0[0]} ${p0[1]} C ${p0[0] + 170} ${c}, ${p3[0] - 170} ${c}, ${p3[0]} ${p3[1]}`);
+      const sk = $('#mbskipt', svg); sk.setAttribute('x', (p0[0] + p3[0])/2); sk.setAttribute('y', (p0[1] + p3[1])/8 + .75*c - 14);
+      const bz = t => { const u = 1 - t; return [u*u*u*p0[0] + 3*u*u*t*(p0[0] + 170) + 3*u*t*t*(p3[0] - 170) + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*c + 3*u*t*t*c + t*t*t*p3[1]]; };
+      DT.forEach((d, k) => { const [X, Y] = bz((e*.45 + k/3) % 1); d.setAttribute('cx', X); d.setAttribute('cy', Y); d.style.opacity = e > 1 ? 1 : 0; });
+      const cxs = xs.map(x0 => x0 + w/2); const hAt = X => { if (X <= cxs[0]) return H[0]; for (let i = 0; i < 3; i++) if (X <= cxs[i + 1]) return H[i] + (H[i + 1] - H[i])*(X - cxs[i])/(cxs[i + 1] - cxs[i]); return H[3]; };
+      SL.forEach((r, k) => { const X = cxs[0] + ((e*190 + k*(cxs[3] - cxs[0])/7) % (cxs[3] - cxs[0])), hh = hAt(X)*.8; r.setAttribute('x', X - 6); r.setAttribute('y', cy - hh/2); r.setAttribute('height', hh); r.style.opacity = e > 1 ? 1 : 0; });
+      if (m > .5 && !flipped){ flipped = true; kind.textContent = 'inverted residual'; shape.innerHTML = '<span class="blood">narrow</span> → <span class="hum">wide</span><br>→ <span class="blood">narrow</span>'; shape.animate([{transform:'scale(1.08)', opacity:.4}, {transform:'none', opacity:1}], {duration:500}); }
+      if (e > 3.4) point.style.opacity = 1;
+    });
+  };
+
+  ANIMS.dense = s => {
+    const b = $('#densebox'), st = $('#dstate'); let on = false;
+    const set = () => { b.classList.toggle('pruned', on); st.classList.toggle('pr', on); st.textContent = on ? 'growth 2 · 1,360 params' : 'growth 4 · 2,746 params'; };
+    set(); let iv; const t = setTimeout(() => { on = true; set(); iv = setInterval(() => { on = !on; set(); }, 3200); }, 4300);
+    return () => { clearTimeout(t); clearInterval(iv); on = false; set(); };
+  };
+
+  ANIMS.bits = s => {
+    const b = $('#bitsrow'), n = $('#bitsn'); b.className = 'bits'; n.textContent = '32';
+    b.innerHTML = Array.from({length: 32}, (_, k) => `<i class="${k >= 8 ? 'x' : ''}"></i>`).join('');
+    const t = setTimeout(() => { b.classList.add('cut'); n.textContent = '8'; n.className = 'mint'; n.animate([{transform:'scale(1.4)'}, {transform:'none'}], {duration:500}); }, 1300);
+    n.className = 'hum'; return () => clearTimeout(t);
+  };
+
+  ANIMS.prune = s => {
+    const c = $('#prunecv'), x = c.getContext('2d'); const C = 20, Rw = 14, P = 24, L0 = 40, R0 = 900, Y = 64;
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const val = Array.from({length: C*Rw}, () => .35 + rnd()*.65);
+    const cut = new Set([1, 4, 6, 9, 11, 14, 16, 18]); const rank = []; let rr = 0; for (let k = 0; k < C; k++){ rank[k] = cut.has(k) ? -1 : rr++; }
+    const zero = new Set(); const ord = [...Array(C*Rw).keys()].sort(() => rnd() - .5); ord.slice(0, Math.round(C*Rw*.75)).forEach(k => zero.add(k));
+    const t0 = performance.now();
+    return raf(now => { const e = (now - t0)/1000; x.clearRect(0, 0, 1720, 420);
+      x.font = '800 40px Bricolage Grotesque'; x.fillStyle = '#5ef2b0'; x.fillText('channel pruning', L0, 40); x.fillStyle = '#ff4a3d'; x.fillText('magnitude pruning', R0, 40);
+      x.font = '26px JetBrains Mono'; x.fillStyle = '#8b8a98'; x.fillText('60% of params kept', L0 + 330, 40); x.fillText('75% zeros', R0 + 390, 40);
+      const red = clamp((e - 1)/.6), gone = clamp((e - 1.8)/.6), slide = ease(clamp((e - 2.5)/1));
+      x.setLineDash([10, 8]); x.strokeStyle = '#3a3a4c'; x.lineWidth = 2; x.strokeRect(L0 - 6, Y - 6, C*P + 10, Rw*P + 10); x.strokeRect(R0 - 6, Y - 6, C*P + 10, Rw*P + 10); x.setLineDash([]);
+      for (let r = 0; r < Rw; r++) for (let k = 0; k < C; k++){ const v = val[r*C + k];
+        if (cut.has(k)){ if (gone >= 1) continue; x.globalAlpha = 1 - gone; x.fillStyle = red > 0 ? `rgba(255,74,61,${.4 + .6*red})` : `rgba(106,116,255,${v})`; x.fillRect(L0 + k*P, Y + r*P, P - 3, P - 3); x.globalAlpha = 1; continue; }
+        const X = L0 + (k + (rank[k] - k)*slide)*P; x.fillStyle = `rgba(${Math.round(106 - 12*slide)},${Math.round(116 + 126*slide)},${Math.round(255 - 79*slide)},${v})`; x.fillRect(X, Y + r*P, P - 3, P - 3); }
+      if (slide > 0){ x.strokeStyle = '#5ef2b0'; x.lineWidth = 3; x.globalAlpha = slide; x.strokeRect(L0 - 6, Y - 6, 12*P + 10, Rw*P + 10); x.globalAlpha = 1; }
+      for (let r = 0; r < Rw; r++) for (let k = 0; k < C; k++){ const id = r*C + k, z = zero.has(id), q = clamp((e - 1 - (id % 37)*.02)/.5);
+        x.fillStyle = z && q > 0 ? `rgba(34,34,46,1)` : `rgba(106,116,255,${val[id]})`; x.fillRect(R0 + k*P, Y + r*P, P - 3, P - 3);
+        if (z && q > 0){ x.fillStyle = `rgba(255,74,61,${.55*q})`; x.font = '16px JetBrains Mono'; x.fillText('0', R0 + k*P + 6, Y + r*P + 16); } }
+      const a = clamp((e - 3.4)/.6); x.globalAlpha = a;
+      x.font = '800 64px Bricolage Grotesque'; x.fillStyle = '#5ef2b0'; x.fillText('smaller', L0 + 12*P + 50, Y + 150); x.fillStyle = '#ff4a3d'; x.fillText('same size', R0 + C*P + 40, Y + 150);
+      x.font = '26px JetBrains Mono'; x.fillStyle = '#8b8a98'; x.fillText('fewer MACs, fewer bytes', L0 + 12*P + 52, Y + 196); x.fillText('zeros still', R0 + C*P + 42, Y + 196); x.fillText('multiplied', R0 + C*P + 42, Y + 230);
+      x.globalAlpha = 1;
+    });
+  };
+
+  const MB = [['INT8 static', .351, 34.6], ['8-bit QAT', .356, 34.0], ['6-bit QAT', .325, 33.3], ['4-bit QAT', .297, 10.5], ['8 → 4 mixed', .351, 33.7], ['4 → 8 mixed', .302, 11.5], ['HGQ2 · light', .346, 34.3], ['HGQ2 · strong', .342, 33.7]];
+  ANIMS.mbits = s => {
+    const ch = $('#mbchips'); ch.innerHTML = MB.map(m => `<span class="mbchip">${m[0]}</span>`).join(''); const cs = [...ch.children]; let i = 0;
+    const show = () => { const [n, e, r] = MB[i]; cs.forEach((c, k) => c.classList.toggle('on', k === i));
+      $('#mbname').textContent = n; const rec = $('#mbrec'), en = $('#mbe'); rec.textContent = r.toFixed(1) + '%'; rec.style.color = r < 20 ? 'var(--blood)' : 'var(--ink)';
+      en.textContent = e.toFixed(3); $('#mbrest').style.width = ((e - .232)/.4*100).toFixed(2) + '%';
+      [rec, en].forEach(el => el.animate([{transform:'scale(1.12)'}, {transform:'none'}], {duration:420})); i = (i + 1) % MB.length; };
+    show(); const iv = setInterval(show, 2300); return () => clearInterval(iv);
+  };
+
+  /* ---------- results: 77 evaluations from the deployment ranking ---------- */
+  const P77 = [["P01", "Pruned DenseNet", "INT8 QAT (QNNPACK)", 0.458, 78.71, 0, 1, "dense"], ["P02", "32-band Base CNN, FFT 512", "INT8 QAT (QNNPACK)", 1.05, 75.03, 0, 0, "mel"], ["P03", "MobileNetV2, Uncompressed", "INT8 PTQ", 2.63, 74.3, 0, 0, "mb"], ["P04", "MobileNetV2, Unpruned + QAT4", "4/8-bit weight QAT → ORT INT8", 1.59, 74.2, 1, 0, "mb"], ["P05", "TC-ResNet8, fine-tuned from seed 1", "QNNPACK INT8 QAT", 2.414, 74.0, 0, 0, "tc"], ["P06", "MobileNetV2, 60% parameter target + QAT4", "4/8-bit weight QAT → ORT INT8", 0.96, 74.0, 1, 0, "mb"], ["P07", "Small DenseNet", "INT8 QAT (QNNPACK)", 0.777, 73.22, 0, 0, "dense"], ["P08", "Small DenseNet", "INT8 QOperator PTQ", 0.777, 73.16, 0, 0, "dense"], ["P09", "MobileNetV2, 40% parameter target + QAT4", "4/8-bit weight QAT → ORT INT8", 0.75, 73.0, 1, 0, "mb"], ["P10", "Fine-tuned wide DS-CNN", "INT8 PTQ", 0.696, 72.67, 0, 0, "ds"], ["P11", "Wide DS-CNN", "Fixed-grid INT8 QAT export", 0.696, 72.48, 0, 0, "ds"], ["P12", "32-band Base CNN, FFT 512", "INT8 PTQ", 1.05, 72.2, 0, 0, "mel"], ["P13", "Wide DS-CNN", "INT8 PTQ", 0.696, 72.03, 0, 0, "ds"], ["P14", "TC-ResNet8, selected seed 1", "INT8 PTQ", 2.414, 71.6, 0, 0, "tc"], ["P15", "MobileNetV2, 60% parameter target", "INT8 PTQ", 1.52, 71.3, 0, 0, "mb"], ["P16", "TC-ResNet8, 75% of channels kept", "INT8 PTQ", 1.42, 71.1, 0, 0, "tc"], ["P17", "MobileNetV2, 40% parameter target", "INT8 PTQ", 1.15, 70.9, 0, 0, "mb"], ["P18", "Distilled compact DS-CNN", "INT8 PTQ", 0.406, 70.79, 0, 1, "ds"], ["P19", "BC-ResNet-1.25, Unpruned + QAT4", "4/8-bit weight QAT → ORT INT8", 1.88, 70.7, 1, 0, "bc"], ["P20", "BC-ResNet-1.25, Uncompressed", "INT8 PTQ", 2.59, 70.6, 0, 0, "bc"], ["P21", "Compact DS-CNN", "INT8 QAT (QNNPACK)", 0.406, 70.58, 0, 0, "ds"], ["P22", "Distilled compact DS-CNN", "INT8 QAT (QNNPACK)", 0.406, 69.71, 0, 0, "ds"], ["P23", "BC-ResNet-1.25, 60% parameter target + QAT4", "4/8-bit weight QAT → ORT INT8", 1.19, 67.8, 1, 0, "bc"], ["P24", "BC-ResNet-1.25, 40% parameter target + QAT4", "4/8-bit weight QAT → ORT INT8", 0.89, 67.8, 1, 0, "bc"], ["P25", "MobileNetV2, 75% unstructured sparsity", "INT8 PTQ, sparse storage projected", 1.58, 67.8, 1, 0, "mb"], ["P26", "Compact DS-CNN", "INT8 PTQ", 0.406, 67.29, 0, 0, "ds"], ["P27", "MobileNetV2, 25% parameter target + QAT4", "4/8-bit weight QAT → ORT INT8", 0.46, 64.8, 1, 0, "mb"], ["P28", "BC-ResNet-1.25, 60% parameter target", "INT8 PTQ", 1.57, 64.7, 0, 0, "bc"], ["P29", "BC-ResNet-1.25, 40% parameter target", "INT8 PTQ", 1.14, 64.3, 0, 0, "bc"], ["P30", "BC-ResNet-1.25, 75% unstructured sparsity", "INT8 PTQ, sparse storage projected", 1.83, 64.2, 1, 0, "bc"], ["P31", "TC-ResNet8, 50% of channels kept", "INT8 PTQ", 0.69, 63.0, 0, 0, "tc"], ["P32", "MobileNetV2, 25% parameter target", "INT8 PTQ", 0.67, 62.0, 0, 0, "mb"], ["P33", "40-band Base CNN + SNR mixing", "INT8 PTQ", 1.11, 61.7, 0, 0, "mel"], ["P34", "BC-ResNet-1.25, 25% parameter target + QAT4", "4/8-bit weight QAT → ORT INT8", 0.55, 61.4, 1, 0, "bc"], ["P35", "40-band Base CNN + QAT8", "INT8 PTQ after QAT", 1.11, 61.2, 0, 0, "mel"], ["P36", "Pruned DenseNet", "INT8 QOperator PTQ", 0.458, 60.51, 0, 0, "dense"], ["P37", "TC-ResNet8, 35% of channels kept", "INT8 PTQ", 0.43, 60.2, 0, 0, "tc"], ["P38", "Full-width distilled 40-band Base CNN", "INT8 PTQ", 1.11, 59.8, 0, 0, "mel"], ["P39", "Half-width 40-band Base CNN, trained from scratch", "INT8 PTQ", 0.36, 59.7, 0, 1, "mel"], ["P40", "BC-ResNet-1.25, 25% parameter target", "INT8 PTQ", 0.68, 59.0, 0, 0, "bc"], ["P41", "40-band Base CNN, 75% of filters kept", "INT8 PTQ", 0.68, 58.2, 0, 0, "mel"], ["P42", "40-band Base CNN, 50% of filters kept", "INT8 PTQ", 0.36, 55.1, 0, 0, "mel"], ["P43", "Half-width distilled 40-band Base CNN", "INT8 PTQ", 0.36, 50.0, 0, 0, "mel"], ["P44", "128-band 2D CNN, 60% parameter target + QAT4", "4/8-bit weight QAT → ORT INT8", 0.62, 38.4, 1, 0, "mel"], ["P45", "128-band 2D CNN, 60% parameter target", "INT8 PTQ", 0.88, 36.9, 0, 0, "mel"], ["P46", "128-band 2D CNN, 40% parameter target", "INT8 PTQ", 0.68, 36.1, 0, 0, "mel"], ["P47", "128-band 2D CNN, 75% unstructured sparsity", "INT8 PTQ, sparse storage projected", 0.89, 35.0, 1, 0, "mel"], ["P48", "128-band 2D CNN, Unpruned + QAT4", "4/8-bit weight QAT → ORT INT8", 0.9, 34.6, 1, 0, "mel"], ["P49", "Two-layer MFCC flux MLP", "INT8 PTQ", 0.351, 34.6, 0, 1, "mfcc"], ["P50", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "ONNX static int8", 0.351, 34.6, 0, 0, "mfcc"], ["P51", "128-band 2D CNN, 40% parameter target + QAT4", "4/8-bit weight QAT → ORT INT8", 0.5, 34.5, 1, 0, "mel"], ["P52", "Three-layer MFCC flux MLP", "INT8 QAT (QNNPACK)", 0.43, 34.36, 0, 0, "mfcc"], ["P53", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Mixed 8 → 4 bits PTQ", 0.351, 34.3, 1, 0, "mfcc"], ["P54", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Uniform 8-bit PTQ", 0.356, 34.1, 1, 0, "mfcc"], ["P55", "Three-layer MFCC flux MLP", "INT8 PTQ", 0.43, 34.0, 0, 0, "mfcc"], ["P56", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Uniform 8-bit QAT", 0.356, 34.0, 1, 0, "mfcc"], ["P57", "128-band 2D CNN, Uncompressed", "INT8 PTQ", 1.36, 33.9, 0, 0, "mel"], ["P58", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Mixed 8 → 4 bits QAT", 0.351, 33.7, 1, 0, "mfcc"], ["P59", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Uniform 6-bit QAT", 0.325, 33.3, 1, 1, "mfcc"], ["P60", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Uniform 6-bit PTQ", 0.325, 33.0, 1, 0, "mfcc"], ["P61", "MFCC 1D CNN", "INT8 PTQ", 0.641, 30.8, 0, 0, "mfcc"], ["P62", "MFCC 1D CNN", "INT8 QAT (QNNPACK)", 0.641, 30.33, 0, 0, "mfcc"], ["P63", "128-band log-Mel 2D CNN, MFCC sweep reference", "INT8 PTQ", 1.358, 29.5, 0, 0, "mel"], ["P64", "MFCC flux logistic regression", "INT8 QAT (QNNPACK)", 0.239, 28.7, 0, 1, "mfcc"], ["P65", "MFCC flux logistic regression", "INT8 PTQ", 0.239, 27.5, 0, 0, "mfcc"], ["P66", "128-band 2D CNN, three-seed rerun", "INT8 PTQ", 1.358, 26.7, 0, 0, "mel"], ["P67", "128-band 2D CNN, 25% parameter target + QAT4", "4/8-bit weight QAT → ORT INT8", 0.37, 25.1, 1, 0, "mel"], ["P68", "Original baseline", "INT8 PTQ", 1.358, 24.3, 0, 0, "mel"], ["P69", "40-band Base CNN, 25% of filters kept", "INT8 PTQ", 0.17, 22.4, 0, 1, "mel"], ["P70", "MFCC 2D CNN", "INT8 PTQ", 1.217, 20.1, 0, 0, "mfcc"], ["P71", "128-band 2D CNN, initial rerun", "INT8 PTQ", 1.358, 17.6, 0, 0, "mel"], ["P72", "MFCC 2D CNN", "INT8 QAT (QNNPACK)", 1.217, 17.45, 0, 0, "mfcc"], ["P73", "128-band 2D CNN, 25% parameter target", "INT8 PTQ", 0.46, 13.8, 0, 0, "mel"], ["P74", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Mixed 4 → 8 bits QAT", 0.302, 11.5, 1, 0, "mfcc"], ["P75", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Uniform 4-bit QAT", 0.297, 10.5, 1, 0, "mfcc"], ["P76", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Mixed 4 → 8 bits PTQ", 0.302, 7.7, 1, 0, "mfcc"], ["P77", "Two-layer MFCC flux MLP, FFT 2048 / 128 mel", "Uniform 4-bit PTQ", 0.297, 7.1, 1, 0, "mfcc"]];  // [id, name, evaluation, µJ, recall %, projected, on frontier, family]
+  const FAM = {mel:['log-mel 2D CNN', '#8b8a98'], mfcc:['MFCC', '#ffcf4a'], mb:['MobileNetV2', '#ff4a3d'], bc:['BC-ResNet', '#6a74ff'], ds:['DS-CNN', '#5ef2b0'], tc:['TC-ResNet8', '#b07cff'], dense:['Small DenseNet', '#ff8a5c']};
+  ANIMS.cuts = s => {
+    const box = $('#cutsbox'), hd = $('#cutsh'), note = $('#cutsnote'); const T = [];
+    box.classList.remove('phase2'); note.style.opacity = 0; hd.innerHTML = 'Cut 1 · <span class="blood">4 µJ</span>: <span class="mint">77 / 77</span> pass';
+    box.innerHTML = Object.keys(FAM).map(f => { const pts = P77.filter(q => q[7] === f).sort((a, b) => a[3] - b[3]);
+      return `<div class="cutrow"><span class="fn" style="color:${FAM[f][1]}">${FAM[f][0]}</span><div class="dd">${pts.map(q => `<i data-e="${q[3]}" data-id="${q[0]}" title="${q[1]} · ${q[2]} · ${q[3]} µJ · ${q[4]}%" style="background:${FAM[f][1]}"></i>`).join('')}</div><span class="c4">${pts.length}</span><span class="c1">${pts.filter(q => q[3] <= 1).length}</span></div>`; }).join('');
+    const D = $$('i', box); D.forEach((d, k) => d.animate([{transform:'scale(0)', opacity:0}, {transform:'none', opacity:1}], {duration:450, delay:200 + k*22, fill:'backwards', easing:'cubic-bezier(.3,1.6,.5,1)'}));
+    const star = D.find(d => d.dataset.id === 'P02');
+    T.push(setTimeout(() => { star.classList.add('star'); note.style.opacity = 1; }, 2900));
+    T.push(setTimeout(() => { hd.innerHTML = 'Cut 2 · <span class="mint">1 µJ</span>: <span class="mint">51 / 77</span> remain'; hd.animate([{opacity:.2}, {opacity:1}], {duration:500}); box.classList.add('phase2');
+      D.filter(d => +d.dataset.e > 1).forEach((d, k) => T.push(setTimeout(() => d.classList.add('out'), k*70))); }, 4300));
+    return () => T.forEach(clearTimeout);
+  };
+  $('#parlegend').innerHTML = Object.values(FAM).map(([n, c]) => `<span class="chip" style="font-size:22px;padding:8px 16px"><span style="color:${c}">●</span> ${n}</span>`).join('') + `<span class="chip" style="font-size:22px;padding:8px 16px">○ projected</span>`;
+  ANIMS.pareto = s => {
+    const svg = $('#parsvg'); const X0 = 110, X1 = 1690, Y0 = 690, Y1 = 30, lo = Math.log10(.15), hi = Math.log10(3.2);
+    const lx = e => X0 + (Math.log10(e) - lo)/(hi - lo)*(X1 - X0), ly = r => Y0 - r/80*(Y0 - Y1);
+    let g = '';
+    [.2, .3, .5, 1, 2, 3].forEach(e => g += `<line x1="${lx(e)}" y1="${Y1}" x2="${lx(e)}" y2="${Y0}" stroke="#1b1b26"/><text x="${lx(e)}" y="${Y0 + 44}" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="26">${e} µJ</text>`);
+    [0, 20, 40, 60, 80].forEach(r => g += `<line x1="${X0}" y1="${ly(r)}" x2="${X1}" y2="${ly(r)}" stroke="#1b1b26"/><text x="${X0 - 16}" y="${ly(r) + 9}" text-anchor="end" fill="#8b8a98" font-family="JetBrains Mono" font-size="26">${r}%</text>`);
+    g += `<text x="${X1}" y="${Y1 + 30}" text-anchor="end" fill="#ff4a3d" font-family="JetBrains Mono" font-size="26">card 4 µJ → all 77 inside</text>`;
+    g += `<g id="pwall" style="opacity:0"><rect id="pwr" y="${Y1}" height="${Y0 - Y1}" fill="rgba(255,74,61,.07)"/><line id="pwl" y1="${Y1}" y2="${Y0}" stroke="#5ef2b0" stroke-width="4" stroke-dasharray="12 8"/><text id="pwt" y="${Y0 - 18}" fill="#5ef2b0" font-family="JetBrains Mono" font-weight="600" font-size="28">OUR 1 µJ</text></g>`;
+    const seen = new Set(); const fr = [];
+    P77.slice().sort((a, b) => a[3] - b[3]).forEach((q, k) => { const key = q[3] + '|' + q[4]; if (seen.has(key)) return; seen.add(key);
+      const cx = lx(q[3]), cy = ly(q[4]), col = FAM[q[7]][1]; if (q[6]) fr.push([cx, cy, q]);
+      g += `<g class="pt a pop" data-e="${q[3]}" style="--d:${(.3 + k*.025).toFixed(3)}s;transform-origin:${cx}px ${cy}px;cursor:pointer"><title>${q[1]} · ${q[2]} · ${q[3]} µJ · ${q[4]}%</title><circle cx="${cx}" cy="${cy}" r="${q[6] ? 15 : 12}" fill="${q[5] ? 'none' : col}" stroke="${col}" stroke-width="${q[5] ? 4 : 0}"/></g>`; });
+    const LB = {P69:['Base CNN · 25% filters', 18, 44, 'start'], P64:['flux logistic', 18, 42, 'start'], P59:['flux MLP · 6-bit', 12, 50, 'start'], P49:['flux MLP · INT8', -18, -20, 'end'], P39:['half-width Base CNN', -24, 9, 'end'], P18:['distilled compact DS-CNN', -24, 9, 'end'], P01:['pruned DenseNet · QAT', 26, 10, 'start']};
+    g += `<g class="draw"><polyline points="${fr.map(f => f[0] + ',' + f[1]).join(' ')}" fill="none" stroke="#5ef2b0" stroke-width="5" stroke-linejoin="round" style="--len:1400;--d:4.4s"/></g>`;
+    fr.forEach(([cx, cy, q], k) => { const L = LB[q[0]]; g += `<g class="a fade" style="--d:${(4.8 + k*.15).toFixed(2)}s"><circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="#5ef2b0" stroke-width="3"/><text x="${cx + L[1]}" y="${cy + L[2]}" text-anchor="${L[3]}" fill="#f2efe6" font-family="Bricolage Grotesque" font-weight="800" font-size="30" stroke="#06060b" stroke-width="6" paint-order="stroke">${L[0]}</text></g>`; });
+    g += `<text x="${X0}" y="${Y1 - 6}" fill="#8b8a98" font-family="JetBrains Mono" font-size="24">pooled recall @ 1% FA</text>`;
+    svg.innerHTML = g;
+    const wall = $('#pwall', svg), wr = $('#pwr', svg), wl = $('#pwl', svg), wt = $('#pwt', svg), pts = $$('.pt', svg); let dimmed = false; const t0 = performance.now();
+    return raf(now => { const e = (now - t0)/1000; const u = ease(clamp((e - 2.6)/1.2)), X = lx(3.2) + (lx(1) - lx(3.2))*u;
+      wall.style.opacity = clamp((e - 2.5)/.3); wr.setAttribute('x', X); wr.setAttribute('width', Math.max(0, X1 - X)); wl.setAttribute('x1', X); wl.setAttribute('x2', X); wt.setAttribute('x', X + 14);
+      if (e > 3.6 && !dimmed){ dimmed = true; pts.forEach(p => { if (+p.dataset.e > 1) p.classList.add('dim'); }); } });
+  };
 
   ANIMS.morph = s => {
     const el = $('#morphv'); el.textContent='4'; el.className='hum'; const T=[];
     ['3','2','1'].forEach((v,i)=>T.push(setTimeout(()=>{ el.textContent=v; if(v==='1') el.className='mint'; el.animate([{transform:'scale(1.25)',opacity:.3},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'}); }, 700+i*550)));
     return () => T.forEach(clearTimeout);
-  };
-
-  ANIMS.battery = s => () => {};
-
-  ANIMS.chip = s => {
-    const pins = $('#pins'); pins.innerHTML='';
-    for (let i=0;i<12;i++){ const p=200+i*30;
-      pins.insertAdjacentHTML('beforeend', `<rect x="${p}" y="130" width="14" height="42" rx="3"/><rect x="${p}" y="588" width="14" height="42" rx="3"/><rect x="130" y="${p}" width="42" height="14" rx="3"/><rect x="588" y="${p}" width="42" height="14" rx="3"/>`); }
-    const dg = $('#diegrid'); dg.innerHTML=''; for (let i=1;i<11;i++){ dg.insertAdjacentHTML('beforeend', `<line x1="${270+i*20}" y1="270" x2="${270+i*20}" y2="490"/><line x1="270" y1="${270+i*20}" x2="490" y2="${270+i*20}"/>`); }
-    const fl = $('#flow'); fl.innerHTML='';
-    for (let i=0;i<6;i++) fl.insertAdjacentHTML('beforeend', `<circle r="7" fill="#ffcf4a"><animateMotion dur="2.4s" begin="${i*.4}s" repeatCount="indefinite" path="M20 380 L 170 380 L 380 380"/></circle>`);
-    for (let i=0;i<3;i++) fl.insertAdjacentHTML('beforeend', `<circle r="7" fill="#5ef2b0"><animateMotion dur="3s" begin="${i}s" repeatCount="indefinite" path="M380 380 L 590 380 L 740 380"/></circle>`);
-    return () => {};
-  };
-
-  ANIMS.quant = s => {
-    const c=$('#quantcv'), x=c.getContext('2d'); const B=[8,6,4,3,2]; let bi=0, last=performance.now(); const bEl=$('#qbits'), lEl=$('#qlev');
-    const f = u => Math.sin(u*6.283*1.3)*.62 + Math.sin(u*6.283*3.1+1)*.25 + Math.sin(u*6.283*.4)*.1;
-    const set = () => { bEl.textContent=B[bi]; lEl.textContent=fmt(2**B[bi]); bEl.animate([{transform:'scale(1.3)'},{transform:'none'}],{duration:400}); };
-    set();
-    return raf(now => { if (now-last>2200){ bi=(bi+1)%B.length; last=now; set(); }
-      const L = 2**B[bi], q = v => Math.round((v+1)/2*(L-1))/(L-1)*2-1, Y = v => 300 - v*270;
-      x.clearRect(0,0,1680,600);
-      if (L<=16){ x.strokeStyle='rgba(255,255,255,.07)'; for(let k=0;k<L;k++){ const yy=Y(k/(L-1)*2-1); x.beginPath(); x.moveTo(0,yy); x.lineTo(1680,yy); x.stroke(); } }
-      x.beginPath(); for (let i=0;i<=1680;i++){ const v=f(i/1680); i?x.lineTo(i,Y(v)):x.moveTo(i,Y(v)); } for (let i=1680;i>=0;i--) x.lineTo(i,Y(q(f(i/1680)))); x.closePath(); x.fillStyle='rgba(255,74,61,.28)'; x.fill();
-      x.beginPath(); for (let i=0;i<=1680;i++){ const v=f(i/1680); i?x.lineTo(i,Y(v)):x.moveTo(i,Y(v)); } x.strokeStyle='#8b8a98'; x.lineWidth=3; x.stroke();
-      x.beginPath(); for (let i=0;i<=1680;i++){ const v=q(f(i/1680)); i?x.lineTo(i,Y(v)):x.moveTo(i,Y(v)); } x.strokeStyle='#ffcf4a'; x.lineWidth=4; x.stroke();
-    });
   };
 
   /* ---------- static charts ---------- */
@@ -1277,96 +1402,37 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
         : `<div class="fill a gx" style="--d:${delay+i*step}s;width:${r.v/max*100}%;background:${r.c||'var(--hum)'}"></div>`)}</div>
       <div class="v a fade" style="--d:${delay+i*step+.6}s;color:${r.vc||'var(--ink)'}">${fmtv(r)}</div></div>`).join('');
   }
-  barRows('ebars', [
-    {n:'Baseline CNN', s:'5,954 params', stack:[[.37,'#55556a'],[.95,'var(--blood)'],[.04,'var(--night)']], t:1.36},
-    {n:'BC-ResNet-1.25', s:'12,507 params', stack:[[.33,'#55556a'],[2.00,'var(--blood)'],[.25,'var(--night)']], t:2.59},
-    {n:'MobileNetV2', s:'14,506 params', stack:[[.21,'#55556a'],[2.32,'var(--blood)'],[.09,'var(--night)']], t:2.63},
-  ], {max:2.8, fmtv:r=>r.t.toFixed(2)+' µJ', step:.3});
   barRows('int8bars', [
-    {n:'Baseline CNN', s:'single run', pair:[18.0,17.6], c:'var(--mint)', c2:'#55556a'},
-    {n:'DS-CNN compact', s:'3 seeds', pair:[67.4,67.3], c:'var(--mint)', c2:'#55556a'},
-    {n:'TC-ResNet', s:'seed 0', pair:[72.5,72.3], c:'var(--mint)', c2:'#55556a'},
-    {n:'MFCC flux MLP', s:'3 seeds', pair:[34.8,34.6], c:'var(--mint)', c2:'#55556a'},
-  ], {max:80, fmtv:r=>`<span style="font-size:28px"><span class="mute">${r.pair[0]}</span> → <span class="mint">${r.pair[1]}</span></span>`, step:.25});
-  barRows('bitbars', [
-    {n:'int8 static', s:'0.351 µJ', v:34.6, c:'#55556a'},
-    {n:'8-bit QAT', s:'0.356 µJ', v:34.0, c:'var(--hum)'},
-    {n:'6-bit QAT', s:'0.325 µJ', v:33.3, c:'var(--hum)'},
-    {n:'4-bit QAT', s:'0.297 µJ', v:10.5, c:'var(--blood)', vc:'var(--blood)'},
-    {n:'8 → 4 mixed', s:'first layer 8-bit', v:34.3, c:'var(--mint)', vc:'var(--mint)'},
-    {n:'4 → 8 mixed', s:'first layer 4-bit', v:11.5, c:'var(--blood)', vc:'var(--blood)'},
-    {n:'HGQ2 β=3e-6', s:'0.342 µJ · learned', v:33.7, c:'var(--violet)'},
-  ], {max:40, fmtv:r=>r.v.toFixed(1)+'%', step:.15});
-  barRows('qat4bars', [
-    {n:'MobileNetV2', s:'14.5 → 8.0 KB', pair:[74.3,74.2], c:'var(--mint)', c2:'#55556a'},
-    {n:'BC-ResNet-1.25', s:'12.5 → 8.1 KB', pair:[70.6,70.7], c:'var(--mint)', c2:'#55556a'},
-    {n:'Baseline CNN', s:'6.0 → 3.1 KB', pair:[33.9,34.6], c:'var(--mint)', c2:'#55556a'},
-  ], {max:80, fmtv:r=>`<span style="font-size:28px"><span class="mute">${r.pair[0]}</span> → <span class="mint">${r.pair[1]}</span></span>`, step:.3});
+    {n:'Original baseline', s:'1.358 µJ', pair:[25.0,24.3], c:'var(--mint)', c2:'#55556a'},
+    {n:'DS-CNN wide', s:'0.696 µJ', pair:[72.7,72.0], c:'var(--mint)', c2:'#55556a'},
+    {n:'2-layer MFCC MLP', s:'0.351 µJ', pair:[34.8,34.6], c:'var(--mint)', c2:'#55556a'},
+  ], {max:80, fmtv:r=>`<span style="font-size:34px"><span class="mute">${r.pair[0].toFixed(1)}</span> → <span class="mint">${r.pair[1].toFixed(1)}%</span></span>`, step:.3});
 
   /* arch slabs */
   $$('[data-arch]').forEach(el => {
-    const L = JSON.parse(el.dataset.arch);
-    el.innerHTML = L.map((b,i)=>{ const off=8; const W=b.w+off*(Math.min(b.n,12)-1), H=b.h+off*(Math.min(b.n,12)-1);
-      const sl = Array.from({length:Math.min(b.n,12)},(_,k)=>`<i style="left:${k*off}px;top:${(Math.min(b.n,12)-1-k)*off}px;width:${b.w}px;height:${b.h}px;background:${b.c}${k===Math.min(b.n,12)-1?'':'55'}"></i>`).join('');
-      return `${i?`<div class="arrow a fade" style="--d:${.2+i*.22}s">→</div>`:''}<div class="blk a pop" style="--d:${.2+i*.22}s"><div class="slabs" style="width:${W}px;height:${H}px">${sl}</div><div class="bl"><b>${b.l}</b><br>${b.s}</div></div>`; }).join('');
+    const L = JSON.parse(el.dataset.arch); const N = L.length, T = (N*.38 + 1.6).toFixed(2) + 's', w0 = (.6 + N*.35 + .8).toFixed(2) + 's';
+    el.style.setProperty('--T', T); el.style.setProperty('--w0', w0);
+    el.innerHTML = L.map((b,i)=>{ const off=8, n=Math.min(b.n,12); const W=b.w+off*(n-1), H=b.h+off*(n-1), bd=(.3+i*.35).toFixed(2)+'s';
+      const sl = Array.from({length:n},(_,k)=>`<i style="--k:${k};--bd:${bd};left:${k*off}px;top:${(n-1-k)*off}px;width:${b.w}px;height:${b.h}px;background:${b.c}${k===n-1?'':'55'}"></i>`).join('');
+      return `${i?`<div class="arrow a fade" style="--d:${bd};--i:${i}">→</div>`:''}<div class="blk a fade" style="--d:${bd}"><div class="slabs" style="--i:${i};width:${W}px;height:${H}px">${sl}</div><div class="bl"><b>${b.l}</b><br>${b.s}</div></div>`; }).join('');
   });
 
-  /* zoo table + scatter data */
-  const ZOO = [  // pk = peak activation bytes (course profiler, incl. skip tensors); lt = "below" (pruned: at most the unpruned peak)
-    {lo:[24,8,'start'], n:'Baseline CNN', in:'128×30', p:5954, m:'1.59 M', pk:11776, e:1.36, r:.339, A:.291, B:.441, c:'#8b8a98'},
-    {lo:[-24,40,'end'], n:'DS-CNN wide', in:'48×30', p:2954, m:'0.75 M', pk:6480, e:.696, r:.720, A:.844, B:.358, c:'#5ef2b0'},
-    {lo:[-24,8,'end'], n:'DS-CNN compact', in:'48×30', p:1478, m:'0.59 M', pk:4320, e:.406, r:.673, A:.782, B:.356, c:'#5ef2b0'},
-    {lo:[-20,-26,'end'], n:'Small DenseNet', in:'48×30', p:2746, m:'1.04 M', pk:14400, e:.777, r:.732, A:.822, B:.446, c:'#ff8a5c'},
-    {lo:[24,8,'start'], n:'Pruned DenseNet', in:'48×30', p:1360, m:'0.72 M', pk:10080, e:.458, r:.605, A:.665, B:.464, c:'#ff8a5c'},
-    {lo:[-24,-22,'end'], n:'MobileNetV2', in:'40×30', p:14506, m:'0.93 M', pk:12000, e:2.63, r:.743, A:.863, B:.410, c:'#ff4a3d'},
-    {lo:[-24,36,'end'], n:'BC-ResNet-1.25', in:'40×30', p:12507, m:'1.46 M', pk:24000, e:2.59, r:.706, A:.784, B:.459, c:'#6a74ff'},
-    {lo:[-28,8,'end'], n:'TC-ResNet8', in:'40×30', p:14586, m:'0.56 M', pk:1680, e:2.47, r:.723, A:.886, B:.285, c:'#b07cff'},
-    {lo:[24,8,'start'], n:'MFCC 2D CNN', in:'20×30', p:5954, m:'1.12 M', pk:1840, e:1.217, r:.201, A:.178, B:.300, c:'#ffcf4a'},
-    {lo:[24,8,'start'], n:'MFCC 1D CNN', in:'20×30', p:2522, m:'1.03 M', pk:720, e:.641, r:.308, A:.330, B:.289, c:'#ffcf4a'},
-    {lo:[24,8,'start'], n:'MFCC flux MLP', in:'20', p:738, m:'1.01 M', pk:52, e:.351, r:.346, A:.453, B:.040, c:'#ffcf4a'},
-    {lo:[24,8,'start'], n:'MFCC flux logistic', in:'20', p:42, m:'1.01 M', pk:22, e:.239, r:.275, A:.373, B:.010, c:'#ffcf4a'},
-    {lo:[30,-36,'start'], n:'MobileNetV2 · p60+4bit', in:'40×30', p:8097, m:'≈0.8 M', pk:12000, lt:1, e:.96, r:.740, A:.864, B:.402, c:'#ff4a3d', k:'win'},
-    {lo:[-30,46,'end'], n:'BC-ResNet · p40+4bit', in:'40×30', p:5115, m:'≈0.8 M', pk:24000, lt:1, e:.89, r:.678, A:.769, B:.440, c:'#6a74ff', k:'win'},
-  ];
+  /* pack 4-bit: MobileNetV2 journey */
   (function(){
-    const t = $('#zootable'); const pm = 14586;
-    t.innerHTML = `<tr><th>model</th><th>input</th><th style="text-align:left">params</th><th>MACs</th><th>peak act.</th><th>µJ</th><th>recall</th><th>A</th><th>B</th></tr>` +
-      ZOO.map(z=>`<tr class="${z.k==='win'?'win':''}"><td><span style="color:${z.c}">●</span> ${z.n}</td><td>${z.in}</td><td style="text-align:left"><span class="pb" style="width:${Math.max(3,z.p/pm*220)}px;background:${z.c}"></span>${fmt(z.p)}</td><td>${z.m}</td><td class="pk">${z.lt?'&lt; ':''}${z.pk<1024?z.pk+' B':(z.pk/1024).toFixed(1)+' KB'}</td><td style="color:${z.e<1?'var(--mint)':'var(--ink)'}">${z.e.toFixed(2)}</td><td><b>${z.r.toFixed(3)}</b></td><td>${z.A==null?'–':z.A.toFixed(2)}</td><td>${z.B==null?'–':z.B.toFixed(2)}</td></tr>`).join('');
-  })();
-  function buildScatter(){
-    const svg = $('#zoosvg'); const X0=110, X1=1680, Y0=720, Y1=30;
-    const lx = e => X0 + (Math.log10(e)-Math.log10(.2))/(Math.log10(5)-Math.log10(.2))*(X1-X0);
-    const ly = r => Y0 - (r-.15)/(.8-.15)*(Y0-Y1);
-    let h = '';
-    [.2,.3,.5,1,2,4].forEach(e=>h+=`<line x1="${lx(e)}" y1="${Y1}" x2="${lx(e)}" y2="${Y0}" stroke="#1b1b26"/><text x="${lx(e)}" y="${Y0+40}" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="22">${e} µJ</text>`);
-    [.2,.4,.6,.8].forEach(r=>h+=`<line x1="${X0}" y1="${ly(r)}" x2="${X1}" y2="${ly(r)}" stroke="#1b1b26"/><text x="${X0-16}" y="${ly(r)+8}" text-anchor="end" fill="#8b8a98" font-family="JetBrains Mono" font-size="22">${r}</text>`);
-    h += `<rect x="${X0}" y="${Y1}" width="${lx(1)-X0}" height="${Y0-Y1}" fill="rgba(94,242,176,.05)" class="a fade" style="--d:.2s"/>`;
-    h += `<line x1="${lx(1)}" y1="${Y1}" x2="${lx(1)}" y2="${Y0}" stroke="var(--mint)" stroke-width="3" stroke-dasharray="10 8"/><text x="${lx(1)+12}" y="${Y0-16}" fill="var(--mint)" font-family="JetBrains Mono" font-size="22">OUR 1 µJ</text>`;
-    h += `<line x1="${lx(4)}" y1="${Y1}" x2="${lx(4)}" y2="${Y0}" stroke="var(--blood)" stroke-width="3" stroke-dasharray="10 8"/><text x="${lx(4)-12}" y="${Y0-16}" text-anchor="end" fill="var(--blood)" font-family="JetBrains Mono" font-size="22">CARD 4 µJ</text>`;
-    ZOO.forEach((z,i)=>{ const cx=lx(z.e), cy=ly(z.r); const win=z.k==='win';
-      h += `<g class="a pop" style="--d:${.4+i*.12}s;transform-origin:${cx}px ${cy}px;cursor:pointer"><title>${z.n} · ${z.e} µJ · recall ${z.r}</title>
-        ${win?`<circle cx="${cx}" cy="${cy}" r="30" fill="none" stroke="${z.c}" stroke-width="3" class="pulse"/>`:''}
-        <circle cx="${cx}" cy="${cy}" r="${win?18:14}" fill="${z.c}" />
-        <text x="${cx+z.lo[0]}" y="${cy+z.lo[1]}" text-anchor="${z.lo[2]}" fill="#f2efe6" font-family="Bricolage Grotesque" font-weight="700" font-size="24">${z.n}</text></g>`; });
-    h += `<text x="${X0}" y="${Y1-4}" fill="#8b8a98" font-family="JetBrains Mono" font-size="20">recall @ 1% FA</text>`;
-    svg.innerHTML = h;
-  }
-  buildScatter();
-
-  /* compression ladder */
-  (function(){
-    const svg = $('#laddersvg'); const steps = [['int8',2.63,.743],['4-bit QAT',1.59,.742],['magnitude 75%',1.58,.678],['prune 60%',1.52,.713],['prune60 + 4-bit',.96,.740],['prune40 + 4-bit',.75,.730],['prune25 + 4-bit',.46,.648]];
-    const X0=80, W=1600, bw=170, gap=(W-steps.length*bw)/(steps.length-1), Y0=600, Hs=200; const ey=e=>Y0 - e/2.8*360; const ry=r=>230 - (r-.6)/.2*190;
-    let h = `<line x1="${X0-20}" y1="${ey(1)}" x2="${X0+W+20}" y2="${ey(1)}" stroke="var(--blood)" stroke-width="3" stroke-dasharray="12 8"/><text x="${X0+W}" y="${ey(1)-12}" text-anchor="end" fill="var(--blood)" font-family="JetBrains Mono" font-size="22">1 µJ</text>`;
-    let pts=[];
-    steps.forEach(([n,e,r],i)=>{ const x=X0+i*(bw+gap); const ok=e<1;
-      h += `<rect x="${x}" y="${ey(e)}" width="${bw}" height="${Y0-ey(e)}" rx="14" fill="${ok?'var(--mint)':'var(--hum)'}" fill-opacity="${ok?.9:.75}" class="a gy" style="--d:${.3+i*.35}s;transform-origin:${x}px ${Y0}px"/>
-        <text x="${x+bw/2}" y="${ey(e)-16}" text-anchor="middle" fill="#f2efe6" font-family="Bricolage Grotesque" font-weight="800" font-size="34" class="a fade" style="--d:${.8+i*.35}s">${e.toFixed(2)}</text>
-        <text x="${x+bw/2}" y="${Y0+40}" text-anchor="middle" fill="#8b8a98" font-family="JetBrains Mono" font-size="19">${n}</text>`;
-      pts.push([x+bw/2, ry(r), r]); });
-    h += `<g class="draw"><polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="var(--mint)" stroke-width="4" style="--len:2400;--d:2.6s"/></g>`;
-    pts.forEach(([x,y,r],i)=> h += `<g class="a pop" style="--d:${2.8+i*.15}s;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="12" fill="#06060b" stroke="var(--mint)" stroke-width="4"/><text x="${x}" y="${y-22}" text-anchor="middle" fill="var(--mint)" font-family="JetBrains Mono" font-size="22">${r.toFixed(3)}</text></g>`);
-    svg.innerHTML = h;
+    const svg = $('#packsvg'); const steps = [['INT8 · uncompressed', 2.63, 74.3, '14,506 B'], ['channel-pruned 60%', 1.52, 71.3, '8,097 B'], ['+ mixed 4/8-bit QAT', .96, 74.0, '4,607 B']];
+    const X0 = 140, bw = 300, gap = 230, Y0 = 560, ey = e => Y0 - e/2.8*360, ry = r => 150 - (r - 70)/5*90;
+    let g = `<line x1="60" y1="${ey(1)}" x2="1680" y2="${ey(1)}" stroke="var(--blood)" stroke-width="3" stroke-dasharray="12 8"/><text x="1680" y="${ey(1) - 14}" text-anchor="end" fill="var(--blood)" font-family="JetBrains Mono" font-size="28">1 µJ</text>`;
+    const pts = [];
+    steps.forEach(([n, e, r, b], i) => { const x = X0 + i*(bw + gap), ok = e < 1, d = .4 + i*.7;
+      g += `<rect x="${x}" y="${ey(e)}" width="${bw}" height="${Y0 - ey(e)}" rx="16" fill="${ok ? 'var(--mint)' : 'var(--hum)'}" fill-opacity="${ok ? .9 : .7}" class="a gy" style="--d:${d}s;transform-origin:${x}px ${Y0}px"/>
+        <text x="${x + bw/2}" y="${ey(e) + 64}" text-anchor="middle" fill="#06060b" font-family="Bricolage Grotesque" font-weight="800" font-size="56" class="a fade" style="--d:${d + .6}s">${e.toFixed(2)}</text>
+        <text x="${x + bw/2}" y="${Y0 + 44}" text-anchor="middle" fill="#f2efe6" font-family="Bricolage Grotesque" font-weight="800" font-size="32">${n}</text>
+        <text x="${x + bw/2}" y="${Y0 - 24}" text-anchor="middle" fill="#06060b" font-family="JetBrains Mono" font-weight="600" font-size="26" class="a fade" style="--d:${d + .8}s">${b}</text>`;
+      if (i) g += `<text x="${x - gap/2}" y="${ey(e) - 30}" text-anchor="middle" fill="${i === 2 ? '#5ef2b0' : '#ffcf4a'}" font-family="JetBrains Mono" font-weight="600" font-size="34" class="a pop" style="--d:${d + .4}s">${i === 1 ? '−42%' : '−37%'}</text>`;
+      pts.push([x + bw/2, ry(r), r]); });
+    g += `<g class="draw"><polyline points="${pts.map(q => q[0] + ',' + q[1]).join(' ')}" fill="none" stroke="var(--mint)" stroke-width="5" style="--len:1400;--d:2.4s"/></g>`;
+    pts.forEach(([x, y, r], i) => g += `<g class="a pop" style="--d:${2.6 + i*.2}s;transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="14" fill="#06060b" stroke="var(--mint)" stroke-width="5"/><text x="${x}" y="${y - 28}" text-anchor="middle" fill="var(--mint)" font-family="JetBrains Mono" font-weight="600" font-size="34">${r.toFixed(1)}%</text></g>`);
+    svg.innerHTML = g;
   })();
 
   /* ---------- count-up ---------- */
@@ -1429,6 +1495,8 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
   $$('[data-reveal]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); reveal(); }));
   ANIMS.quiz = s => { s.classList.remove('revealed'); $$('.clip', s).forEach(c => { c.classList.remove('seen'); c.style.setProperty('--p', 0); }); };
 
+  $$('video[data-t1]').forEach(v => v.addEventListener('timeupdate', () => { if (v.currentTime >= +v.dataset.t1) v.currentTime = +v.dataset.t0; }));
+
   /* ---------- navigation ---------- */
   const notesEl=$('#notes'), bar=$('#bar'), count=$('#count');
   let stops = [];
@@ -1439,7 +1507,7 @@ body.overview #ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(280
     stops.forEach(f=>{ try{f()}catch(e){} }); stops=[]; stopAudio();
     slides.forEach((s,k)=>s.classList.toggle('active', k===i));
     cur = i; const s = slides[i];
-    s.querySelectorAll('video').forEach(v=>{ v.currentTime=0; v.play().catch(()=>{}); });
+    s.querySelectorAll('video').forEach(v=>{ v.currentTime=+(v.dataset.t0||0); v.play().catch(()=>{}); });
     (s.dataset.anim||'').split(/\s+/).filter(Boolean).forEach(n => { if (ANIMS[n]) { const st = ANIMS[n](s); if (typeof st==='function') stops.push(st); } });
     runCounts(s);
     bar.style.width = ((i+1)/slides.length*100)+'%';
