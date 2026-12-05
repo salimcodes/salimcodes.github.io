@@ -7,10 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="This website is for Salim Oyinlola where you'd find up-to-date information about his work and other activities." />
     <meta name="keywords" content="Salim Oyinlola, Machine Learning, Community, Artificial Intelligence" />
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@300;400;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.7/css/all.css" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
     <link rel="author" href="https://salimoyinlola.medium.com/" />
     <link rel="author" href="https://www.linkedin.com/in/salim-oyinlola/" />
@@ -18,147 +15,14 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png" />
-    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon" /> 
-        <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body { 
-            font-family: 'Overpass Mono', monospace; 
-            color: #0c5ebc; 
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
-            min-height: 100vh;
-            line-height: 1.6;
-        }
-
-        .site-header { 
-            background: white; 
-            padding: 1rem 0; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-        }
-
-        .container { 
-            max-width: 1100px; 
-            margin: 0 auto; 
-            padding: 0 1.5rem; 
-        }
-
-        .flex-wrap { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            flex-wrap: wrap;
-        }
-
-        .logo a { color: #0a5d80; text-decoration: none; font-weight: 700; font-size: 1.5rem; }
-        .navbar { display: flex; list-style: none; gap: 20px; }
-        .navbar a { text-decoration: none; color: #0c5ebc; font-weight: 600; }
-
-        .page-title-area {
-            text-align: center;
-            padding: 4rem 1rem 2rem 1rem;
-        }
-        
-        .page-title-area h1 { 
-            color: #0a5d80; 
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem; 
-            letter-spacing: -1px;
-        }
-        
-        .page-title-area p { color: #666; font-size: 1rem; }
-
-        /* Two Column Grid */
-        .hub-grid { 
-            display: grid; 
-            grid-template-columns: 1fr 1.2fr; 
-            gap: 2.5rem; 
-            margin: 2rem 0 5rem 0;
-        }
-
-        .hub-section { 
-            background: white; 
-            border-radius: 20px; 
-            padding: 2.5rem; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            height: fit-content;
-        }
-
-        .hub-section h2 { 
-            color: #0a5d80; 
-            margin-bottom: 2rem; 
-            font-size: 1.6rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        /* Reading List Styles */
-        .book-cat { margin-bottom: 2rem; }
-        .book-cat h3 { 
-            font-size: 0.85rem; 
-            color: #764ba2; 
-            margin-bottom: 12px; 
-            text-transform: uppercase; 
-            letter-spacing: 1.5px;
-            border-left: 3px solid #764ba2;
-            padding-left: 10px;
-        }
-        
-        .book-list { list-style: none; }
-        .book-list li {
-            font-size: 0.95rem;
-            padding: 6px 0;
-            color: #333;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        .book-list li:last-child { border-bottom: none; }
-
-        .recommend-btn { 
-            display: block; 
-            margin-top: 1rem; 
-            background: #0c5ebc; 
-            color: white; 
-            text-align: center; 
-            padding: 14px; 
-            border-radius: 10px; 
-            text-decoration: none; 
-            font-weight: 700;
-            transition: 0.3s ease;
-        }
-        .recommend-btn:hover { background: #0a5d80; transform: translateY(-2px); }
-
-        /* Sidequest Styles */
-        .sidequest-item { 
-            margin-bottom: 2.5rem; 
-        }
-        .sidequest-item:last-child { margin-bottom: 0; }
-        
-        .sidequest-img { 
-            width: 100%; 
-            height: 200px; 
-            background: #eee; 
-            border-radius: 12px; 
-            margin-bottom: 15px; 
-            object-fit: cover; 
-            display: block;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        .sidequest-item h4 { color: #0c5ebc; font-size: 1.2rem; margin-bottom: 8px; }
-        .sidequest-item p { font-size: 0.9rem; color: #444; margin-bottom: 12px; line-height: 1.5; }
-        .quest-link { font-weight: 700; color: #764ba2; text-decoration: none; font-size: 0.85rem; }
-
-        @media (max-width: 850px) {
-            .hub-grid { grid-template-columns: 1fr; }
-            .page-title-area h1 { font-size: 2rem; }
-            .container { padding: 0 20px; }
-        }
-    </style>
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script src="assets/js/site.js"></script>
 </head>
-<body>
+<body class="page-news">
     <header class="site-header">
         <nav class="nav">
             <div class="container flex-wrap">
@@ -180,133 +44,133 @@
             <li>
                 Building on 
                 <a href="https://youtube.com/playlist?list=PLmbXeEhgz7-7JZmnY8NmjXU31Q7BjbpzE&si=KPZ5O08KwlXkiT2S" target="_blank">
-                    <span style="color: rgb(10, 93, 128)">last year's success</span>
+                    <span>last year's success</span>
                 </a>, the second season of the The Open Source Stories 
                 where we tell stories of ten students across eight countries and seven schools is 
                 now live on 
                 <a href="https://youtube.com/playlist?list=PLmbXeEhgz7-53GleBU655utOURapoU7v0&si=dTTkC0CWZW7RiulR" target="_blank">
-                    <span style="color: rgb(10, 93, 128)">YouTube</span>
-                </a>. (Nov. 2025)
+                    <span>YouTube</span>
+                </a>. <span class="date">(Nov. 2025)</span>
 
         <li>
            I have joined the 
            <a href="https://trac-ai.iastate.edu/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >TrAC - Translational AI Center</span
             ></a>
            at Iowa State University, where I’ll be participating in the 
            <a href="https://trac-ai.iastate.edu/education/reu/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Research Experience for Undergraduates (REU)</span
             ></a>
             program under the guidance of 
             <a href="https://www.engineering.iastate.edu/people/profile/soumiks/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Dr. Soumik Sarkar</span
             ></a>
-            , exploring interdisciplinary applications of Artificial Intelligence (AI). (May 2025)
+            , exploring interdisciplinary applications of Artificial Intelligence (AI). <span class="date">(May 2025)</span>
         </li> 
       
         <li>
           I am excited to share that I've joined the ML/AI Engineering team at 
           <a href="https://www.curacel.co/"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Curacel</span
             ></a>
-          , where I'm building AI-powered infrastructure to drive smarter, faster insurance solutions across Curacel Grow, Health, and Auto. (Apr. 2025)
+          , where I'm building AI-powered infrastructure to drive smarter, faster insurance solutions across Curacel Grow, Health, and Auto. <span class="date">(Apr. 2025)</span>
         </li> 
         
 
         <li>
           I 
           <a href="https://www.linkedin.com/posts/salim-oyinlola_speaking-at-microsoft-devconnect-2025-at-activity-7299699636225626113-eeFQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC22dGsBSpuUhZCWWy00EwHbPwfePGs7g_s"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >spoke</span
             ></a>
           at Microsoft DevConnect 2025 at the Microsoft Office in Nigeria. I spoke on 
           Bridging Language Gaps: Custom Translator for Nigerian Languages with Azure AI, 
-          exploring how AI can drive inclusivity and accessibility in our diverse linguistic landscape. (Feb. 2025)
+          exploring how AI can drive inclusivity and accessibility in our diverse linguistic landscape. <span class="date">(Feb. 2025)</span>
        </li> 
         
         
         <li>
           I worked with the team from the IEEE Student Branch, University of Lagos, to 
           <a href="https://www.linkedin.com/in/salim-oyinlola/overlay/1729685703181/single-media-viewer/?profileId=ACoAAC22dGsBSpuUhZCWWy00EwHbPwfePGs7g_s" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >another victory</span
             ></a>
           in the Engineering Student Chapter Design Contest (Africa) organized by the IEEE Industry 
           Applications Society (IAS) Industrial Power Conversion Systems Department. 
           Our project, "AgriTracka" stood out for its innovative solutions to tackle challenges 
-          in the agricultural sector. (Nov. 2024)
+          in the agricultural sector. <span class="date">(Nov. 2024)</span>
         </li> 
         
         <li>
           In commemoration of 
           <a href="https://hacktoberfest.com/" target="_blank"
-          ><span style="color: rgb(10, 93, 128)"
+          ><span
             >HacktoberFest</span
           ></a>, 
           <a href="https://youtube.com/@btcwso" target="_blank"
-          ><span style="color: rgb(10, 93, 128)"
+          ><span
             >Beyond the Classroom</span
           ></a>'s documentary on Open Source titled
           <a href="https://youtube.com/playlist?list=PLmbXeEhgz7-7JZmnY8NmjXU31Q7BjbpzE&si=aYHQTtTiH0MGK6vy" target="_blank"
-          ><span style="color: rgb(10, 93, 128)"
+          ><span
             >Open Source Stories</span
           ></a> in partnership with GitHub Education which features eight Nigerian students who have built 
-          a career in Open Source became live on YouTube. (Oct. 2024)
+          a career in Open Source became live on YouTube. <span class="date">(Oct. 2024)</span>
         </li> 
 
         <li>
           I renewed my 
           <a href="https://learn.microsoft.com/en-us/users/salimoyinlola-3330/credentials/279e35998344dba4?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Microsoft Certified: Azure AI Engineer Associate</span
             ></a>
-          certification with a score of 840/1000. (Jun. 2024)
+          certification with a score of 840/1000. <span class="date">(Jun. 2024)</span>
         </li> 
 
         <li>
           The  
           <a href="https://youtube.com/playlist?list=PLmbXeEhgz7-7Dw95weoKvh6O2U321A8wB&si=cwFOL9tcvSYfMvTt" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >first season</span
             ></a>
           of my passion project, Beyond the Classroom is now live. The show is a podcast that features 
           conversations with students doing amazing things with their careers in tech with the aim of inspiring tech careers.
         The first episode featured 
           <a href="https://www.linkedin.com/in/ifihan-olusheye/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Ifihan Olusheye</span
             ></a>, a student at the University of Lagos and an ex SWE intern at 
           <a href="https://www.linkedin.com/posts/ifihan-olusheye_goldmansachs-makethingspossible-activity-6918188957809729536-5fTU" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Goldman Sachs</span
             ></a>. 
           You can watch/listen to the first episode on 
           <a href="https://open.spotify.com/episode/469SZ0cl03awAKIVbBnep0" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Spotify</span
             ></a>
           and 
           <a href="https://youtu.be/2u45M7GgC8Y" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >YouTube</span
-            ></a>. (Apr. 2024)
+            ></a>. <span class="date">(Apr. 2024)</span>
         </li> 
     
       
       <li>
         I led my team from the IEEE Student Branch, University of Lagos, to 
         <a href="https://www.linkedin.com/in/salim-oyinlola/overlay/1707616442911/single-media-viewer/" target="_blank"
-          ><span style="color: rgb(10, 93, 128)"
+          ><span
             >victory</span
           ></a>
         in the Engineering Student Chapter Design Contest (Africa) organized by the IEEE Industry 
         Applications Society (IAS) Industrial Power Conversion Systems Department. 
         Our project, "What About a Better and Sustainable Lagos?" stood out 
-        for its innovative solutions to tackle challenges in one of Africa's largest cities. (Jan. 2024)
+        for its innovative solutions to tackle challenges in one of Africa's largest cities. <span class="date">(Jan. 2024)</span>
       </li> 
       
 
@@ -314,170 +178,170 @@
       <li>
     I spoke virtually at the 
     <a href="https://globalai.community/conference" target="_blank"
-      ><span style="color: rgb(10, 93, 128)"
+      ><span
         >Global AI Conference</span
       ></a
     > on how Azure Form Recognizer can transform your busines. The session's recording can be found
   <a href="https://youtu.be/kja1_wpP0sc" target="_blank"
-      ><span style="color: rgb(10, 93, 128)"
+      ><span
         >here</span
       ></a
-    >. (Dec. 2023)
+    >. <span class="date">(Dec. 2023)</span>
       </li>
 
         
       <li>
     I gave a workshop session at the inaugral edition of
     <a href="https://devfest.dscunilag.dev/" target="_blank"
-      ><span style="color: rgb(10, 93, 128)"
+      ><span
         >DevFest Lagos - Student Edition</span
       ></a
-    > on LangChain and Large Language Models. (Dec. 2023)
+    > on LangChain and Large Language Models. <span class="date">(Dec. 2023)</span>
       </li>
       
       <li>
     I spoke at 
     <a href="https://datafestafrica.com/" target="_blank"
-      ><span style="color: rgb(10, 93, 128)"
+      ><span
         >DataFest Africa 2023</span
       ></a
     > on MindsDB, the open-source AI project that lets you create AI models using SQL statements, and 
   <a href="https://salimoyinlola.medium.com/memoirs-of-salim-time-will-tell-d61f6ce7ccf7" target="_blank"
-      ><span style="color: rgb(10, 93, 128)"
+      ><span
         >wrote</span
       ></a
-    > on the experience. (Oct. 2023)
+    > on the experience. <span class="date">(Oct. 2023)</span>
       </li>
         <li>
           I attempted the 
           <a href="https://learn.microsoft.com/en-us/certifications/exams/ai-102/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Microsoft Azure AI Engineer Associate Certification Exam - AI-102 </span
             ></a
           > and passed to become 
           <a href="https://learn.microsoft.com/api/credentials/share/en-us/SalimOyinlola-3330/279E35998344DBA4?sharingId=3E302B9C8DD4F9D" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Microsoft Certified as an Azure AI Engineer</span
             ></a
-          >. I scored 82.1% on the examination. (Sep. 2023)
+          >. I scored 82.1% on the examination. <span class="date">(Sep. 2023)</span>
         </li>
 
         
           
   <li>
         I attained the highest milestone in the  
-  <a href="https://studentambassadors.microsoft.com/"><span style="color: rgb(10, 93, 128)">Microsoft Learn Student Ambassador</span></a> 
+  <a href="https://studentambassadors.microsoft.com/"><span>Microsoft Learn Student Ambassador</span></a> 
         program - the
-        <a href="https://studentambassadors.microsoft.com/en-US/studentambassadors/profile/8c4773d7-5893-4dfd-ad9f-1c20cbd73b6a"><span style="color: rgb(10, 93, 128)">Gold</span></a>             Milestone.  (Jul. 2023)
+        <a href="https://studentambassadors.microsoft.com/en-US/studentambassadors/profile/8c4773d7-5893-4dfd-ad9f-1c20cbd73b6a"><span>Gold</span></a>             Milestone.  <span class="date">(Jul. 2023)</span>
   </li>
 
     
         <li>
   I started out at the
-          <a href="http://airol.unilag.edu.ng/"><span style="color: rgb(10, 93, 128)">Artificial Intelligence and Robotics Lab</span></a>
+          <a href="http://airol.unilag.edu.ng/"><span>Artificial Intelligence and Robotics Lab</span></a>
            in the University of Lagos, Akoka under 
-          <a href="https://www.linkedin.com/in/chika-yinka-banjo/"><span style="color: rgb(10, 93, 128)">Dr. Chika Yinka-Banjo</span></a>.
-          (Jul. 2023)
+          <a href="https://www.linkedin.com/in/chika-yinka-banjo/"><span>Dr. Chika Yinka-Banjo</span></a>.
+          <span class="date">(Jul. 2023)</span>
         </li>
         
         
         <li> 
   I came up as one of the
-          <a href="https://dev.to/devteam/github-dev-2023-hackathon-winners-announced-236o"><span style="color: rgb(10, 93, 128)">runner-ups</span></a> 
+          <a href="https://dev.to/devteam/github-dev-2023-hackathon-winners-announced-236o"><span>runner-ups</span></a> 
           in the 
-          <a href="https://dev.to/devteam/announcing-the-github-dev-2023-hackathon-4ocn"><span style="color: rgb(10, 93, 128)"> GitHub Global Hackathon</span></a> 
+          <a href="https://dev.to/devteam/announcing-the-github-dev-2023-hackathon-4ocn"><span> GitHub Global Hackathon</span></a> 
       . During the hackathon, I built an 
-          <a href="https://youtu.be/FiaagaZrhX8"><span style="color: rgb(10, 93, 128)"> Arduino-based Smart Gate System Prototype </span></a> 
-          for Vehicle Detection and Access Control. I integrated a CI/CD pipeline into it using GitHub Actions/Codespaces. (Jun. 2023)
+          <a href="https://youtu.be/FiaagaZrhX8"><span> Arduino-based Smart Gate System Prototype </span></a> 
+          for Vehicle Detection and Access Control. I integrated a CI/CD pipeline into it using GitHub Actions/Codespaces. <span class="date">(Jun. 2023)</span>
         </li>
         
 
    <li>
           I moderated a
           <a href="https://salimoyinlola.medium.com/memoirs-of-salim-a-fireside-chat-with-four-of-the-biggest-names-in-the-african-tech-ecosystem-b78d3ed1a055" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >panel session</span
             ></a
             > on the Open Source as a GitHub Campus Expert at the GitHub Octernship Career Fair, Lagos. 
           The panelists were four of the biggest names in the African tech ecosystem -
           <a href="https://www.linkedin.com/in/samsongoddy/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Samson Goddy</span
             ></a
               >, 
           <a href="https://www.linkedin.com/in/ruth-ikegah/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Ruth Ikegah</span
             ></a
               >, 
           <a href="https://www.linkedin.com/in/peace-ojemeh-0b5bb2151/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Peace Ojemeh</span
             ></a
               > and
           <a href="https://www.linkedin.com/in/ogheneyoma-okobiah/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Yoma Okobiah</span
             ></a
-            >.  (Apr. 2023)
+            >.  <span class="date">(Apr. 2023)</span>
         </li> 
 
 
         <li>
         I delivered my first physical tech 
           <a href="https://salimoyinlola.medium.com/memoirs-of-salim-my-first-time-speaking-at-a-physical-tech-event-ca6a777151bc" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >session</span
             ></a
           > as a GitHub Campus Expert on "How to deploy your resume using GitHub and 
-          Microsoft Azure" at the Microsoft ADC Office in Ikoyi. (Mar.
-          2023)
+          Microsoft Azure" at the Microsoft ADC Office in Ikoyi. <span class="date">(Mar.
+          2023)</span>
         </li>
         
          <li>          
           I published a detailed research-themed article on 
          <a href="https://www.digitalocean.com/community/tutorials/how-to-train-a-neural-network-for-sentiment-analysis/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               > Sentimental Analysis using Neural Networks with Python on an Ubuntu Server on the DigitalOcean Community Page</span
             ></a 
-        > via DigitalOcean's Community Memoirs.  (Nov. 2022)
+        > via DigitalOcean's Community Memoirs.  <span class="date">(Nov. 2022)</span>
         </li>
         
         
         <li>
           I was accepted into the 
           <a href="https://education.github.com/experts" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >GitHub Campus Experts Program</span
             ></a
           > as the third expert on my campus joining 
   <a href="https://github.com/kromate" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Anthony Akpan</span
             ></a> and
           <a href="https://github.com/OlayinkaAtobiloye" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Olayinka Atobiloye</span
             ></a>. You can find my profile
   <a href="https://githubcampus.expert/salimcodes/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >here</span
-            ></a> - less than 4% of applicants get selected.  (Nov. 2022)
+            ></a> - less than 4% of applicants get selected.  <span class="date">(Nov. 2022)</span>
         </li>
         
         <li>
           In line with my dedication to helping others and sharing knowledge, I became a
           <a href="https://www.freecodecamp.org/news/author/salim/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >contributor</span
             ></a
           > on 
           <a href="https://www.freecodecamp.org/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >freeCodeCamp</span
             ></a
           >'s publication. I write technical articles on everything between Artificial Intelligence,
-          Machine Learning, Cloud Computing and Open Source in tandem with GitHub.  (Sep. 2022)
+          Machine Learning, Cloud Computing and Open Source in tandem with GitHub.  <span class="date">(Sep. 2022)</span>
         </li>
 
         
@@ -486,130 +350,130 @@
         <li>
           I attempted the 
           <a href="https://learn.microsoft.com/en-us/certifications/exams/ai-900/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Microsoft Azure AI Fundamentals Certification Exam - AI-900 </span
             ></a
           > and passed to become 
           <a href="https://www.credly.com/badges/4133ac1e-9868-4096-9982-e5ed04edf6aa/public_url" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Microsoft Certified in Azure AI Fundamentals</span
             ></a
-          >. I scored 81.6% in the examination. (Jul. 2022)
+          >. I scored 81.6% in the examination. <span class="date">(Jul. 2022)</span>
         </li>
 
         
         <li>          
           I published a detailed research- themed article on the 
          <a href="https://blog.paperspace.com/dall-e-image-generator/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               > inside of the DALL-E family of image generation frameworks from OpenAI</span
             ></a 
-        > via Paperspace's Memoirs.  (Jul. 2022)
+        > via Paperspace's Memoirs.  <span class="date">(Jul. 2022)</span>
         </li>
         
 
         <li>
           I attempted the 
           <a href="https://learn.microsoft.com/en-us/certifications/exams/az-900/" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Microsoft Azure Fundamentals Certification Exam AI-900 </span
             ></a
           > and passed to become 
           <a href="https://www.credly.com/badges/21b58628-17c9-4f90-98bb-3fa14a04425c/public_url" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Microsoft Certified in Azure Fundamentals</span
             ></a
-          >. I scored 79% in the examination. (Jun. 2022)
+          >. I scored 79% in the examination. <span class="date">(Jun. 2022)</span>
         </li>
         
              
         <li>
           I was amongst the top 100 winners for the
           <a href="https://townhall.hashnode.com/the-epic-hashnode-writeathon-the-winners" target="_blank"
-            ><span style="color: rgb(10, 93, 128)"
+            ><span
               >Hashnode Global Writeathon</span
             ></a
-          >   in the Cloud Computing Category.  (Jun. 2022)
+          >   in the Cloud Computing Category.  <span class="date">(Jun. 2022)</span>
         </li>
 
         
             
         <li> 
           I came up as a          
-          <a href="https://dev.to/devteam/congrats-to-the-deepgram-hackathon-winners-586i"><span style="color: rgb(10, 93, 128)">runner-up</span></a> 
+          <a href="https://dev.to/devteam/congrats-to-the-deepgram-hackathon-winners-586i"><span>runner-up</span></a> 
            in the 
-          <a href="https://dev.to/devteam/congrats-to-the-deepgram-hackathon-winners-586i"><span style="color: rgb(10, 93, 128)">Deepgram Global Hackathon</span></a> 
+          <a href="https://dev.to/devteam/congrats-to-the-deepgram-hackathon-winners-586i"><span>Deepgram Global Hackathon</span></a> 
           combining Artificial Intelligence and Mental Health in my speech-to-text mental health chatbot
-          <a href="https://dev.to/salimcodes/speech-to-text-technology-the-mental-health-angle-innovative-ideas-challenge-n87"><span style="color: rgb(10, 93, 128)">solution</span></a>.   (May 2022)
+          <a href="https://dev.to/salimcodes/speech-to-text-technology-the-mental-health-angle-innovative-ideas-challenge-n87"><span>solution</span></a>.   <span class="date">(May 2022)</span>
         </li>
         
         
         <li> 
           I got accepted into the 
-           <a href="https://studentambassadors.microsoft.com/"><span style="color: rgb(10, 93, 128)">Microsoft Learn Student Ambassadors Program. </span></a> 
+           <a href="https://studentambassadors.microsoft.com/"><span>Microsoft Learn Student Ambassadors Program. </span></a> 
           As a 
-           <a href="https://studentambassadors.microsoft.com/en-US/studentambassadors/profile/8c4773d7-5893-4dfd-ad9f-1c20cbd73b6a"><span style="color: rgb(10, 93, 128)">Student Ambassador</span></a>, I serve as a 
-    student leader by promoting learning, sharing knowledge, and inspiring others in the technology field.  (Apr. 2022)
+           <a href="https://studentambassadors.microsoft.com/en-US/studentambassadors/profile/8c4773d7-5893-4dfd-ad9f-1c20cbd73b6a"><span>Student Ambassador</span></a>, I serve as a 
+    student leader by promoting learning, sharing knowledge, and inspiring others in the technology field.  <span class="date">(Apr. 2022)</span>
         </li>
         
          <li> 
           I and the team at  
-          <a href="https://www.linkedin.com/company/soundasabell-initiative/"><span style="color: rgb(10, 93, 128)">SoundAsABell Initiative</span></a>  
+          <a href="https://www.linkedin.com/company/soundasabell-initiative/"><span>SoundAsABell Initiative</span></a>  
            launched a Mental Health Newsletter named
-           <a href="https://thebell.substack.com/"><span style="color: rgb(10, 93, 128)">The Bell</span></a> 
+           <a href="https://thebell.substack.com/"><span>The Bell</span></a> 
            through which we advocate for open conversations along with better awareness and understanding 
-     of mental health issues, one issue at a time.  (Apr. 2022)
+     of mental health issues, one issue at a time.  <span class="date">(Apr. 2022)</span>
           </li>
         
         
          <li> 
           I emerged as the winner
-           <a href="https://www.linkedin.com/posts/salim-oyinlola-speaking-at-microsoft-devconnect-2025-at-activity-7299699636225626113-eeFQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC22dGsBSpuUhZCWWy00EwHbPwfePGs7g_s"><span style="color: rgb(10, 93, 128)">winner</span></a>  
+           <a href="https://www.linkedin.com/posts/salim-oyinlola-speaking-at-microsoft-devconnect-2025-at-activity-7299699636225626113-eeFQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC22dGsBSpuUhZCWWy00EwHbPwfePGs7g_s"><span>winner</span></a>  
      of the second edition of the
-           <a href="https://www.scholarshipregion.com/apply-2022-jemila-abubakar-memorial-essay-competition-for-nigerian-students-2/"><span style="color: rgb(10, 93, 128)"> Jemila Abubakar Memorial Essay Competition </span></a>  
+           <a href="https://www.scholarshipregion.com/apply-2022-jemila-abubakar-memorial-essay-competition-for-nigerian-students-2/"><span> Jemila Abubakar Memorial Essay Competition </span></a>  
            issued by the
-           <a href="https://asidofoundation.com/"><span style="color: rgb(10, 93, 128)">Asido Foundation</span></a>  
-           in line with the initiative's dedication to raising awareness on Mental health with the best entry (of 486). (Jan. 2022)
+           <a href="https://asidofoundation.com/"><span>Asido Foundation</span></a>  
+           in line with the initiative's dedication to raising awareness on Mental health with the best entry (of 486). <span class="date">(Jan. 2022)</span>
           </li>
         
         
              <li> 
           I received my 
-           <a href="https://drive.google.com/file/d/1bQjj4n1QmfyxjLMyIZx3dBjNya-K0R49/view?usp=sharing"><span style="color: rgb(10, 93, 128)">certificate of completion/graduation</span></a>  
+           <a href="https://drive.google.com/file/d/1bQjj4n1QmfyxjLMyIZx3dBjNya-K0R49/view?usp=sharing"><span>certificate of completion/graduation</span></a>  
     from the
-           <a href="https://www.millenniumfellows.org/"><span style="color: rgb(10, 93, 128)">United Nations Millennium Fellowship</span></a>  
-          , Class of 2021 in recognition of the completion of my millennium fellowship project.  (Jan. 2022)
+           <a href="https://www.millenniumfellows.org/"><span>United Nations Millennium Fellowship</span></a>  
+          , Class of 2021 in recognition of the completion of my millennium fellowship project.  <span class="date">(Jan. 2022)</span>
           </li>
 
         <li>
         As a
-           <a href="https://www.millenniumfellows.org/fellow/2021/unilag/salim-olanrewaju-oyinlola"><span style="color: rgb(10, 93, 128)">United Nations Millennium Fellow</span></a>  
+           <a href="https://www.millenniumfellows.org/fellow/2021/unilag/salim-olanrewaju-oyinlola"><span>United Nations Millennium Fellow</span></a>  
         for the Class of 2021, I founded a mental health advocacy group named
-           <a href="https://www.linkedin.com/company/soundasabell-initiative/"><span style="color: rgb(10, 93, 128)">SoundAsABell Initiative</span></a>. The initiative which addresses the
-           <a href="https://www.un.org/sustainabledevelopment/health/"><span style="color: rgb(10, 93, 128)">third Sustainable Development Goal</span></a>, is geared towards educating young Nigerians about mental illnesses 
+           <a href="https://www.linkedin.com/company/soundasabell-initiative/"><span>SoundAsABell Initiative</span></a>. The initiative which addresses the
+           <a href="https://www.un.org/sustainabledevelopment/health/"><span>third Sustainable Development Goal</span></a>, is geared towards educating young Nigerians about mental illnesses 
         in a bid to alleviate the stigma and stereotypes associated with 
-        persons suffering from mental illnesses.  (Aug. 2021)
+        persons suffering from mental illnesses.  <span class="date">(Aug. 2021)</span>
       </li>
                
        
       <li>
         I got selected as a Class of 2021 Millennium Fellow out of 
         25,00+ applicants (6% of applicants get selected) into the 
-        leadership program presented by the United Nations Academic Impact and MCN.   (Aug. 2021)
+        leadership program presented by the United Nations Academic Impact and MCN.   <span class="date">(Aug. 2021)</span>
       </li>
         
 
   <li>
   I started as a Global Intern in the Data Analytics team at Software Technology firm,
-           <a href="https://www.linkedin.com/company/takenmind/about/"><span style="color: rgb(10, 93, 128)">Takenminds Technology</span></a>  
-         with team members from 13 different countries.  (Jan. 2021)
+           <a href="https://www.linkedin.com/company/takenmind/about/"><span>Takenminds Technology</span></a>  
+         with team members from 13 different countries.  <span class="date">(Jan. 2021)</span>
   </li>
         
   <li>
         I started as a Research Student at a biomedical company that 
         solves complex clinical problems,
-           <a href="https://www.linkedin.com/company/trephq/about/"><span style="color: rgb(10, 93, 128)">TREP Labs</span></a>.
-        (Jun. 2020)
+           <a href="https://www.linkedin.com/company/trephq/about/"><span>TREP Labs</span></a>.
+        <span class="date">(Jun. 2020)</span>
   </li>
 
  
@@ -621,7 +485,7 @@
   <small class="block">
     © Salim Oyinlola. Shamelessly forked from
     <a href="https://stevenkolawole.github.io/" target="_blank"
-      ><span style="color: rgb(10, 93, 128)">Steven Kolawole's page</span></a
+      ><span>Steven Kolawole's page</span></a
     >· 
   </small>
 </div>
