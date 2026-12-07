@@ -57,6 +57,9 @@
       });
     });
 
+    var year = document.getElementById("year");
+    if (year) year.textContent = new Date().getFullYear();
+
     // active nav link
     var here = location.pathname.split("/").pop() || "index.html";
     var inMemoirs = /\/memoirs\//.test(location.pathname);
