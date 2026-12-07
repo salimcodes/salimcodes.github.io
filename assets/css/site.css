@@ -648,3 +648,73 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 600;
 .content blockquote p:last-child { margin-bottom: 0; }
 .content figure img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; }
 .article-image-container figure img { width: 100%; max-height: none; }
+
+/* ---------- modal form (Recommend a Book) ---------- */
+button.recommend-btn { border: 0; cursor: pointer; }
+.modal {
+  margin: auto;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink-2);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+.modal[open] { animation: modal-in 0.45s var(--ease); }
+.modal::backdrop { background: rgba(20, 18, 15, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@keyframes modal-in { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+.modal-form, .modal-done { position: relative; padding: 34px 34px 30px; }
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.modal-kicker { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); margin-bottom: 8px; }
+.modal h3 { font-size: 2rem; font-weight: 500; letter-spacing: -0.03em; }
+.modal-lede { color: var(--muted); margin: 6px 0 24px; }
+.field { display: block; margin-bottom: 16px; }
+.field > span { display: block; font-family: var(--mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 7px; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.98rem;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 0.7; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.field-count { display: block; text-align: right; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.modal-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.modal-actions .recommend-btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
+.form-status { font-size: 0.88rem; color: var(--muted); }
+.form-status.error { color: #c0392b; }
+.modal-done { text-align: center; padding-top: 44px; }
+.modal-done p { color: var(--muted); margin: 8px 0 24px; }
+.done-mark {
+  width: 64px; height: 64px; margin: 0 auto 18px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.8rem;
+  animation: modal-in 0.6s var(--ease);
+}

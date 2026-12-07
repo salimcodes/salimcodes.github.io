@@ -9,6 +9,54 @@
       if (img.complete && img.naturalWidth === 0) bad(); else img.addEventListener("error", bad);
     });
 
+    // dialogs (e.g. Recommend a Book)
+    document.querySelectorAll("[data-open]").forEach(function (btn) {
+      var dlg = document.getElementById(btn.getAttribute("data-open"));
+      if (!dlg || typeof dlg.showModal !== "function") return;
+      btn.addEventListener("click", function () {
+        var form = dlg.querySelector("form"), done = dlg.querySelector(".modal-done");
+        if (done && !done.hidden) { done.hidden = true; form.hidden = false; form.reset(); updateCount(form); }
+        dlg.showModal();
+        var first = dlg.querySelector("input:not([type=hidden]):not(.hp)");
+        if (first) first.focus();
+      });
+      dlg.addEventListener("click", function (e) {
+        if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
+      });
+    });
+
+    function updateCount(form) {
+      var ta = form.querySelector("textarea[maxlength]"), out = form.querySelector(".field-count");
+      if (ta && out) out.textContent = ta.value.length + " / " + ta.getAttribute("maxlength");
+    }
+    document.querySelectorAll("form[data-ajax]").forEach(function (form) {
+      form.addEventListener("input", function () { updateCount(form); });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var status = form.querySelector(".form-status"), submit = form.querySelector("[type=submit]");
+        if (/YOUR_FORM_ID/.test(form.action)) {
+          status.textContent = "This form isn't connected yet. Please try again later.";
+          status.className = "form-status error";
+          return;
+        }
+        submit.disabled = true;
+        status.textContent = "Sending…";
+        status.className = "form-status";
+        fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+          .then(function (r) {
+            if (!r.ok) throw new Error();
+            form.hidden = true;
+            form.parentElement.querySelector(".modal-done").hidden = false;
+            status.textContent = "";
+          })
+          .catch(function () {
+            status.textContent = "Something went wrong. Please try again.";
+            status.className = "form-status error";
+          })
+          .then(function () { submit.disabled = false; });
+      });
+    });
+
     // active nav link
     var here = location.pathname.split("/").pop() || "index.html";
     var inMemoirs = /\/memoirs\//.test(location.pathname);

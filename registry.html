@@ -56,7 +56,43 @@
                     </ul>
                 </div>
 
-                <a href="https://forms.gle/your-form-id" class="recommend-btn">Recommend a Book</a>
+                <button type="button" class="recommend-btn" data-open="recommend-dialog">Recommend a Book</button>
+
+                <dialog id="recommend-dialog" class="modal" aria-labelledby="recommend-title">
+                    <form class="modal-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-ajax>
+                        <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+                        <p class="modal-kicker">The Registry · Reading List</p>
+                        <h3 id="recommend-title">Recommend a Book</h3>
+                        <p class="modal-lede">Got a book you think I should read? Tell me about it.</p>
+
+                        <label class="field">
+                            <span>Your email</span>
+                            <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+                        </label>
+                        <label class="field">
+                            <span>Book title &amp; author</span>
+                            <input type="text" name="book" placeholder="e.g. &quot;Outliers&quot; - Malcolm Gladwell" required maxlength="200">
+                        </label>
+                        <label class="field">
+                            <span>A short note on the book</span>
+                            <textarea name="note" rows="4" maxlength="500" placeholder="Why should I read it?" required></textarea>
+                            <small class="field-count" aria-live="polite">0 / 500</small>
+                        </label>
+                        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <input type="hidden" name="_subject" value="New book recommendation from salimcodes.github.io">
+
+                        <div class="modal-actions">
+                            <button type="submit" class="recommend-btn">Send Recommendation</button>
+                            <p class="form-status" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
+                    <div class="modal-done" hidden>
+                        <div class="done-mark" aria-hidden="true">✓</div>
+                        <h3>Thank you!</h3>
+                        <p>Your recommendation is in. I'll add it to the queue.</p>
+                        <button type="button" class="recommend-btn" data-close>Close</button>
+                    </div>
+                </dialog>
             </div>
 
             <div class="hub-section">
