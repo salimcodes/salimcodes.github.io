@@ -323,7 +323,7 @@ details.more summary { color: var(--accent-strong); font-size: 15px; }
 .grid-item { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; scroll-margin: calc(var(--topbar-h, 64px) + 50px) 0 120px; transition: border-color .15s, background .15s; }
 .grid-item.answered { background: var(--surface-2); }
 .grid-item.missing { border-color: var(--err); box-shadow: 0 0 0 3px color-mix(in srgb, var(--err) 15%, transparent); }
-.grid-item .num { grid-row: span 2; }
+.grid-item { grid-template-columns: 1fr; }
 .grid-text { margin: 2px 0 0; font-size: 16px; line-height: 1.5; white-space: pre-line; }
 /* Phones: one taboo at a time */
 .grid-list.solo .grid-item:not(.current) { display: none; }
@@ -335,7 +335,7 @@ details.more summary { color: var(--accent-strong); font-size: 15px; }
 .solo-nav .btn:disabled { opacity: .35; }
 #gridWrap.solo-mid .grid-feedback, #gridWrap.solo-mid .sticky-actions { display: none; }
 .grid-fallback { display: inline-block; margin-inline-start: 6px; font-size: 12px; color: var(--ink-3); }
-.grid-q { grid-column: 2; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; border: 0; padding: 0; min-width: 0; }
+.grid-q { grid-column: 1; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; border: 0; padding: 0; min-width: 0; }
 .grid-q legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .grid-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .grid-unsure { display: flex; justify-content: flex-end; }

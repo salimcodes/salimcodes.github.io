@@ -431,12 +431,10 @@
       return;
     }
     const q = esc(t("question"));
-    $("#setLabel").textContent = t("setLabel", setInfo());
     $("#gridList").innerHTML = S.round.map((id, i) => {
       const it = ITEM.get(id), tx = itemText(it), a = S.answers[id];
       const radio = (v) => `<label><input type="radio" name="g_${esc(id)}" value="${v}"${a && a.answer === v ? " checked" : ""}/><span>${esc(t(ANSWER_KEY[v]))}</span></label>`;
       return `<li class="grid-item${a ? " answered" : ""}" data-id="${esc(id)}" data-i="${i}">
-        <span class="num">${i + 1}</span>
         <p class="grid-text" lang="${tx.lang}" dir="auto">${esc(tx.text)}</p>
         <fieldset class="grid-q">
           <legend>${q}</legend>
@@ -466,7 +464,6 @@
     // On phones the feedback box and the send button appear once the last taboo is reached.
     $("#gridWrap").classList.toggle("solo-mid", solo && cur < n - 1 && !S.round.every((id) => S.answers[id]));
     if (!solo) return;
-    $("#soloPos").textContent = (cur + 1) + " / " + n;
     $("#soloPrev").disabled = cur === 0;
     $("#soloNext").disabled = cur >= n - 1;
   }
@@ -488,7 +485,6 @@
 
   function updateGridStatus() {
     const n = S.round.length, a = S.round.filter((id) => S.answers[id]).length;
-    $("#gridCount").textContent = t("progress", { a, n });
     $("#gridBar").style.width = (n ? (100 * a) / n : 0) + "%";
     $("#jumpNext").hidden = a === n || isSolo();
   }
