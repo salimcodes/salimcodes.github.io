@@ -12,8 +12,13 @@
   const ARCHIVE = "afritaboo.grid.archive.v1";
   const TABOO_FORM_KEY = "afritaboo.v1"; // the Phase 1 form on the same site: reuse its ID and profile
   const BATCH = Math.max(0, Number(CFG.BATCH_SIZE) || 0);
-  const ANSWERS = ["yes", "no", "unsure"];
-  const ANSWER_KEY = { yes: "ansYes", no: "ansNo", unsure: "ansUnsure" };
+  // Five-point norm scale (most forbidden → most expected), plus "unsure" kept apart from it.
+  const SCALE = ["strongly_forbidden", "frowned_upon", "neutral", "encouraged", "expected"];
+  const ANSWERS = [...SCALE, "unsure"];
+  const ANSWER_KEY = {
+    strongly_forbidden: "ansForbidden", frowned_upon: "ansFrowned", neutral: "ansNeutral",
+    encouraged: "ansEncouraged", expected: "ansExpected", unsure: "ansUnsure"
+  };
   const STEP_HASH = ["welcome", "culture", "taboos", "done"];
 
   /* ---------------------------------------------------------- utils */
@@ -151,7 +156,8 @@
   function ensureRound() {
     syncOrder();
     S.round = S.round.filter((id) => ITEM.has(id) && !S.done[id]);
-    for (const id of Object.keys(S.answers)) if (!S.round.includes(id)) delete S.answers[id];
+    // Drop answers for items no longer in the round, and any saved on an older answer scale.
+    for (const id of Object.keys(S.answers)) if (!S.round.includes(id) || !ANSWERS.includes(S.answers[id].answer)) delete S.answers[id];
     if (!S.round.length) {
       const p = pendingIds();
       S.round = BATCH ? p.slice(0, BATCH) : p;
@@ -420,13 +426,17 @@
     const q = esc(t("question"));
     $("#gridList").innerHTML = S.round.map((id, i) => {
       const it = ITEM.get(id), tx = itemText(it), a = S.answers[id];
+      const radio = (v) => `<label><input type="radio" name="g_${esc(id)}" value="${v}"${a && a.answer === v ? " checked" : ""}/><span>${esc(t(ANSWER_KEY[v]))}</span></label>`;
       const fallback = tx.lang !== LANG ? `<span class="grid-fallback">(${esc(t("notTranslated"))})</span>` : "";
+      const orig = it.orig && it.orig !== tx.text
+        ? `<p class="grid-orig" dir="auto"><span>${esc(it.orig_lang || "")}:</span> ${esc(it.orig)}</p>` : "";
       return `<li class="grid-item${a ? " answered" : ""}" data-id="${esc(id)}">
         <span class="num">${i + 1}</span>
-        <p class="grid-text" lang="${tx.lang}" dir="auto">${esc(tx.text)}${fallback}</p>
+        <p class="grid-text" lang="${tx.lang}" dir="auto">${esc(tx.text)}${fallback}</p>${orig}
         <fieldset class="grid-q">
           <legend>${q}</legend>
-          ${ANSWERS.map((v) => `<label><input type="radio" name="g_${esc(id)}" value="${v}"${a && a.answer === v ? " checked" : ""}/><span>${esc(t(ANSWER_KEY[v]))}</span></label>`).join("")}
+          <div class="grid-scale">${SCALE.map(radio).join("")}</div>
+          <div class="grid-unsure">${radio("unsure")}</div>
         </fieldset>
       </li>`;
     }).join("");
@@ -512,6 +522,7 @@
           answer: a.answer,
           shown_lang: a.lang,
           shown_text: it[a.lang] || itemText(it).text,
+          scale_value: SCALE.includes(a.answer) ? SCALE.indexOf(a.answer) - 2 : null, // -2 strongly forbidden … +2 expected
           position: i + 1,
           sec: a.sec,
           changes: a.changes,

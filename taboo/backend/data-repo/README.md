@@ -10,7 +10,8 @@ exports/submissions.csv                             audit log and feedback
 exports/SUMMARY.md                                  live counts by country, theme, group
 scripts/build_exports.py                            builds exports/ (standard library only)
 
-grid/submissions/<participant-id>/<submission-id>.json   Grid form answers ("is this a taboo in your culture?")
+grid/submissions/<participant-id>/<submission-id>.json   Grid form (Phase 2) answers: strongly forbidden … expected, or not sure
+grid/taboos.csv                                          the taboos shown in the grid (one row per Phase 1 taboo_id, taboo fields only)
 grid/exports/                                            Grid exports: responses, per-taboo and per-country summaries
 scripts/build_grid_exports.py                            builds grid/exports/
 ```

@@ -326,19 +326,31 @@ details.more summary { color: var(--accent-strong); font-size: 15px; }
 .grid-item .num { grid-row: span 2; }
 .grid-text { margin: 2px 0 0; font-size: 16px; line-height: 1.5; }
 .grid-fallback { display: inline-block; margin-inline-start: 6px; font-size: 12px; color: var(--ink-3); }
-.grid-q { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; border: 0; padding: 0; min-width: 0; }
+.grid-q { grid-column: 2; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; border: 0; padding: 0; min-width: 0; }
 .grid-q legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.grid-q label { cursor: pointer; flex: 1 1 0; min-width: 96px; }
+.grid-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.grid-unsure { display: flex; justify-content: flex-end; }
+.grid-q label { cursor: pointer; min-width: 0; }
 .grid-q input { position: absolute; opacity: 0; pointer-events: none; }
-.grid-q span { display: block; text-align: center; padding: 9px 10px; border: 1px solid var(--line-2); border-radius: 10px; font-size: 14px; font-weight: 500; background: var(--surface); transition: background .15s, border-color .15s, color .15s; }
+.grid-q span { display: flex; align-items: center; justify-content: center; height: 100%; box-sizing: border-box; text-align: center; padding: 8px 6px; border: 1px solid var(--line-2); border-radius: 10px; font-size: 13.5px; line-height: 1.25; font-weight: 500; background: var(--surface); transition: background .15s, border-color .15s, color .15s; }
+.grid-unsure span { padding: 5px 14px; font-size: 13px; color: var(--ink-3); border-style: dashed; }
 .grid-q label:hover span { border-color: var(--accent); }
 .grid-q input:focus-visible + span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
-.grid-q input[value="yes"]:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.grid-q input[value="no"]:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.grid-q input[value="unsure"]:checked + span { background: var(--line); border-color: var(--ink-3); color: var(--ink); }
+/* Selected: red for forbidden, through grey for neutral, to green for expected. */
+.grid-q input[value="strongly_forbidden"]:checked + span { background: var(--err); border-color: var(--err); color: var(--bg); }
+.grid-q input[value="frowned_upon"]:checked + span { background: color-mix(in srgb, var(--err) 18%, var(--surface)); border-color: var(--err); color: var(--ink); }
+.grid-q input[value="neutral"]:checked + span { background: var(--line); border-color: var(--ink-3); color: var(--ink); }
+.grid-q input[value="encouraged"]:checked + span { background: color-mix(in srgb, var(--ok) 18%, var(--surface)); border-color: var(--ok); color: var(--ink); }
+.grid-q input[value="expected"]:checked + span { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+.grid-q input[value="unsure"]:checked + span { background: var(--line); border-color: var(--ink-3); border-style: solid; color: var(--ink); }
+.grid-orig { grid-column: 2; margin: 0; font-size: 13px; color: var(--ink-3); font-style: italic; }
+.grid-orig span { font-style: normal; font-weight: 600; }
 @media (max-width: 520px) {
   .grid-item { grid-template-columns: 1fr; }
   .grid-item .num { grid-row: auto; }
-  .grid-q { grid-column: 1; }
-  .grid-q label { min-width: 0; }
+  .grid-q, .grid-orig { grid-column: 1; }
+  .grid-scale { grid-template-columns: 1fr; }
+  .grid-unsure { justify-content: stretch; }
+  .grid-unsure label { flex: 1; }
+}
 }

@@ -1,2 +1,5 @@
 # Participant recordings: private research data, never publish on the website
 audio/
+
+# Phase 1 exports with participant attributes (ethnicity, religion): never commit
+grid/*.csv

@@ -12,14 +12,14 @@ window.AFRITABOO_GRID_I18N = {
     welcomeLede: "People across Africa have shared taboos from their cultures. We'll show you some of them, and for each one you tell us whether it is a taboo in your own culture. This shows which taboos are shared across countries, ethnic groups and religions, and which are not, so we can test whether AI systems understand those differences.",
     factTimeV: "≈ 5 min", factTime: "per round of taboos",
     factAnonV: "Anonymous", factAnon: "no name or email collected",
-    factTapV: "One tap each", factTap: "yes, no, or not sure",
+    factTapV: "One tap each", factTap: "from strongly forbidden to expected",
     publicCount: "{n} answers given so far",
     defTitle: "What do we mean by a “taboo”?",
     defLead: "A <strong>taboo</strong> is something people in your community believe <strong>must not be done, said, eaten, touched, or worn</strong>. What enforces it is custom, belief, respect, or religion, not a written law. Breaking it may bring shame, disapproval, bad luck, or spiritual consequences, or it may simply be seen as deeply wrong.",
-    defYesTitle: "Answer “yes” if…",
-    defYes: "<li>people in your culture would say “we don't do that”</li><li>it is still followed, even if only by some people or it is fading</li><li>it applies to some people only (e.g. women, elders, the bereaved)</li>",
-    defNoTitle: "Answer “no” if…",
-    defNo: "<li>people in your culture do this without any problem</li><li>it is forbidden only by law, not by custom or belief</li><li>you have only heard of it from other cultures</li>",
+    defYesTitle: "How to answer",
+    defYes: "<li><strong>Strongly forbidden</strong>: a real taboo, people would be shocked or say it brings harm</li><li><strong>Frowned upon</strong>: people disapprove, but it is not a serious matter</li><li><strong>No expectation (neutral)</strong>: nobody minds either way</li><li><strong>Encouraged</strong>: people think it is good to do</li><li><strong>Expected</strong>: people are supposed to do it</li>",
+    defNoTitle: "Keep in mind",
+    defNo: "<li>answer for <strong>what is described</strong>, in your culture, not for your own personal view</li><li>if it applies to some people only (e.g. women, elders, the bereaved), answer for them</li><li>if it is fading but still known, answer for how it is still seen</li><li>if you really don't know, choose “Not sure”</li>",
     welcomeBack: "Welcome back",
     welcomeBackText: "This device remembers you as participant",
     welcomeBackText2: "Your earlier answers about your culture are filled in, so you can go straight to the taboos.",
@@ -29,7 +29,7 @@ window.AFRITABOO_GRID_I18N = {
     infoSummary: "About this study (please read)",
     infoBody:
       "<p><strong>Who we are.</strong> Researchers preparing a study for the AfricaNLP workshop on how well large language models (AI chatbots) understand African cultural taboos.</p>" +
-      "<p><strong>What you will do.</strong> Answer a few questions about your cultural background, then go through a list of taboos that other people have shared. For each one, say whether it is a taboo in your culture: yes, no, or not sure.</p>" +
+      "<p><strong>What you will do.</strong> Answer a few questions about your cultural background, then go through a list of taboos that other people have shared. For each one, say how your culture sees it, from “strongly forbidden” to “expected”, or “not sure”.</p>" +
       "<p><strong>What we collect.</strong> Your answers and a random participant ID. We do <em>not</em> ask for your name, email, or contact details. Questions about ethnic group and religion let us study which groups share which taboos; you can always choose “prefer not to say”.</p>" +
       "<p><strong>How it is used.</strong> Results are reported at group level only. Answers may be released as an open research dataset, with background details grouped so that no individual can be identified. AI models will be tested against the dataset.</p>" +
       "<p><strong>Your rights.</strong> Taking part is voluntary. You can skip a round, stop at any time, or ask for your data to be removed by quoting your participant ID.</p>",
@@ -93,11 +93,14 @@ window.AFRITABOO_GRID_I18N = {
     pendingTagAdded: "We added “{v}” that you had typed.",
 
     gridTitle: "Is this a taboo in your culture?",
-    gridLede: "For each one, think of the people you grew up with. Would they say this must not be done? Go with your first instinct. If you don't know, choose “Not sure”.",
+    gridLede: "For each one, think of the people you grew up with. How would they see what is described? Go with your first instinct. If you don't know, choose “Not sure”.",
     answeringFor: "Answering for:",
-    question: "Is this a taboo in your culture?",
-    ansYes: "Yes, it's a taboo",
-    ansNo: "No",
+    question: "In your culture, what is described here is…",
+    ansForbidden: "Strongly forbidden",
+    ansFrowned: "Frowned upon",
+    ansNeutral: "No expectation (neutral)",
+    ansEncouraged: "Encouraged",
+    ansExpected: "Expected",
     ansUnsure: "Not sure",
     progress: "{a} of {n} answered",
     notTranslated: "not yet translated",
@@ -138,14 +141,14 @@ window.AFRITABOO_GRID_I18N = {
     welcomeLede: "Des personnes de toute l'Afrique ont partagé des tabous de leur culture. Nous vous en montrons quelques-uns : pour chacun, dites-nous s'il est tabou dans votre propre culture. Cela montre quels tabous sont partagés entre pays, groupes ethniques et religions, et lesquels ne le sont pas, afin de tester si les systèmes d'IA comprennent ces différences.",
     factTimeV: "≈ 5 min", factTime: "par série de tabous",
     factAnonV: "Anonyme", factAnon: "ni nom ni e-mail demandés",
-    factTapV: "Un clic chacun", factTap: "oui, non ou je ne sais pas",
+    factTapV: "Un clic chacun", factTap: "de « strictement interdit » à « attendu »",
     publicCount: "{n} réponses données jusqu'ici",
     defTitle: "Qu'entend-on par « tabou » ?",
     defLead: "Un <strong>tabou</strong> est une chose que les gens de votre communauté considèrent comme <strong>à ne pas faire, dire, manger, toucher ou porter</strong>. Ce n'est pas une loi écrite qui l'interdit, mais la coutume, la croyance, le respect ou la religion. L'enfreindre peut entraîner la honte, la désapprobation, le malheur ou des conséquences spirituelles, ou simplement être vu comme profondément mal.",
-    defYesTitle: "Répondez « oui » si…",
-    defYes: "<li>les gens de votre culture diraient « ça ne se fait pas »</li><li>il est encore respecté, même seulement par certains ou s'il se perd</li><li>il ne concerne que certaines personnes (ex. les femmes, les aînés, les endeuillés)</li>",
-    defNoTitle: "Répondez « non » si…",
-    defNo: "<li>les gens de votre culture le font sans problème</li><li>c'est seulement interdit par la loi, pas par la coutume ou la croyance</li><li>vous n'en avez entendu parler que dans d'autres cultures</li>",
+    defYesTitle: "Comment répondre",
+    defYes: "<li><strong>Strictement interdit</strong> : un vrai tabou, les gens seraient choqués ou diraient que cela porte malheur</li><li><strong>Mal vu</strong> : les gens désapprouvent, sans que ce soit grave</li><li><strong>Aucune attente (neutre)</strong> : cela ne dérange personne</li><li><strong>Encouragé</strong> : les gens trouvent bien de le faire</li><li><strong>Attendu</strong> : on est censé le faire</li>",
+    defNoTitle: "À garder en tête",
+    defNo: "<li>répondez pour <strong>ce qui est décrit</strong>, dans votre culture, pas selon votre avis personnel</li><li>si cela ne concerne que certaines personnes (ex. les femmes, les aînés, les endeuillés), répondez pour elles</li><li>si cela se perd mais reste connu, répondez selon la façon dont c'est encore perçu</li><li>si vous ne savez vraiment pas, choisissez « Je ne sais pas »</li>",
     welcomeBack: "Bon retour",
     welcomeBackText: "Cet appareil vous reconnaît comme participant·e",
     welcomeBackText2: "Vos réponses précédentes sur votre culture sont pré-remplies : vous pouvez passer directement aux tabous.",
@@ -155,7 +158,7 @@ window.AFRITABOO_GRID_I18N = {
     infoSummary: "À propos de l'étude (à lire)",
     infoBody:
       "<p><strong>Qui sommes-nous.</strong> Des chercheurs préparant une étude pour l'atelier AfricaNLP sur la façon dont les grands modèles de langage (chatbots IA) comprennent les tabous culturels africains.</p>" +
-      "<p><strong>Ce que vous ferez.</strong> Répondre à quelques questions sur votre origine culturelle, puis parcourir une liste de tabous partagés par d'autres personnes. Pour chacun, dites s'il est tabou dans votre culture : oui, non ou je ne sais pas.</p>" +
+      "<p><strong>Ce que vous ferez.</strong> Répondre à quelques questions sur votre origine culturelle, puis parcourir une liste de tabous partagés par d'autres personnes. Pour chacun, dites comment votre culture le voit, de « strictement interdit » à « attendu », ou « je ne sais pas ».</p>" +
       "<p><strong>Ce que nous collectons.</strong> Vos réponses et un identifiant aléatoire. Nous ne demandons <em>pas</em> votre nom, e-mail ou coordonnées. Les questions sur le groupe ethnique et la religion permettent d'étudier quels groupes partagent quels tabous ; vous pouvez toujours répondre « je préfère ne pas répondre ».</p>" +
       "<p><strong>Utilisation.</strong> Les résultats sont présentés uniquement par groupe. Les réponses pourront être publiées dans un jeu de données ouvert, avec des informations regroupées pour qu'aucune personne ne soit identifiable. Des modèles d'IA seront testés sur ces données.</p>" +
       "<p><strong>Vos droits.</strong> La participation est volontaire. Vous pouvez sauter une série, arrêter à tout moment, ou demander la suppression de vos données en donnant votre identifiant.</p>",
@@ -219,11 +222,14 @@ window.AFRITABOO_GRID_I18N = {
     pendingTagAdded: "Nous avons ajouté « {v} » que vous aviez tapé.",
 
     gridTitle: "Est-ce tabou dans votre culture ?",
-    gridLede: "Pour chacun, pensez aux gens avec qui vous avez grandi. Diraient-ils que cela ne se fait pas ? Fiez-vous à votre première impression. Si vous ne savez pas, choisissez « Je ne sais pas ».",
+    gridLede: "Pour chacun, pensez aux gens avec qui vous avez grandi. Comment verraient-ils ce qui est décrit ? Fiez-vous à votre première impression. Si vous ne savez pas, choisissez « Je ne sais pas ».",
     answeringFor: "Vous répondez pour :",
-    question: "Est-ce tabou dans votre culture ?",
-    ansYes: "Oui, c'est tabou",
-    ansNo: "Non",
+    question: "Dans votre culture, ce qui est décrit ici est…",
+    ansForbidden: "Strictement interdit",
+    ansFrowned: "Mal vu",
+    ansNeutral: "Aucune attente (neutre)",
+    ansEncouraged: "Encouragé",
+    ansExpected: "Attendu",
     ansUnsure: "Je ne sais pas",
     progress: "{a} sur {n} répondus",
     notTranslated: "pas encore traduit",

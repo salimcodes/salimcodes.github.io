@@ -1,6 +1,17 @@
 # AfriTaboo Grid: "Is this a taboo in your culture?"
 
-Live at `https://salimoyinlola.com/grid/` once pushed. It's a static page with no build step, set up the same way as the Taboo form in `../taboo/`. People describe their culture once, then go through a list of taboos and answer **Yes / No / Not sure** for each one.
+Live at `https://salimoyinlola.com/grid/` once pushed. It's a static page with no build step, set up the same way as the Taboo form in `../taboo/`. This is Phase 2. People describe their culture once, then go through the taboos collected in Phase 1 and say how their culture sees each one:
+
+| Answer | Stored as | Score |
+|---|---|---:|
+| Strongly forbidden | `strongly_forbidden` | −2 |
+| Frowned upon | `frowned_upon` | −1 |
+| No expectation (neutral) | `neutral` | 0 |
+| Encouraged | `encouraged` | +1 |
+| Expected | `expected` | +2 |
+| Not sure | `unsure` | none (kept off the scale) |
+
+"Not sure" sits apart from the five-point scale. Every item needs an answer, so it gives people an option when they don't know.
 
 Answers go to the **same private repository as the Taboo form** ([`salimcodes/AfriTabooBench`](https://github.com/salimcodes/AfriTabooBench)) through the **same Apps Script relay** (`../taboo/backend/Code.gs`). They are kept in their own `grid/` folder there:
 
@@ -17,7 +28,8 @@ Nothing is stored in this website repo. It is public, and participants' ethnicit
 |---|---|
 | `index.html` | The page: welcome and consent → your culture → the grid → thank-you |
 | `app.js` | Logic: profile, grid, rounds, autosave, submission queue |
-| `taboos.js` | **The taboos to show.** Empty for now; see "Adding taboos" below |
+| `taboos.js` | **The taboos to show.** Generated from the Phase 1 export, see "The taboo list" below |
+| `tools/build_taboos.py` | Builds `taboos.js` and the backend's `grid/taboos.csv` from the Phase 1 export |
 | `config.js` | Backend URL (the same as the Taboo form's), contact email, form version, round size |
 | `data.js` | Countries, ethnic-group and language suggestions, religions (copied from `../taboo/data.js`) |
 | `i18n.js` | Interface text in English and French |
@@ -26,32 +38,29 @@ Nothing is stored in this website repo. It is public, and participants' ethnicit
 
 The backend lives with the Taboo form: `../taboo/backend/Code.gs` (the relay, which handles both forms) and `../taboo/backend/data-repo/` (including `scripts/build_grid_exports.py`).
 
-## Adding taboos
+## The taboo list
 
-Put them in `taboos.js`:
+`taboos.js` holds every taboo from the Phase 1 export (256 items: 262 rows, less 6 exact repeats). It is generated, so don't edit it by hand. Put the Phase 1 export (`taboo_id, text, text_language, translation_en, …`) in this folder and run:
 
-```js
-window.AFRITABOO_GRID_TABOOS = {
-  SET_VERSION: "2026.12-a",
-  items: [
-    { id: "g0001", en: "Giving something with the left hand.", fr: "Donner quelque chose de la main gauche.", ar: "إعطاء شيء باليد اليسرى." },
-    ...
-  ]
-};
+```bash
+python grid/tools/build_taboos.py "grid/taboos - taboos.csv.csv"
 ```
 
-- `id` must be unique and never reused. Answers are stored against it.
-- Give text in `en`, `fr` and `ar` where you can. If a translation is missing, the page shows another language and labels it "not yet translated".
-- To take an item out, add `retired: true` rather than deleting it, so old answers stay interpretable.
-- Bump `SET_VERSION` whenever the list changes. It is saved with every submission.
+This writes two files, both with **taboo-level fields only**. It never copies `user_id`, `submission_id` or any `p_*` participant column:
 
-Until there are items, the grid step says "No taboos to show yet". Participants can still consent and fill in their culture, and it's saved on their device for when the list goes live.
+- `grid/taboos.js`: what the page shows. Each item's `id` is its Phase 1 `taboo_id`, so Phase 2 answers join straight back to Phase 1. `en` is the English text, or `translation_en` for taboos given in another language. French and Arabic originals also fill `fr` / `ar`. Taboos given in another language show the original under the translation (`orig`, `orig_lang`).
+- `../taboo/backend/data-repo/grid/taboos.csv`: the same list with the Phase 1 metadata (theme, scope, belongs_to, strength, source). Copy it to `grid/taboos.csv` in `AfriTabooBench`. The exports use it to attach the text and metadata to every summary row, and to list taboos nobody has answered yet.
+
+`SET_VERSION` is a hash of the list, so it changes by itself when the list does. The raw export holds participants' ethnicity and religion: `.gitignore` keeps `grid/*.csv` out of this public repo. Never commit it.
+
+To drop a taboo once people have answered it, add `retired: true` to it rather than deleting it, so old answers stay interpretable.
 
 ## How the grid works
 
 - **Rounds.** Each round shows up to `BATCH_SIZE` taboos (25 by default; `0` shows all). After submitting, people can do another round with taboos they haven't seen. Each taboo is shown to a participant only once.
 - **Random order per person.** Each participant gets their own shuffled order, kept on their device, so position effects average out and the taboos are covered evenly. When you add taboos later, they're added to the end of each person's queue in random order.
 - **Every item needs an answer.** "Not sure" is always available, so nobody is forced to guess.
+- **Old answers.** Answers saved on a device under the old yes / no scale are dropped when the round loads.
 - **Linked to the Taboo form.** If someone already did the Taboo form on the same device, Grid picks up their participant ID and profile (they still give consent again) and tells them so. `?uid=AT-XXXX-XX` pre-fills an ID.
 - **Same offline safety as the Taboo form:** autosave, an outbox that retries failed submissions, submission IDs so retries never duplicate, and a honeypot field against bots.
 
@@ -62,7 +71,7 @@ Recruitment links work the same way: `?ref=CODE` tags submissions and `?lang=fr`
 `config.js` already points at the Taboo form's relay. That relay only accepts Grid answers once it is running the updated code:
 
 1. **Update the relay.** Open the existing AfriTaboo project at [script.google.com](https://script.google.com) and replace its code with the current `../taboo/backend/Code.gs`. Then **Deploy → Manage deployments → Edit → Version: New version → Deploy**. This keeps the same `/exec` URL, so the Taboo form carries on working. Its Script properties (token, repo) stay as they are.
-2. **Update the data repo.** Copy `../taboo/backend/data-repo/scripts/build_grid_exports.py` and the updated `../taboo/backend/data-repo/.github/workflows/build-exports.yml` into `AfriTabooBench`, and push.
+2. **Update the data repo.** Copy `../taboo/backend/data-repo/scripts/build_grid_exports.py`, `../taboo/backend/data-repo/grid/taboos.csv` (to `grid/taboos.csv`) and the updated `../taboo/backend/data-repo/.github/workflows/build-exports.yml` into `AfriTabooBench`, and push. Pushing `grid/taboos.csv` rebuilds the exports.
 3. **Test.** Push this site, submit one round on `/grid/`, and check that `grid/submissions/AT-…/….json` appears in `AfriTabooBench`, then `grid/exports/` about a minute later. Delete the test folder afterwards.
 
 Until step 1 is done, Grid submissions are refused and stay queued on the participant's device, which retries them later. To try the page without sending anything, set `ENDPOINT: ""` (local test mode: answers stay in the browser and can be downloaded as JSON).
@@ -72,8 +81,9 @@ Until step 1 is done, Grid submissions are refused and stay queued on the partic
 ```
 grid/submissions/<participant-id>/<submission-id>.json   one file per round, never overwritten
 grid/exports/responses.csv         one row per answer, participant attributes attached (is_latest marks the answer that counts)
-grid/exports/taboo_summary.csv     per taboo: yes / no / not sure, share of "yes" among yes+no, number of countries
-grid/exports/taboo_by_country.csv  the same, split by country
+grid/exports/taboo_summary.csv     per taboo in the grid: text and Phase 1 metadata, count per answer, mean score (−2…+2),
+                                   spread (sd), share forbidden or frowned upon, most common answer, number of countries
+grid/exports/taboo_by_country.csv  the same counts and scores, split by country
 grid/exports/participants.csv      one row per participant
 grid/exports/submissions.csv       audit log and feedback
 grid/exports/SUMMARY.md            headline counts and the least-answered taboos
@@ -85,13 +95,14 @@ Participant IDs are shared with the Taboo form, so `grid/exports/*.csv` joins to
 
 **Participant:** the same culture questions as the Taboo form: country, time lived there, ethnic group(s), languages (first language first), religion(s), and optionally region, age band, urban or rural upbringing, and gender.
 
-**Each answer:** `taboo_id`, `answer` (`yes` / `no` / `unsure`), the language and exact text that was shown, its position in the round, seconds taken, and how many times the person changed their answer.
+**Each answer:** `taboo_id`, `answer` (one of the six values above), `scale_value` (−2…+2, empty for "not sure"), the language and exact text that was shown, its position in the round, seconds taken, and how many times the person changed their answer.
 
 **Metadata:** round number, round size, taboo set version, form version, UI language, recruiter code, device type, and whether the ID came from the Taboo form.
 
 ## Before launch
 
-- [ ] Add the taboos to `taboos.js` (with French and Arabic where possible) and set `SET_VERSION`.
+- [x] Add the taboos to `taboos.js` (generated from the Phase 1 export).
+- [ ] Add French and Arabic translations for the taboos. Most only have English for now, so French and Arabic speakers see the English text labelled "not yet translated".
 - [ ] Update the relay and the data repo (above), and send a test round.
 - [ ] Add `CONTACT_EMAIL` in `config.js`.
 - [ ] Have native speakers review the French (`i18n.js`) and Arabic (`i18n-ar.js`) text.

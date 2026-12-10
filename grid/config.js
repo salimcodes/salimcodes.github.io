@@ -14,7 +14,7 @@ window.AFRITABOO_GRID_CONFIG = {
   CONTACT_EMAIL: "",
 
   // Bump when you change questions, so rows can be traced to a form version.
-  FORM_VERSION: "grid-2026.12.02",
+  FORM_VERSION: "grid-2026.12.10",
 
   // How many taboos to show per round. 0 = show every taboo not yet answered.
   // People can do another round after submitting.

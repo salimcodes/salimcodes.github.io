@@ -208,13 +208,14 @@ function bumpCounters_(form, n) {
 
 /* ------------------------------------------------------------------ Grid form (/grid/) */
 
-const GRID_ANSWERS = { yes: true, no: true, unsure: true };
+// Five-point norm scale (value saved as scale_value, -2 … +2) plus "unsure", which is off the scale.
+const GRID_ANSWERS = { strongly_forbidden: -2, frowned_upon: -1, neutral: 0, encouraged: 1, expected: 2, unsure: null };
 
 function cleanGrid_(b) {
   const p = b.participant || {}, m = b.meta || {}, c = b.consent || {};
   const seen = {};
   return {
-    schema: 1,
+    schema: 2, // 2 = five-point scale (1 was yes / no / unsure)
     form: "grid",
     submission_id: short_(b.submission_id, 64),
     user_id: String(b.user_id),
@@ -233,12 +234,12 @@ function cleanGrid_(b) {
     responses: (Array.isArray(b.responses) ? b.responses : []).slice(0, 500)
       .filter(function (r) {
         const id = r && short_(r.taboo_id, 64);
-        if (!id || !GRID_ANSWERS[r.answer] || seen[id]) return false;
+        if (!id || !Object.prototype.hasOwnProperty.call(GRID_ANSWERS, r.answer) || seen[id]) return false;
         seen[id] = true; return true;
       })
       .map(function (r) {
         return {
-          taboo_id: short_(r.taboo_id, 64), answer: String(r.answer),
+          taboo_id: short_(r.taboo_id, 64), answer: String(r.answer), scale_value: GRID_ANSWERS[r.answer],
           shown_lang: short_(r.shown_lang, 10), shown_text: long_(r.shown_text),
           position: num_(r.position), sec: num_(r.sec), changes: num_(r.changes), answered_at: short_(r.answered_at, 40)
         };
@@ -254,7 +255,7 @@ function cleanGrid_(b) {
   };
 }
 
-const GRID_SHEET_COLS = ["submission_id", "taboo_id", "user_id", "received_at", "answer", "shown_lang", "shown_text", "position", "sec", "changes",
+const GRID_SHEET_COLS = ["submission_id", "taboo_id", "user_id", "received_at", "answer", "scale_value", "shown_lang", "shown_text", "position", "sec", "changes",
   "p_country", "p_country_other", "p_ethnic_groups", "p_languages", "p_first_language", "p_religions", "p_region", "p_settlement", "p_age_band", "p_gender",
   "ref", "set_version", "form_version"];
 
@@ -274,7 +275,7 @@ function mirrorGridToSheet_(r) {
   }
   const p = r.participant, j = function (a) { return (a || []).join("; "); };
   const rows = r.responses.map(function (x) {
-    return [r.submission_id, x.taboo_id, r.user_id, r.received_at, x.answer, x.shown_lang, x.shown_text, x.position, x.sec, x.changes,
+    return [r.submission_id, x.taboo_id, r.user_id, r.received_at, x.answer, x.scale_value === null ? "" : x.scale_value, x.shown_lang, x.shown_text, x.position, x.sec, x.changes,
       p.country, p.country_other, j(p.ethnic_groups), j(p.languages), p.first_language, j(p.religions), p.region, p.settlement, p.age_band, p.gender,
       r.meta.ref, r.set_version, r.form_version].map(safe_);
   });
