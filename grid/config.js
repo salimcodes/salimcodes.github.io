@@ -18,7 +18,7 @@ window.AFRITABOO_GRID_CONFIG = {
 
   // How many taboos to show per round. 0 = show every taboo not yet answered.
   // People can do another round after submitting.
-  BATCH_SIZE: 25,
+  BATCH_SIZE: 0,
 
   // Show the "N answers so far" counter on the welcome screen.
   SHOW_PUBLIC_COUNT: true

@@ -162,6 +162,11 @@
       const p = pendingIds();
       S.round = BATCH ? p.slice(0, BATCH) : p;
       S.answers = {}; S.roundStartedAt = S.round.length ? nowISO() : null; S.feedback = "";
+    } else if (!BATCH || S.round.length < BATCH) {
+      // A round saved under a smaller BATCH_SIZE (or before taboos were added): top it up.
+      const inRound = new Set(S.round);
+      const extra = pendingIds().filter((id) => !inRound.has(id));
+      S.round.push(...(BATCH ? extra.slice(0, BATCH - S.round.length) : extra));
     }
   }
 

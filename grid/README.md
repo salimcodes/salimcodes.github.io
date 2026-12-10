@@ -57,7 +57,7 @@ To drop a taboo once people have answered it, add `retired: true` to it rather t
 
 ## How the grid works
 
-- **Rounds.** Each round shows up to `BATCH_SIZE` taboos (25 by default; `0` shows all). After submitting, people can do another round with taboos they haven't seen. Each taboo is shown to a participant only once.
+- **Rounds.** Each round shows up to `BATCH_SIZE` taboos (set to `0` in `config.js`, which shows every taboo at once; set a number such as 25 to split them into rounds). After submitting, people can do another round with taboos they haven't seen. Each taboo is shown to a participant only once.
 - **Random order per person.** Each participant gets their own shuffled order, kept on their device, so position effects average out and the taboos are covered evenly. When you add taboos later, they're added to the end of each person's queue in random order.
 - **Every item needs an answer.** "Not sure" is always available, so nobody is forced to guess.
 - **Old answers.** Answers saved on a device under the old yes / no scale are dropped when the round loads.
