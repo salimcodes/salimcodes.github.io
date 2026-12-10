@@ -246,12 +246,17 @@
       <div id="gridWrap" hidden>
         <div class="grid-status" aria-live="polite">
           <div class="grid-status-bar"><div id="gridBar"></div></div>
-          <span id="gridCount"></span>
+          <span><strong id="setLabel"></strong> · <span id="gridCount"></span></span>
         </div>
 
         <ol class="grid-list" id="gridList"></ol>
+        <div class="solo-nav" id="soloNav" hidden>
+          <button type="button" class="btn btn-ghost btn-sm" id="soloPrev" data-i18n="prevItem">Previous</button>
+          <span id="soloPos"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="soloNext" data-i18n="nextItem">Next</button>
+        </div>
 
-        <div class="card">
+        <div class="card grid-feedback">
           <label for="feedback" data-i18n="feedback">Anything else you'd like to tell us? (optional)</label>
           <textarea dir="auto" id="feedback" rows="2" maxlength="1500" data-i18n-ph="feedbackPh"></textarea>
         </div>
@@ -260,7 +265,7 @@
         <p class="error" id="submitError" hidden></p>
         <div class="actions sticky-actions">
           <button type="button" class="btn btn-ghost" id="jumpNext" data-i18n="jumpNext">Next unanswered</button>
-          <button type="button" class="btn btn-lg" id="submitAll" data-i18n="submit">Submit my answers</button>
+          <button type="button" class="btn btn-lg" id="submitAll" data-i18n="submit">Send this set</button>
         </div>
       </div>
     </section>
@@ -269,7 +274,7 @@
     <section class="step" data-step="3" id="step3" hidden>
       <div class="done">
         <div class="done-mark" aria-hidden="true">✓</div>
-        <h1 data-i18n="doneTitle">Thank you!</h1>
+        <h1 id="doneTitle" data-i18n="doneTitle">Thank you!</h1>
         <p class="lede" id="doneText"></p>
         <div class="idcard idcard-center">
           <div>
@@ -282,6 +287,7 @@
         <div class="notice" id="doneQueued" hidden data-i18n="doneQueued"></div>
         <div class="row row-center">
           <button type="button" class="btn" id="nextRound" data-i18n="nextRound">Answer more taboos</button>
+          <button type="button" class="btn btn-ghost" id="finishHere" hidden data-i18n="finishHere">Finish here</button>
           <button type="button" class="btn btn-ghost" id="shareBtn" data-i18n="share">Invite someone from another culture</button>
           <button type="button" class="btn btn-ghost" id="downloadBtn" hidden data-i18n="download">Download a copy (JSON)</button>
         </div>

@@ -40,7 +40,7 @@ The backend lives with the Taboo form: `../taboo/backend/Code.gs` (the relay, wh
 
 ## The taboo list
 
-`taboos.js` holds every taboo from the Phase 1 export (256 items: 262 rows, less 6 exact repeats). It is generated, so don't edit it by hand. Put the Phase 1 export (`taboo_id, text, text_language, translation_en, …`) in this folder and run:
+`taboos.js` holds every taboo from the Phase 1 export (only rows whose `Pick` column starts with "Y": 93 today). It is generated, so don't edit it by hand. Put the Phase 1 export (`taboo_id, text, text_language, translation_en, …`) in this folder and run:
 
 ```bash
 python grid/tools/build_taboos.py "grid/taboos - taboos.csv.csv"
@@ -48,7 +48,7 @@ python grid/tools/build_taboos.py "grid/taboos - taboos.csv.csv"
 
 This writes two files, both with **taboo-level fields only**. It never copies `user_id`, `submission_id` or any `p_*` participant column:
 
-- `grid/taboos.js`: what the page shows. Each item's `id` is its Phase 1 `taboo_id`, so Phase 2 answers join straight back to Phase 1. `en` is the English text, or `translation_en` for taboos given in another language. French and Arabic originals also fill `fr` / `ar`. Taboos given in another language show the original under the translation (`orig`, `orig_lang`).
+- `grid/taboos.js`: what the page shows. Each item's `id` is its Phase 1 `taboo_id`, so Phase 2 answers join straight back to Phase 1. `en` is the English text, or `translation_en` for taboos given in another language. Every taboo has one `text`, shown whatever the interface language: the original for taboos given in French or Arabic, English for all others.
 - `../taboo/backend/data-repo/grid/taboos.csv`: the same list with the Phase 1 metadata (theme, scope, belongs_to, strength, source). Copy it to `grid/taboos.csv` in `AfriTabooBench`. The exports use it to attach the text and metadata to every summary row, and to list taboos nobody has answered yet.
 
 `SET_VERSION` is a hash of the list, so it changes by itself when the list does. The raw export holds participants' ethnicity and religion: `.gitignore` keeps `grid/*.csv` out of this public repo. Never commit it.
@@ -57,7 +57,7 @@ To drop a taboo once people have answered it, add `retired: true` to it rather t
 
 ## How the grid works
 
-- **Rounds.** Each round shows up to `BATCH_SIZE` taboos (set to `0` in `config.js`, which shows every taboo at once; set a number such as 25 to split them into rounds). After submitting, people can do another round with taboos they haven't seen. Each taboo is shown to a participant only once.
+- **Rounds.** Each round shows up to `BATCH_SIZE` taboos (15 per set, set in `config.js`; `0` shows every taboo at once). After each set, people choose "Keep going" or "Finish here". On phones the set shows one taboo at a time, and tapping an answer moves to the next. After submitting, people can do another round with taboos they haven't seen. Each taboo is shown to a participant only once.
 - **Random order per person.** Each participant gets their own shuffled order, kept on their device, so position effects average out and the taboos are covered evenly. When you add taboos later, they're added to the end of each person's queue in random order.
 - **Every item needs an answer.** "Not sure" is always available, so nobody is forced to guess.
 - **Old answers.** Answers saved on a device under the old yes / no scale are dropped when the round loads.
@@ -102,7 +102,7 @@ Participant IDs are shared with the Taboo form, so `grid/exports/*.csv` joins to
 ## Before launch
 
 - [x] Add the taboos to `taboos.js` (generated from the Phase 1 export).
-- [ ] Add French and Arabic translations for the taboos. Most only have English for now, so French and Arabic speakers see the English text labelled "not yet translated".
+- [ ] Add French and Arabic translations for the taboos. Most only have English for now, so French and Arabic speakers see the English text.
 - [ ] Update the relay and the data repo (above), and send a test round.
 - [ ] Add `CONTACT_EMAIL` in `config.js`.
 - [ ] Have native speakers review the French (`i18n.js`) and Arabic (`i18n-ar.js`) text.

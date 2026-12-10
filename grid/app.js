@@ -140,9 +140,11 @@
   }
 
   /* ---------------------------------------------------------- taboo items */
-  const ACTIVE = (TAB.items || []).filter((x) => x && x.id && !x.retired && (x.en || x.fr || x.ar));
+  const ACTIVE = (TAB.items || []).filter((x) => x && x.id && !x.retired && (x.text || x.en || x.fr || x.ar));
   const ITEM = new Map(ACTIVE.map((x) => [String(x.id), x]));
   function itemText(x) {
+    // Each taboo has one text shown in every interface language (English, or its French / Arabic original).
+    if (x.text) return { text: x.text, lang: x.lang || "en" };
     for (const l of [LANG, "en", "fr", "ar"]) if (x[l]) return { text: x[l], lang: l };
     return { text: "", lang: "" };
   }
@@ -429,15 +431,13 @@
       return;
     }
     const q = esc(t("question"));
+    $("#setLabel").textContent = t("setLabel", setInfo());
     $("#gridList").innerHTML = S.round.map((id, i) => {
       const it = ITEM.get(id), tx = itemText(it), a = S.answers[id];
       const radio = (v) => `<label><input type="radio" name="g_${esc(id)}" value="${v}"${a && a.answer === v ? " checked" : ""}/><span>${esc(t(ANSWER_KEY[v]))}</span></label>`;
-      const fallback = tx.lang !== LANG ? `<span class="grid-fallback">(${esc(t("notTranslated"))})</span>` : "";
-      const orig = it.orig && it.orig !== tx.text
-        ? `<p class="grid-orig" dir="auto"><span>${esc(it.orig_lang || "")}:</span> ${esc(it.orig)}</p>` : "";
-      return `<li class="grid-item${a ? " answered" : ""}" data-id="${esc(id)}">
+      return `<li class="grid-item${a ? " answered" : ""}" data-id="${esc(id)}" data-i="${i}">
         <span class="num">${i + 1}</span>
-        <p class="grid-text" lang="${tx.lang}" dir="auto">${esc(tx.text)}${fallback}</p>${orig}
+        <p class="grid-text" lang="${tx.lang}" dir="auto">${esc(tx.text)}</p>
         <fieldset class="grid-q">
           <legend>${q}</legend>
           <div class="grid-scale">${SCALE.map(radio).join("")}</div>
@@ -447,14 +447,50 @@
     }).join("");
     $("#feedback").value = S.feedback || "";
     $("#submitError").hidden = true;
+    const first = S.round.findIndex((id) => !S.answers[id]);
+    cur = first < 0 ? n - 1 : first;
+    applySolo();
     updateGridStatus();
+  }
+
+  /* One taboo at a time on phones: tapping an answer moves to the next one. */
+  const soloMQ = window.matchMedia ? window.matchMedia("(max-width: 520px)") : { matches: false };
+  let cur = 0;
+  const isSolo = () => !!soloMQ.matches;
+  function applySolo() {
+    const solo = isSolo(), n = S.round.length;
+    cur = Math.max(0, Math.min(cur, n - 1));
+    $("#gridList").classList.toggle("solo", solo);
+    $$("#gridList .grid-item").forEach((li) => li.classList.toggle("current", Number(li.dataset.i) === cur));
+    $("#soloNav").hidden = !solo;
+    // On phones the feedback box and the send button appear once the last taboo is reached.
+    $("#gridWrap").classList.toggle("solo-mid", solo && cur < n - 1 && !S.round.every((id) => S.answers[id]));
+    if (!solo) return;
+    $("#soloPos").textContent = (cur + 1) + " / " + n;
+    $("#soloPrev").disabled = cur === 0;
+    $("#soloNext").disabled = cur >= n - 1;
+  }
+  function soloGo(i) {
+    cur = i; applySolo();
+    const li = cardFor(S.round[cur]);
+    if (li) li.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  $("#soloPrev").addEventListener("click", () => soloGo(cur - 1));
+  $("#soloNext").addEventListener("click", () => soloGo(cur + 1));
+  if (soloMQ.addEventListener) soloMQ.addEventListener("change", () => { if (S.step === 2 && S.round.length) { applySolo(); updateGridStatus(); } });
+
+  /* Sets: the taboos come in sets of BATCH_SIZE; each set is sent when it is finished. */
+  function setInfo() {
+    const done = S.rounds || 0, left = pendingIds().length;
+    const per = BATCH || Math.max(left, 1);
+    return { s: done + 1, t: done + Math.max(1, Math.ceil(left / per)) };
   }
 
   function updateGridStatus() {
     const n = S.round.length, a = S.round.filter((id) => S.answers[id]).length;
     $("#gridCount").textContent = t("progress", { a, n });
     $("#gridBar").style.width = (n ? (100 * a) / n : 0) + "%";
-    $("#jumpNext").hidden = a === n;
+    $("#jumpNext").hidden = a === n || isSolo();
   }
 
   function nextUnanswered(afterId) {
@@ -486,7 +522,11 @@
     li.classList.add("answered"); li.classList.remove("missing");
     updateGridStatus(); save();
     // Move gently to the next question the first time an item is answered.
-    if (!prev) { const nx = nextUnanswered(id); if (nx) setTimeout(() => revealCard(nx, false), 120); }
+    if (isSolo()) {
+      // Move straight on to the next taboo (or stay on the last one, where the send button is).
+      const i = S.round.indexOf(id);
+      setTimeout(() => soloGo(i < S.round.length - 1 ? i + 1 : i), 220);
+    } else if (!prev) { const nx = nextUnanswered(id); if (nx) setTimeout(() => revealCard(nx, false), 120); }
   });
   $("#jumpNext").addEventListener("click", () => revealCard(nextUnanswered(), true));
   $("#feedback").addEventListener("input", (e) => { S.feedback = e.target.value; save(); });
@@ -526,7 +566,7 @@
           taboo_id: id,
           answer: a.answer,
           shown_lang: a.lang,
-          shown_text: it[a.lang] || itemText(it).text,
+          shown_text: itemText(it).text,
           scale_value: SCALE.includes(a.answer) ? SCALE.indexOf(a.answer) - 2 : null, // -2 strongly forbidden … +2 expected
           position: i + 1,
           sec: a.sec,
@@ -592,6 +632,7 @@
     if (missing.length) {
       $$("#gridList .grid-item").forEach((li) => li.classList.toggle("missing", missing.includes(li.dataset.id)));
       const box = $("#submitError"); box.textContent = t("errUnanswered", { n: missing.length }); box.hidden = false;
+      if (isSolo()) soloGo(S.round.indexOf(missing[0]));
       revealCard(missing[0], true);
       return;
     }
@@ -617,6 +658,7 @@
     saveNow();
     btn.disabled = false; btn.textContent = t("submit");
     $("#doneText").dataset.n = n;
+    finished = false;
     renderDoneText();
     $("#uidDone").textContent = S.uid;
     $("#doneQueued").hidden = !queued;
@@ -624,14 +666,24 @@
     go(3);
   });
 
+  // After a set: "Set 2 of 7 done" with Keep going / Finish here. After the last set, or after
+  // "Finish here": the full thank-you.
+  let finished = false;
   function renderDoneText() {
     const dt = $("#doneText"); if (!dt.dataset.n) return;
-    const r = pendingIds().length;
-    dt.textContent = t("doneText", { n: dt.dataset.n }) + (r ? " " + t("doneTextMore", { r }) : "");
+    const r = pendingIds().length, between = r > 0 && !finished;
+    const done = S.rounds || 0, total = done + (r ? Math.ceil(r / (BATCH || r)) : 0);
+    $("#doneTitle").textContent = between ? t("setDoneTitle", { s: done, t: total }) : t("doneTitle");
+    dt.textContent = between ? t("setDoneText", { n: S.submittedCount || 0 })
+      : t("doneText", { n: S.submittedCount || dt.dataset.n }) + (r ? " " + t("doneTextMore", { r }) : "");
     $("#nextRound").hidden = !r;
+    $("#nextRound").textContent = t(between ? "keepGoing" : "nextRound");
+    $("#finishHere").hidden = !between;
+    $("#shareBtn").hidden = between;
   }
 
   $("#nextRound").addEventListener("click", () => go(2));
+  $("#finishHere").addEventListener("click", () => { finished = true; renderDoneText(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   $("#shareBtn").addEventListener("click", async () => {
     const url = location.origin + location.pathname + (S.ref ? "?ref=" + encodeURIComponent(S.ref) : "");
     const text = t("shareText");

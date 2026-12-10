@@ -16,9 +16,9 @@ window.AFRITABOO_GRID_CONFIG = {
   // Bump when you change questions, so rows can be traced to a form version.
   FORM_VERSION: "grid-2026.12.10",
 
-  // How many taboos to show per round. 0 = show every taboo not yet answered.
-  // People can do another round after submitting.
-  BATCH_SIZE: 0,
+  // Taboos per set. Each set is sent when it's finished; people then choose
+  // "Keep going" or "Finish here". 0 = one set with every taboo.
+  BATCH_SIZE: 15,
 
   // Show the "N answers so far" counter on the welcome screen.
   SHOW_PUBLIC_COUNT: true

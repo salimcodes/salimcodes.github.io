@@ -324,7 +324,16 @@ details.more summary { color: var(--accent-strong); font-size: 15px; }
 .grid-item.answered { background: var(--surface-2); }
 .grid-item.missing { border-color: var(--err); box-shadow: 0 0 0 3px color-mix(in srgb, var(--err) 15%, transparent); }
 .grid-item .num { grid-row: span 2; }
-.grid-text { margin: 2px 0 0; font-size: 16px; line-height: 1.5; }
+.grid-text { margin: 2px 0 0; font-size: 16px; line-height: 1.5; white-space: pre-line; }
+/* Phones: one taboo at a time */
+.grid-list.solo .grid-item:not(.current) { display: none; }
+.grid-list.solo .grid-item.current { animation: soloIn .2s ease; }
+@keyframes soloIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.grid-list.solo .grid-text { font-size: 18px; }
+.solo-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; color: var(--ink-3); font-size: 14px; }
+.solo-nav[hidden] { display: none; }
+.solo-nav .btn:disabled { opacity: .35; }
+#gridWrap.solo-mid .grid-feedback, #gridWrap.solo-mid .sticky-actions { display: none; }
 .grid-fallback { display: inline-block; margin-inline-start: 6px; font-size: 12px; color: var(--ink-3); }
 .grid-q { grid-column: 2; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; border: 0; padding: 0; min-width: 0; }
 .grid-q legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -343,12 +352,10 @@ details.more summary { color: var(--accent-strong); font-size: 15px; }
 .grid-q input[value="encouraged"]:checked + span { background: color-mix(in srgb, var(--ok) 18%, var(--surface)); border-color: var(--ok); color: var(--ink); }
 .grid-q input[value="expected"]:checked + span { background: var(--ok); border-color: var(--ok); color: var(--bg); }
 .grid-q input[value="unsure"]:checked + span { background: var(--line); border-color: var(--ink-3); border-style: solid; color: var(--ink); }
-.grid-orig { grid-column: 2; margin: 0; font-size: 13px; color: var(--ink-3); font-style: italic; }
-.grid-orig span { font-style: normal; font-weight: 600; }
 @media (max-width: 520px) {
   .grid-item { grid-template-columns: 1fr; }
   .grid-item .num { grid-row: auto; }
-  .grid-q, .grid-orig { grid-column: 1; }
+  .grid-q { grid-column: 1; }
   .grid-scale { grid-template-columns: 1fr; }
   .grid-unsure { justify-content: stretch; }
   .grid-unsure label { flex: 1; }
