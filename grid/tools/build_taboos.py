@@ -10,7 +10,8 @@ that hold taboo-level fields only, never participant data (this website repo is 
   taboo/backend/data-repo/grid/taboos.csv     the same list for the private data repo, with the
                                               Phase 1 metadata, so exports can join on taboo_id
 
-Each grid item keeps its Phase 1 taboo_id, so Phase 2 answers link straight back to Phase 1.
+Only rows whose Pick column starts with "Y" go into the grid; the rest stay in taboos.csv
+with in_grid = 0. Each grid item keeps its Phase 1 taboo_id, so Phase 2 answers link straight back to Phase 1.
 Exact duplicate texts are shown once; the extra rows are listed in taboos.csv with duplicate_of.
 Re-run whenever the source CSV changes, then bump nothing by hand: SET_VERSION is a content hash.
 Standard library only.
@@ -50,10 +51,11 @@ def main(src):
         key = clean(text).lower()
         dup = first_by_text.get(key, "")
         first_by_text.setdefault(key, tid)
-        catalog.append({"taboo_id": tid, "in_grid": int(not dup), "duplicate_of": dup,
+        picked = clean(r.get("Pick")).upper().startswith("Y")  # "Y" or "Y (NC)"; N, NC, --- and blank are left out
+        catalog.append({"taboo_id": tid, "in_grid": int(picked and not dup), "pick": clean(r.get("Pick")), "duplicate_of": dup,
                         "text": text, "text_language": lang_name, "lang_code": code, "text_en": en,
                         **{k: clean(r.get(k)) for k in META}})
-        if dup:
+        if dup or not picked:
             continue
         it = {"id": tid}
         if en:
@@ -84,7 +86,7 @@ def main(src):
         w = csv.DictWriter(fh, fieldnames=list(catalog[0].keys()))
         w.writeheader()
         w.writerows(catalog)
-    print(f"{len(rows)} rows -> {len(items)} grid items ({len(catalog) - len(items)} duplicates), set {set_version}")
+    print(f"{len(rows)} rows -> {len(items)} grid items (Pick = Y), set {set_version}")
 
 
 if __name__ == "__main__":
