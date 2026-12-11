@@ -36,6 +36,23 @@ function doGet(e) {
       grid_responses: Number(props.getProperty("COUNT_GRID_RESPONSES") || 0), grid_submissions: Number(props.getProperty("COUNT_GRID_SUBMISSIONS") || 0)
     });
   }
+  // Grid: does this participant ID already have a profile on file (Taboo form or Grid)? Answers
+  // yes / no only; the profile itself never leaves the private repo.
+  if (action === "known") {
+    const uid = String(e.parameter.uid || "").toUpperCase();
+    if (!UID_RE.test(uid)) return json_({ ok: false, error: "bad_user_id" });
+    const cfg = config_();
+    if (!cfg.token || !cfg.repo) return json_({ ok: false, error: "backend_not_configured" });
+    const cache = CacheService.getScriptCache(), hit = cache.get("known:" + uid);
+    if (hit === "1") return json_({ ok: true, known: true });
+    const ref = "?ref=" + encodeURIComponent(cfg.branch);
+    const known = ["submissions/", "grid/submissions/"].some(function (dir) {
+      const res = gh_(cfg, "get", "/contents/" + dir + uid + ref);
+      return res.code === 200 && Array.isArray(res.data) && res.data.length > 0;
+    });
+    if (known) cache.put("known:" + uid, "1", 21600);
+    return json_({ ok: true, known: known });
+  }
   return json_({ ok: true, service: "afritaboo-phase1+grid" });
 }
 
@@ -247,7 +264,7 @@ function cleanGrid_(b) {
     feedback: long_(b.feedback),
     meta: {
       ui_lang: short_(m.ui_lang, 10), ref: short_(m.ref, 60), round: num_(m.round), batch_size: num_(m.batch_size),
-      imported_from_taboo_form: !!m.imported_from_taboo_form,
+      imported_from_taboo_form: !!m.imported_from_taboo_form, profile_on_file: !!m.profile_on_file,
       started_at: short_(m.started_at, 40), submitted_at: short_(m.submitted_at, 40),
       duration_sec: num_(m.duration_sec), device: short_(m.device, 20), browser_lang: short_(m.browser_lang, 20),
       previous_responses: num_(m.previous_responses)

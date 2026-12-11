@@ -23,6 +23,11 @@ Writes:
   grid/exports/submissions.csv       one row per submission (audit log, feedback)
   grid/exports/SUMMARY.md            headline counts
 
+Someone who typed their participant ID on the Grid and already has a profile on file skips the
+"your culture" page; their submissions carry meta.profile_on_file = true and an empty participant
+block. Their attributes are filled in here from their latest profile: an earlier Grid submission
+or their Taboo form submission (submissions/<user_id>/*.json).
+
 If a participant answers the same taboo more than once (e.g. a retry with a new device),
 only their latest answer counts in the summaries; responses.csv keeps every row and marks
 the one that counts with is_latest = 1. Answers on the old yes / no scale (schema 1, from
@@ -39,6 +44,7 @@ from statistics import mean, pstdev
 
 ROOT = Path(__file__).resolve().parent.parent
 SUB = ROOT / "grid" / "submissions"
+PHASE1_SUB = ROOT / "submissions"
 OUT = ROOT / "grid" / "exports"
 CATALOG = ROOT / "grid" / "taboos.csv"
 
@@ -68,6 +74,24 @@ def load():
             print(f"skip {f}: {e}", file=sys.stderr)
     records.sort(key=lambda r: r.get("received_at", ""))
     return records
+
+
+def load_profiles(grid_records):
+    """user_id -> latest profile that has a country, from the Taboo form and the Grid."""
+    dated = []
+    for f in PHASE1_SUB.glob("*/*.json"):
+        try:
+            r = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        dated.append(r)
+    dated += grid_records
+    profiles = {}
+    for r in sorted(dated, key=lambda r: r.get("received_at", "")):
+        p = r.get("participant") or {}
+        if p.get("country"):
+            profiles[r.get("user_id")] = p
+    return profiles
 
 
 def load_catalog():
@@ -111,6 +135,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     records = load()
     catalog = load_catalog()
+    profiles = load_profiles(records)
 
     # Latest answer per (participant, taboo); records are sorted oldest first.
     latest = {}
@@ -123,6 +148,8 @@ def main():
     old_scale = 0
     for r in records:
         p, m, uid, sid = r.get("participant", {}), r.get("meta", {}), r.get("user_id", ""), r.get("submission_id")
+        if not p.get("country"):  # profile on file: use the one they gave before
+            p = profiles.get(uid, p)
         for x in r.get("responses", []):
             tid, ans = x.get("taboo_id"), x.get("answer")
             is_latest = latest.get((uid, tid)) == sid

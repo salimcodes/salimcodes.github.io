@@ -64,6 +64,7 @@
   function blankState() {
     return {
       v: 1, lang: null, uid: null, consent: null, imported: false, noImport: false,
+      profileOnFile: false, // typed an ID that already has a profile in the backend: skip "your culture"
       profile: blankProfile(),
       order: [],     // this participant's random order of taboo ids
       round: [],     // ids shown in the current round
@@ -207,7 +208,8 @@
   });
 
   /* ---------------------------------------------------------- step 0: consent */
-  const hasProfile = () => !!(S.profile.country && (S.profile.languages || []).length);
+  const hasLocalProfile = () => !!(S.profile.country && (S.profile.languages || []).length);
+  const hasProfile = () => hasLocalProfile() || !!S.profileOnFile;
   function initWelcome() {
     const known = S.uid && S.consent && hasProfile();
     $("#returning").hidden = !known;
@@ -237,7 +239,18 @@
     renderImportedNote();
     toast("✓");
   });
-  $("#consentForm").addEventListener("submit", (e) => {
+  // Ask the relay whether an ID typed by the person already has a profile on file. Yes / no only.
+  async function profileOnFile(uid) {
+    if (!ENDPOINT) return false;
+    try {
+      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(ENDPOINT + "?action=known&uid=" + encodeURIComponent(uid), { method: "GET", signal: ctl.signal });
+      clearTimeout(timer);
+      const d = await r.json();
+      return !!(d && d.ok && d.known);
+    } catch (e) { return false; } // unsure: just ask for the profile
+  }
+  $("#consentForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     const allOk = ["c_age", "c_read", "c_sensitive", "c_share"].every((n) => f.elements[n].checked);
@@ -250,13 +263,20 @@
       if (id !== S.uid) {
         // A different person from the one whose profile we imported: don't keep their answers.
         if (S.imported) { S.profile = blankProfile(); S.imported = false; }
-        S.uid = id;
+        S.uid = id; S.profileOnFile = false;
       }
     }
     err.hidden = true;
+    const btn = f.querySelector('[type="submit"]');
+    if (typed && !hasProfile()) {
+      if (btn) btn.disabled = true;
+      S.profileOnFile = await profileOnFile(S.uid);
+      if (btn) btn.disabled = false;
+    }
     if (!S.uid) S.uid = newUid();
     S.consent = { age: true, read: true, sensitive: true, share: true, at: nowISO(), form_version: CFG.FORM_VERSION };
-    go(1);
+    if (hasProfile()) S.maxStep = Math.max(S.maxStep, 1); // profile already known: straight to the taboos
+    go(hasProfile() ? 2 : 1);
   });
 
   /* ---------------------------------------------------------- step 1: your culture */
@@ -419,7 +439,7 @@
   let lastAnswerTs = Date.now();
 
   function renderGrid() {
-    $("#cultureLine").textContent = cultureSummary();
+    $("#cultureLine").textContent = hasLocalProfile() ? cultureSummary() : t("profileOnFile", { id: S.uid });
     const n = S.round.length;
     const empty = !n;
     $("#gridWrap").hidden = empty;
@@ -577,6 +597,7 @@
         round: (S.rounds || 0) + 1,
         batch_size: BATCH,
         imported_from_taboo_form: !!S.imported,
+        profile_on_file: !!S.profileOnFile && !hasLocalProfile(), // empty participant block: profile is in the backend
         started_at: S.roundStartedAt || S.startedAt,
         submitted_at: nowISO(),
         duration_sec: Math.round((Date.now() - new Date(S.roundStartedAt || S.startedAt).getTime()) / 1000),
