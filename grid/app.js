@@ -12,9 +12,10 @@
   const ARCHIVE = "afritaboo.grid.archive.v1";
   const TABOO_FORM_KEY = "afritaboo.v1"; // the Phase 1 form on the same site: reuse its ID and profile
   const BATCH = Math.max(0, Number(CFG.BATCH_SIZE) || 0);
-  // Five-point norm scale (most forbidden → most expected), plus "unsure" kept apart from it.
+  // Five-point norm scale (most forbidden → most expected). There is no "Not sure" option; the backend
+  // still accepts "unsure" for older answers.
   const SCALE = ["strongly_forbidden", "frowned_upon", "neutral", "encouraged", "expected"];
-  const ANSWERS = [...SCALE, "unsure"];
+  const ANSWERS = [...SCALE];
   const ANSWER_KEY = {
     strongly_forbidden: "ansForbidden", frowned_upon: "ansFrowned", neutral: "ansNeutral",
     encouraged: "ansEncouraged", expected: "ansExpected", unsure: "ansUnsure"
@@ -459,7 +460,6 @@
         <fieldset class="grid-q">
           <legend>${q}</legend>
           <div class="grid-scale">${SCALE.map(radio).join("")}</div>
-          <div class="grid-unsure">${radio("unsure")}</div>
         </fieldset>
       </li>`;
     }).join("");

@@ -9,9 +9,8 @@ Live at `https://salimoyinlola.com/grid/` once pushed. It's a static page with n
 | No expectation (neutral) | `neutral` | 0 |
 | Encouraged | `encouraged` | +1 |
 | Expected | `expected` | +2 |
-| Not sure | `unsure` | none (kept off the scale) |
 
-"Not sure" sits apart from the five-point scale. Every item needs an answer, so it gives people an option when they don't know.
+There is no "Not sure" option: every item needs one of the five answers, and people are asked to go with their best guess. (The relay and exports still accept `unsure`, so any older answers are kept, off the scale.)
 
 Answers go to the **same private repository as the Taboo form** ([`salimcodes/AfriTabooBench`](https://github.com/salimcodes/AfriTabooBench)) through the **same Apps Script relay** (`../taboo/backend/Code.gs`). They are kept in their own `grid/` folder there:
 
@@ -59,7 +58,7 @@ To drop a taboo once people have answered it, add `retired: true` to it rather t
 
 - **Rounds.** Each round shows up to `BATCH_SIZE` taboos (15 per set, set in `config.js`; `0` shows every taboo at once). After each set, people choose "Keep going" or "Finish here". On phones the set shows one taboo at a time, and tapping an answer moves to the next. After submitting, people can do another round with taboos they haven't seen. Each taboo is shown to a participant only once.
 - **Random order per person.** Each participant gets their own shuffled order, kept on their device, so position effects average out and the taboos are covered evenly. When you add taboos later, they're added to the end of each person's queue in random order.
-- **Every item needs an answer.** "Not sure" is always available, so nobody is forced to guess.
+- **Every item needs an answer** on the five-point scale; there is no "Not sure" option.
 - **Old answers.** Answers saved on a device under the old yes / no scale are dropped when the round loads.
 - **Linked to the Taboo form.** If someone already did the Taboo form on the same device, Grid picks up their participant ID and profile (they still give consent again) and tells them so. `?uid=AT-XXXX-XX` pre-fills an ID.
 - **Same offline safety as the Taboo form:** autosave, an outbox that retries failed submissions, submission IDs so retries never duplicate, and a honeypot field against bots.
