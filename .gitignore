@@ -3,3 +3,6 @@ audio/
 
 # Phase 1 exports with participant attributes (ethnicity, religion): never commit
 grid/*.csv
+
+# Grid review and analysis: built from the Phase 1 export, includes contributors' country and religion
+grid/review/

@@ -144,6 +144,12 @@
   /* ---------------------------------------------------------- taboo items */
   const ACTIVE = (TAB.items || []).filter((x) => x && x.id && !x.retired && (x.text || x.en || x.fr || x.ar));
   const ITEM = new Map(ACTIVE.map((x) => [String(x.id), x]));
+  // Attention checks: each set shows one of these twice, the second time keyed "<id>#repeat", so we
+  // can see whether people answer the same taboo the same way. The repeat is sent with that key.
+  const REPEAT = "#repeat";
+  const CHECKS = (TAB.checks || []).map(String).filter((id) => ITEM.has(id));
+  const baseId = (key) => String(key).replace(REPEAT, "");
+  const itemOf = (key) => ITEM.get(baseId(key));
   function itemText(x) {
     // Each taboo has one text shown in every interface language (English, or its French / Arabic original).
     if (x.text) return { text: x.text, lang: x.lang || "en" };
@@ -159,19 +165,29 @@
   const pendingIds = () => S.order.filter((id) => !S.done[id]);
   function ensureRound() {
     syncOrder();
-    S.round = S.round.filter((id) => ITEM.has(id) && !S.done[id]);
+    S.round = S.round.filter((id) => ITEM.has(baseId(id)) && !S.done[id]);
     // Drop answers for items no longer in the round, and any saved on an older answer scale.
     for (const id of Object.keys(S.answers)) if (!S.round.includes(id) || !ANSWERS.includes(S.answers[id].answer)) delete S.answers[id];
     if (!S.round.length) {
-      const p = pendingIds();
-      S.round = BATCH ? p.slice(0, BATCH) : p;
+      S.round = newRound(pendingIds());
       S.answers = {}; S.roundStartedAt = S.round.length ? nowISO() : null; S.feedback = "";
-    } else if (!BATCH || S.round.length < BATCH) {
-      // A round saved under a smaller BATCH_SIZE (or before taboos were added): top it up.
-      const inRound = new Set(S.round);
-      const extra = pendingIds().filter((id) => !inRound.has(id));
-      S.round.push(...(BATCH ? extra.slice(0, BATCH - S.round.length) : extra));
     }
+  }
+  // One set: BATCH_SIZE taboos in this person's random order, one of them an attention check that is
+  // shown again later in the set. The check sits in the first third, its repeat in the last third.
+  function newRound(p) {
+    const check = CHECKS.find((id) => p.includes(id));
+    const others = p.filter((id) => !CHECKS.includes(id));
+    const take = BATCH ? BATCH - (check ? 1 : 0) : others.length;
+    const round = others.slice(0, take);
+    // Last set: any checks still unused join it as ordinary taboos, so every taboo is seen.
+    if (others.length <= take) round.push(...CHECKS.filter((id) => p.includes(id) && id !== check));
+    if (!check) return round;
+    const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const n = round.length;
+    round.splice(rand(0, Math.floor(n / 3)), 0, check);
+    round.splice(rand(Math.ceil((2 * (n + 1)) / 3), n + 1), 0, check + REPEAT);
+    return round;
   }
 
   /* ---------------------------------------------------------- navigation */
@@ -453,7 +469,7 @@
     }
     const q = esc(t("question"));
     $("#gridList").innerHTML = S.round.map((id, i) => {
-      const it = ITEM.get(id), tx = itemText(it), a = S.answers[id];
+      const it = itemOf(id), tx = itemText(it), a = S.answers[id];
       const radio = (v) => `<label><input type="radio" name="g_${esc(id)}" value="${v}"${a && a.answer === v ? " checked" : ""}/><span>${esc(t(ANSWER_KEY[v]))}</span></label>`;
       return `<li class="grid-item${a ? " answered" : ""}" data-id="${esc(id)}" data-i="${i}">
         <p class="grid-text" lang="${tx.lang}" dir="auto">${esc(tx.text)}</p>
@@ -526,7 +542,7 @@
     const input = e.target; if (input.type !== "radio") return;
     const li = input.closest(".grid-item"), id = li.dataset.id;
     const prev = S.answers[id], now = Date.now();
-    const tx = itemText(ITEM.get(id));
+    const tx = itemText(itemOf(id));
     S.answers[id] = {
       answer: input.value,
       lang: tx.lang,
@@ -577,7 +593,7 @@
         gender: p.gender || ""
       },
       responses: S.round.map((id, i) => {
-        const a = S.answers[id], it = ITEM.get(id);
+        const a = S.answers[id], it = itemOf(id);
         return {
           taboo_id: id,
           answer: a.answer,
