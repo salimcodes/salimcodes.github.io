@@ -48,7 +48,7 @@ ANSWERS = list(SCALE) + ["unsure"]
 P_FIELDS = ["country", "country_other", "years_in_country", "ethnic_groups", "ethnic_prefer_not", "languages",
             "first_language", "religions", "religion_detail", "religion_raised", "region", "age_band", "settlement", "gender"]
 R_FIELDS = ["answer", "scale_value", "shown_lang", "shown_text", "position", "sec", "changes", "answered_at"]
-CAT_FIELDS = ["text_en", "text", "text_language", "source_type", "primary_theme", "belongs_to", "strength"]
+CAT_FIELDS = ["grid_text", "text_en", "text", "text_language", "source_type", "primary_theme", "belongs_to", "strength"]
 
 
 def j(v):
@@ -163,8 +163,8 @@ def main():
 
     write_csv(OUT / "taboo_summary.csv", ["taboo_id"] + CAT_FIELDS + COUNT_COLS + ["n_countries"],
               [[tid] + [cat(tid, k) for k in CAT_FIELDS] + counts_row(by_taboo[tid]) + [n_countries[tid]] for tid in all_ids])
-    write_csv(OUT / "taboo_by_country.csv", ["taboo_id", "text_en", "belongs_to", "country"] + COUNT_COLS,
-              [[tid, cat(tid, "text_en"), cat(tid, "belongs_to"), ctry] + counts_row(c)
+    write_csv(OUT / "taboo_by_country.csv", ["taboo_id", "grid_text", "text_en", "belongs_to", "country"] + COUNT_COLS,
+              [[tid, cat(tid, "grid_text"), cat(tid, "text_en"), cat(tid, "belongs_to"), ctry] + counts_row(c)
                for (tid, ctry), c in sorted(by_taboo_country.items())])
     write_csv(OUT / "participants.csv",
               ["user_id", "first_seen", "last_seen", "n_submissions", "n_responses"] + P_FIELDS + ["ref", "imported_from_taboo_form"],
@@ -204,7 +204,7 @@ def main():
         table("Participants by country", by_country, "participants"),
         "### Least-answered taboos", "",
         "| taboo_id | text | answers |", "|---|---|---:|",
-        *[f"| {tid} | {cat(tid, 'text_en')[:80].replace('|', '/')} | {sum(by_taboo[tid].values())} |" for tid in coverage[:15]], "",
+        *[f"| {tid} | {(cat(tid, 'grid_text') or cat(tid, 'text_en'))[:80].replace('|', '/')} | {sum(by_taboo[tid].values())} |" for tid in coverage[:15]], "",
     ]
     (OUT / "SUMMARY.md").write_text("\n".join(summary), encoding="utf-8")
     print(f"{len(records)} submissions, {len(participants)} participants, {len(resp_rows)} responses, "
