@@ -14,9 +14,9 @@ window.AFRITABOO_GRID_CONFIG = {
   CONTACT_EMAIL: "",
 
   // Bump when you change questions, so rows can be traced to a form version.
-  FORM_VERSION: "grid-2026.12.11",
+  FORM_VERSION: "grid-2026.12.11b",
 
-  // The sets themselves are fixed in taboos.js (3 sets: 30, 29 and 29 taboos, the same for everyone,
+  // The sets themselves are fixed in taboos.js (2 sets: 50 then 38 taboos, the same for everyone,
   // shuffled per person, each with one attention check shown twice). Each set is sent when it's finished;
   // people then choose "Keep going" or "Finish here". BATCH_SIZE only sizes the sets for any taboos
   // added later that are in no fixed set.

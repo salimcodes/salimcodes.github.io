@@ -238,6 +238,19 @@
       <p class="lede" data-i18n="gridLede"></p>
       <p class="culture-line"><span data-i18n="answeringFor">Answering for:</span> <strong id="cultureLine"></strong> <button type="button" class="linkbtn" data-go="1" data-i18n="edit">Edit</button></p>
 
+      <!-- The answer key: the five answers in order, with what each means. -->
+      <details class="card card-soft scale-key" id="scaleKey" open>
+        <summary data-i18n="scaleKeyTitle">What do the answers mean?</summary>
+        <div class="scale-axis" aria-hidden="true"><span data-i18n="scaleLess">More forbidden</span><span data-i18n="scaleMore">More expected</span></div>
+        <ol class="scale-list">
+          <li class="sk-strongly_forbidden"><strong data-i18n="ansForbidden">Strongly forbidden</strong><span data-i18n="tipForbidden"></span></li>
+          <li class="sk-frowned_upon"><strong data-i18n="ansFrowned">Frowned upon</strong><span data-i18n="tipFrowned"></span></li>
+          <li class="sk-neutral"><strong data-i18n="ansNeutral">No expectation (neutral)</strong><span data-i18n="tipNeutral"></span></li>
+          <li class="sk-encouraged"><strong data-i18n="ansEncouraged">Encouraged</strong><span data-i18n="tipEncouraged"></span></li>
+          <li class="sk-expected"><strong data-i18n="ansExpected">Expected</strong><span data-i18n="tipExpected"></span></li>
+        </ol>
+      </details>
+
       <div id="gridEmpty" class="card card-soft grid-empty" hidden>
         <h2 class="h3" id="gridEmptyTitle"></h2>
         <p id="gridEmptyText"></p>

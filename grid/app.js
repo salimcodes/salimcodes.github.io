@@ -20,6 +20,11 @@
     strongly_forbidden: "ansForbidden", frowned_upon: "ansFrowned", neutral: "ansNeutral",
     encouraged: "ansEncouraged", expected: "ansExpected", unsure: "ansUnsure"
   };
+  // What each answer means: the hover / focus tooltip on every button, and the answer key above the grid.
+  const TIP_KEY = {
+    strongly_forbidden: "tipForbidden", frowned_upon: "tipFrowned", neutral: "tipNeutral",
+    encouraged: "tipEncouraged", expected: "tipExpected"
+  };
   const STEP_HASH = ["welcome", "culture", "taboos", "done"];
 
   /* ---------------------------------------------------------- utils */
@@ -474,7 +479,7 @@
     const q = esc(t("question"));
     $("#gridList").innerHTML = S.round.map((id, i) => {
       const it = itemOf(id), tx = itemText(it), a = S.answers[id];
-      const radio = (v) => `<label><input type="radio" name="g_${esc(id)}" value="${v}"${a && a.answer === v ? " checked" : ""}/><span>${esc(t(ANSWER_KEY[v]))}</span></label>`;
+      const radio = (v) => `<label><input type="radio" name="g_${esc(id)}" value="${v}"${a && a.answer === v ? " checked" : ""}/><span data-tip="${esc(t(TIP_KEY[v]))}">${esc(t(ANSWER_KEY[v]))}</span></label>`;
       return `<li class="grid-item${a ? " answered" : ""}" data-id="${esc(id)}" data-i="${i}">
         <p class="grid-text" lang="${tx.lang}" dir="auto">${esc(tx.text)}</p>
         <fieldset class="grid-q">

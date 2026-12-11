@@ -26,8 +26,9 @@ Outputs
 
 Only Phase 1 rows whose Pick is "Y" or "Y (NC)" are used. Every one of them must have a decision in
 grid_items.csv: a picked taboo with no row is shown with its English text and reported as undecided.
-Sets: the items are split into N_SETS fixed sets, the same for everyone and done in the same order.
-Items are dealt out by main category, so each set gets a similar mix; attention check i goes to set i.
+Sets: the items are split into fixed sets of SET_SIZES (the last set takes the rest), the same for
+everyone and done in the same order. Items are dealt out by main category, in proportion to each set's
+size, so each set gets a similar mix; attention check i goes to set i.
 The page shuffles the order inside a set for each person.
 SET_VERSION is a content hash, so re-run after any change and bump nothing by hand.
 Standard library only.
@@ -45,7 +46,7 @@ ITEMS_IN = ROOT / "grid" / "tools" / "grid_items.csv"
 JS_OUT = ROOT / "grid" / "taboos.js"
 DATA = ROOT / "taboo" / "backend" / "data-repo" / "grid"
 REVIEW = ROOT / "grid" / "review"
-N_SETS = 3
+SET_SIZES = [50]  # taboos in each set; one more set takes whatever is left (88 taboos: 50 + 38)
 
 # Taboo-level columns copied into the data-repo files. No user_id, submission_id or p_* columns:
 # taboo/backend/data-repo/ sits in this public repo.
@@ -140,21 +141,20 @@ def main(src):
 
     # Fixed sets: deal the non-check items out by main category (largest categories first), so each
     # set gets a similar mix; set i also gets attention check i. Deterministic: same input, same sets.
-    sets = [[] for _ in range(N_SETS)]
+    rest = len(shown) - sum(SET_SIZES)
+    targets = SET_SIZES + ([rest] if rest > 0 else [])
+    sets = [[] for _ in targets]
     for i, c in enumerate(checks):
-        sets[i % N_SETS].append(c)
+        sets[i % len(sets)].append(c)
     by_cat = defaultdict(list)
     for d in shown:
         if d["item_id"] not in checks:
             by_cat[main_cat[d["item_id"]]].append(d["item_id"])
-    k = 0
     for cat in sorted(by_cat, key=lambda c: (-len(by_cat[c]), c)):
         for iid in sorted(by_cat[cat]):
-            # next set in turn, skipping a set that is already larger than the others
-            while len(sets[k % N_SETS]) > min(map(len, sets)):
-                k += 1
-            sets[k % N_SETS].append(iid)
-            k += 1
+            # the set that is least full for its size, among those not yet full
+            open_ = [i for i in range(len(sets)) if len(sets[i]) < targets[i]] or list(range(len(sets)))
+            sets[min(open_, key=lambda i: (len(sets[i]) / targets[i], i))].append(iid)
 
     # ---- the page
     items = [{"id": d["item_id"], "lang": "en", "text": d["grid_text"] or english(by_id[d["sources"][0]])} for d in shown]
@@ -247,7 +247,7 @@ def main(src):
            (", ".join(f"`{t}`" for t in no_english) if no_english else "none."), ""]
     text_by_id = {it["id"]: it["text"] for it in items}
     rv += ["## Sets (the same for everyone, shuffled per person)", "",
-           f"{len(shown)} items in {N_SETS} fixed sets, dealt out by main category. Everyone does set 1 first, then 2, then 3, "
+           f"{len(shown)} items in {len(sets)} fixed sets, dealt out by main category. Everyone does set 1 first, then set 2, "
            "and sees the same taboos in each set, in their own random order. Each set also shows its attention check a second time.", ""]
     for i, st in enumerate(sets):
         mix = Counter(main_cat[x] for x in st)
