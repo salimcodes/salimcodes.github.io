@@ -61,7 +61,7 @@ ANSWERS = list(SCALE) + ["unsure"]
 P_FIELDS = ["country", "country_other", "years_in_country", "ethnic_groups", "ethnic_prefer_not", "languages",
             "first_language", "religions", "religion_detail", "religion_raised", "region", "age_band", "settlement", "gender"]
 R_FIELDS = ["answer", "scale_value", "shown_lang", "shown_text", "position", "sec", "changes", "answered_at"]
-CAT_FIELDS = ["grid_text", "category", "categories", "text_en", "cultures", "belongs_to", "source_taboo_ids", "n_sources",
+CAT_FIELDS = ["grid_text", "set", "category", "categories", "text_en", "cultures", "belongs_to", "source_taboo_ids", "n_sources",
               "attention_check", "source_type", "strength"]
 
 

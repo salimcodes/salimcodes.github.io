@@ -173,15 +173,19 @@
       S.answers = {}; S.roundStartedAt = S.round.length ? nowISO() : null; S.feedback = "";
     }
   }
-  // One set: BATCH_SIZE taboos in this person's random order, one of them an attention check that is
-  // shown again later in the set. The check sits in the first third, its repeat in the last third.
+  // Fixed sets (taboos.js `sets`): everyone gets the same taboos in set 1, then set 2, then set 3,
+  // each shuffled into this person's own random order. Set i holds attention check i, which is shown
+  // twice: once in the first third of the set and again in the last third, as "<id>#repeat".
+  // Taboos added later that are in no set come last, BATCH_SIZE at a time.
+  const SETS = (TAB.sets || []).map((st) => st.map(String).filter((id) => ITEM.has(id))).filter((st) => st.length);
   function newRound(p) {
-    const check = CHECKS.find((id) => p.includes(id));
-    const others = p.filter((id) => !CHECKS.includes(id));
-    const take = BATCH ? BATCH - (check ? 1 : 0) : others.length;
-    const round = others.slice(0, take);
-    // Last set: any checks still unused join it as ordinary taboos, so every taboo is seen.
-    if (others.length <= take) round.push(...CHECKS.filter((id) => p.includes(id) && id !== check));
+    const pending = new Set(p);
+    const set = SETS.find((st) => st.some((id) => pending.has(id)));
+    const inSets = new Set(SETS.flat());
+    const ids = set ? set.filter((id) => pending.has(id))
+      : (BATCH ? p.filter((id) => !inSets.has(id)).slice(0, BATCH) : p.filter((id) => !inSets.has(id)));
+    const check = set && CHECKS.find((id) => ids.includes(id));
+    const round = shuffle(ids.filter((id) => id !== check));
     if (!check) return round;
     const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const n = round.length;

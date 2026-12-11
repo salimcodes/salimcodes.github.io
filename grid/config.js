@@ -14,11 +14,12 @@ window.AFRITABOO_GRID_CONFIG = {
   CONTACT_EMAIL: "",
 
   // Bump when you change questions, so rows can be traced to a form version.
-  FORM_VERSION: "grid-2026.12.10",
+  FORM_VERSION: "grid-2026.12.11",
 
-  // Taboos per set. 88 taboos = 3 sets of 30, 30 and 28, plus one attention check shown a second time in
-  // each set (so 31, 31, 29 cards). Each person gets their own random order. Each set is sent when it's finished; people then choose
-  // "Keep going" or "Finish here". 0 = one set with every taboo.
+  // The sets themselves are fixed in taboos.js (3 sets: 30, 29 and 29 taboos, the same for everyone,
+  // shuffled per person, each with one attention check shown twice). Each set is sent when it's finished;
+  // people then choose "Keep going" or "Finish here". BATCH_SIZE only sizes the sets for any taboos
+  // added later that are in no fixed set.
   BATCH_SIZE: 30,
 
   // Show the "N answers so far" counter on the welcome screen.
