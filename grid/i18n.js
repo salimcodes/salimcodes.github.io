@@ -30,7 +30,7 @@ window.AFRITABOO_GRID_I18N = {
     infoBody:
       "<p><strong>Who we are.</strong> Researchers preparing a study for the AfricaNLP workshop on how well large language models (AI chatbots) understand African cultural taboos.</p>" +
       "<p><strong>What you will do.</strong> Answer a few questions about your cultural background, then go through a list of taboos that other people have shared. For each one, say how your culture sees it, from “strongly forbidden” to “expected”, or “not sure”.</p>" +
-      "<p><strong>What we collect.</strong> Your answers and a random participant ID. We do <em>not</em> ask for your name, email, or contact details. Questions about ethnic group and religion let us study which groups share which taboos; you can always choose “prefer not to say”.</p>" +
+      "<p><strong>What we collect.</strong> Your answers and a random participant ID. We do <em>not</em> ask for your name, email, or contact details. Questions about ethnic group and religion let us study which groups share which taboos. Your ethnic group is required; for religion you can choose “prefer not to say”.</p>" +
       "<p><strong>How it is used.</strong> Results are reported at group level only. Answers may be released as an open research dataset, with background details grouped so that no individual can be identified. AI models will be tested against the dataset.</p>" +
       "<p><strong>Your rights.</strong> Taking part is voluntary. You can skip a round, stop at any time, or ask for your data to be removed by quoting your participant ID.</p>",
     contact: "Questions or withdrawal requests:",
@@ -58,7 +58,7 @@ window.AFRITABOO_GRID_I18N = {
     countryOtherPh: "Please specify",
     yearsIn: "How much of your life have you lived in that country?",
     yearsAll: "All or most", yearsHalf: "About half", yearsLess: "Less than half", yearsNever: "Never lived there (diaspora)",
-    ethnic: "Ethnic group(s)",
+    ethnic: "Tribe / ethnic group(s)",
     ethnicPh: "Start typing, press Enter to add",
     ethnicHint: "Add more than one if you have mixed heritage. You can be specific (a sub-group or clan) or general.",
     preferNot: "Prefer not to say",
@@ -87,7 +87,7 @@ window.AFRITABOO_GRID_I18N = {
     edit: "Edit",
     errCountry: "Please choose the country whose culture you identify with.",
     errCountryOther: "Please specify the country.",
-    errEthnic: "Please add at least one ethnic group, or tick “prefer not to say”.",
+    errEthnic: "Please add your ethnic group / tribe (at least one).",
     errLang: "Please add at least one language you speak.",
     errReligion: "Please choose at least one option for religion (you can choose “prefer not to say”).",
     pendingTagAdded: "We added “{v}” that you had typed.",
@@ -175,7 +175,7 @@ window.AFRITABOO_GRID_I18N = {
     infoBody:
       "<p><strong>Qui sommes-nous.</strong> Des chercheurs préparant une étude pour l'atelier AfricaNLP sur la façon dont les grands modèles de langage (chatbots IA) comprennent les tabous culturels africains.</p>" +
       "<p><strong>Ce que vous ferez.</strong> Répondre à quelques questions sur votre origine culturelle, puis parcourir une liste de tabous partagés par d'autres personnes. Pour chacun, dites comment votre culture le voit, de « strictement interdit » à « attendu », ou « je ne sais pas ».</p>" +
-      "<p><strong>Ce que nous collectons.</strong> Vos réponses et un identifiant aléatoire. Nous ne demandons <em>pas</em> votre nom, e-mail ou coordonnées. Les questions sur le groupe ethnique et la religion permettent d'étudier quels groupes partagent quels tabous ; vous pouvez toujours répondre « je préfère ne pas répondre ».</p>" +
+      "<p><strong>Ce que nous collectons.</strong> Vos réponses et un identifiant aléatoire. Nous ne demandons <em>pas</em> votre nom, e-mail ou coordonnées. Les questions sur le groupe ethnique et la religion permettent d'étudier quels groupes partagent quels tabous. Le groupe ethnique est obligatoire ; pour la religion, vous pouvez répondre « je préfère ne pas répondre ».</p>" +
       "<p><strong>Utilisation.</strong> Les résultats sont présentés uniquement par groupe. Les réponses pourront être publiées dans un jeu de données ouvert, avec des informations regroupées pour qu'aucune personne ne soit identifiable. Des modèles d'IA seront testés sur ces données.</p>" +
       "<p><strong>Vos droits.</strong> La participation est volontaire. Vous pouvez sauter une série, arrêter à tout moment, ou demander la suppression de vos données en donnant votre identifiant.</p>",
     contact: "Questions ou demandes de retrait :",
@@ -203,7 +203,7 @@ window.AFRITABOO_GRID_I18N = {
     countryOtherPh: "Veuillez préciser",
     yearsIn: "Quelle part de votre vie avez-vous passée dans ce pays ?",
     yearsAll: "Toute ou presque", yearsHalf: "Environ la moitié", yearsLess: "Moins de la moitié", yearsNever: "Jamais (diaspora)",
-    ethnic: "Groupe(s) ethnique(s)",
+    ethnic: "Ethnie / groupe(s) ethnique(s)",
     ethnicPh: "Tapez puis Entrée pour ajouter",
     ethnicHint: "Ajoutez-en plusieurs si vous avez des origines mixtes. Vous pouvez être précis (sous-groupe, clan) ou général.",
     preferNot: "Je préfère ne pas répondre",
@@ -232,7 +232,7 @@ window.AFRITABOO_GRID_I18N = {
     edit: "Modifier",
     errCountry: "Veuillez choisir le pays à la culture duquel vous vous identifiez.",
     errCountryOther: "Veuillez préciser le pays.",
-    errEthnic: "Ajoutez au moins un groupe ethnique, ou cochez « je préfère ne pas répondre ».",
+    errEthnic: "Veuillez indiquer votre groupe ethnique / ethnie (au moins un).",
     errLang: "Ajoutez au moins une langue que vous parlez.",
     errReligion: "Choisissez au moins une option pour la religion (vous pouvez choisir « je préfère ne pas répondre »).",
     pendingTagAdded: "Nous avons ajouté « {v} » que vous aviez tapé.",

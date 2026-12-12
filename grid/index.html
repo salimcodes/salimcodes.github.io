@@ -149,14 +149,13 @@
           </div>
 
           <div class="field">
-            <label for="ethnicInput"><span data-i18n="ethnic">Ethnic group(s)</span> <b class="req">*</b></label>
+            <label for="ethnicInput"><span data-i18n="ethnic">Tribe / ethnic group(s)</span> <b class="req">*</b></label>
             <div class="tags" id="ethnicTags" data-name="ethnic_groups">
               <div class="tag-list"></div>
-              <input dir="auto" id="ethnicInput" type="text" list="ethnicList" autocomplete="off" data-i18n-ph="ethnicPh" placeholder="Start typing, press Enter to add" />
+              <input dir="auto" id="ethnicInput" type="text" aria-required="true" list="ethnicList" autocomplete="off" data-i18n-ph="ethnicPh" placeholder="Start typing, press Enter to add" />
               <datalist id="ethnicList"></datalist>
             </div>
             <p class="hint" data-i18n="ethnicHint"></p>
-            <label class="check check-sm"><input type="checkbox" id="ethnicPreferNot" name="ethnic_prefer_not" /> <span data-i18n="preferNot">Prefer not to say</span></label>
           </div>
 
           <div class="field">

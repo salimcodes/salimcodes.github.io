@@ -15,6 +15,8 @@ Inputs
                         Used by the analysis and the exports instead of the Phase 1 themes.
       source_taboo_ids  the Phase 1 taboo(s) behind it, "; "-separated (several = merged)
       attention_check   1 = planted twice in a set, to check people aren't answering at random
+      set               optional: the fixed set (1, 2 ...) the item is in. If every shown item has one, these
+                        sets are used as they are; if the column is empty, the items are dealt out automatically.
       note              why it was merged / split / removed, or what it was kept apart from
 
 Outputs
@@ -116,6 +118,26 @@ def table(title, counter, total, note=""):
     return out + [""]
 
 
+def deal_sets(shown, checks, main_cat):
+    """Fixed sets: deal the non-check items out by main category (largest categories first), so each
+    set gets a similar mix; set i also gets attention check i. Deterministic: same input, same sets."""
+    rest = len(shown) - sum(SET_SIZES)
+    targets = SET_SIZES + ([rest] if rest > 0 else [])
+    sets = [[] for _ in targets]
+    for i, c in enumerate(checks):
+        sets[i % len(sets)].append(c)
+    by_cat = defaultdict(list)
+    for d in shown:
+        if d["item_id"] not in checks:
+            by_cat[main_cat[d["item_id"]]].append(d["item_id"])
+    for cat in sorted(by_cat, key=lambda c: (-len(by_cat[c]), c)):
+        for iid in sorted(by_cat[cat]):
+            # the set that is least full for its size, among those not yet full
+            open_ = [i for i in range(len(sets)) if len(sets[i]) < targets[i]] or list(range(len(sets)))
+            sets[min(open_, key=lambda i: (len(sets[i]) / targets[i], i))].append(iid)
+    return sets
+
+
 def main(src):
     rows = [r for r in csv.DictReader(open(src, encoding="utf-8-sig")) if clean(r.get("taboo_id"))]
     by_id = {clean(r["taboo_id"]): r for r in rows}
@@ -141,22 +163,18 @@ def main(src):
     checks = [d["item_id"] for d in shown if d.get("attention_check") == "1"]
     main_cat = {d["item_id"]: (split(d.get("categories")) or ["~"])[0] for d in shown}
 
-    # Fixed sets: deal the non-check items out by main category (largest categories first), so each
-    # set gets a similar mix; set i also gets attention check i. Deterministic: same input, same sets.
-    rest = len(shown) - sum(SET_SIZES)
-    targets = SET_SIZES + ([rest] if rest > 0 else [])
-    sets = [[] for _ in targets]
-    for i, c in enumerate(checks):
-        sets[i % len(sets)].append(c)
-    by_cat = defaultdict(list)
-    for d in shown:
-        if d["item_id"] not in checks:
-            by_cat[main_cat[d["item_id"]]].append(d["item_id"])
-    for cat in sorted(by_cat, key=lambda c: (-len(by_cat[c]), c)):
-        for iid in sorted(by_cat[cat]):
-            # the set that is least full for its size, among those not yet full
-            open_ = [i for i in range(len(sets)) if len(sets[i]) < targets[i]] or list(range(len(sets)))
-            sets[min(open_, key=lambda i: (len(sets[i]) / targets[i], i))].append(iid)
+    # Sets pinned in grid_items.csv (the `set` column) win over the automatic deal below.
+    pinned = {d["item_id"]: d.get("set", "") for d in shown}
+    if all(v.strip().isdigit() for v in pinned.values()):
+        nums = sorted({int(v) for v in pinned.values()})
+        sets = [sorted(i for i, v in pinned.items() if int(v) == n) for n in nums]
+        checks = [c for st in sets for c in st if c in checks]  # check i is the one in set i
+        problems += [f"set {i + 1} has {sum(c in st for c in checks)} attention checks (expected 1)"
+                     for i, st in enumerate(sets) if sum(c in st for c in checks) != 1]
+    else:
+        if any(v.strip() for v in pinned.values()):
+            problems.append("some shown items have a `set` and some don't: dealing all of them out automatically")
+        sets = deal_sets(shown, checks, main_cat)
 
     # ---- the page
     items = [{"id": d["item_id"], "lang": "en", "text": d["grid_text"] or english(by_id[d["sources"][0]])} for d in shown]

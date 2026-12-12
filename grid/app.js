@@ -83,6 +83,7 @@
   let S = store.get(KEY, null);
   if (!S || S.v !== 1) S = blankState();
   S = Object.assign(blankState(), S);
+  S.profile.ethnic_prefer_not = false; // ethnic group / tribe is required
 
   const params = new URLSearchParams(location.search);
   if (params.get("ref")) S.ref = params.get("ref").slice(0, 60);
@@ -99,6 +100,7 @@
     S.profile = Object.assign(blankProfile(), JSON.parse(JSON.stringify(T.profile)));
     delete S.profile.residence; delete S.profile.residence_other;
     S.imported = true;
+    S.profile.ethnic_prefer_not = false; // no longer an option: ethnic group / tribe is required
     if (!S.lang && T.lang) S.lang = T.lang;
   }
   importFromTabooForm();
@@ -235,7 +237,7 @@
   });
 
   /* ---------------------------------------------------------- step 0: consent */
-  const hasLocalProfile = () => !!(S.profile.country && (S.profile.languages || []).length);
+  const hasLocalProfile = () => !!(S.profile.country && (S.profile.languages || []).length && (S.profile.ethnic_groups || []).length);
   const hasProfile = () => hasLocalProfile() || !!S.profileOnFile;
   function initWelcome() {
     const known = S.uid && S.consent && hasProfile();
@@ -381,7 +383,7 @@
   }
 
   const ethnicTags = TagInput($("#ethnicTags"), () => S.profile.ethnic_groups || [], (a) => (S.profile.ethnic_groups = a), {
-    max: 6, isDisabled: () => !!S.profile.ethnic_prefer_not, onChange: save
+    max: 6, onChange: save
   });
   const langTags = TagInput($("#langTags"), () => S.profile.languages || [], (a) => (S.profile.languages = a), {
     max: 8, firstBadge: true, onChange: save
@@ -392,7 +394,6 @@
     $("#uidDisplay").textContent = S.uid || "";
     renderProfileSelects();
     $("#countryOther").value = p.country_other || "";
-    $("#ethnicPreferNot").checked = !!p.ethnic_prefer_not;
     $("#religionDetail").value = p.religion_detail || "";
     $("#region").value = p.region || "";
     $("#ageBand").value = p.age_band || "";
@@ -407,7 +408,7 @@
     const p = S.profile, f = $("#profileForm");
     p.country = $("#country").value;
     p.country_other = p.country === "__other" ? $("#countryOther").value.trim() : "";
-    p.ethnic_prefer_not = $("#ethnicPreferNot").checked;
+    p.ethnic_prefer_not = false; // ethnic group / tribe is required
     p.religions = $$('input[name="religion"]:checked', f).map((x) => x.value);
     p.religion_detail = $("#religionDetail").value.trim();
     p.religion_raised = $("#religionRaised").value;
@@ -428,7 +429,6 @@
       else if (tgt.checked) boxes.forEach((b) => { if (excl.includes(b.value)) b.checked = false; });
     }
     if (tgt.id === "country") updateCountryDependent();
-    if (tgt.id === "ethnicPreferNot") { S.profile.ethnic_prefer_not = tgt.checked; ethnicTags.render(); }
     collectProfile(); save();
   });
   $("#profileForm").addEventListener("input", debounce(() => { collectProfile(); save(); }, 300));
@@ -443,7 +443,7 @@
     let focus = null;
     if (!p.country) { errs.push(t("errCountry")); focus = focus || $("#country"); }
     else if (p.country === "__other" && !p.country_other) { errs.push(t("errCountryOther")); focus = focus || $("#countryOther"); }
-    if (!p.ethnic_prefer_not && !(p.ethnic_groups || []).length) { errs.push(t("errEthnic")); focus = focus || $("#ethnicInput"); }
+    if (!(p.ethnic_groups || []).length) { errs.push(t("errEthnic")); focus = focus || $("#ethnicInput"); }
     if (!(p.languages || []).length) { errs.push(t("errLang")); focus = focus || $("#langInput"); }
     if (!(p.religions || []).length) { errs.push(t("errReligion")); focus = focus || $("#religionGrid input"); }
     const box = $("#profileError");
@@ -460,7 +460,7 @@
   const countryDisplay = (p = S.profile) => (p.country === "__other" ? p.country_other : p.country || "");
   function cultureSummary() {
     const p = S.profile;
-    const eth = p.ethnic_prefer_not ? "" : (p.ethnic_groups || []).join(", ");
+    const eth = (p.ethnic_groups || []).join(", ");
     return [eth, countryDisplay()].filter(Boolean).join(" · ") || t("notGiven");
   }
   let lastAnswerTs = Date.now();
@@ -591,7 +591,7 @@
         country: p.country === "__other" ? "Other" : p.country,
         country_other: p.country_other || "",
         years_in_country: p.years_in_country || "",
-        ethnic_groups: p.ethnic_prefer_not ? [] : (p.ethnic_groups || []),
+        ethnic_groups: p.ethnic_groups || [],
         ethnic_prefer_not: !!p.ethnic_prefer_not,
         languages: p.languages || [],
         first_language: (p.languages || [])[0] || "",
