@@ -156,7 +156,8 @@
   const baseId = (key) => String(key).replace(REPEAT, "");
   const itemOf = (key) => ITEM.get(baseId(key));
   function itemText(x) {
-    // Each taboo has one text shown in every interface language (English, or its French / Arabic original).
+    // Show the taboo in the interface language when a translation exists (fr / ar), else its main text.
+    if (x[LANG]) return { text: x[LANG], lang: LANG };
     if (x.text) return { text: x.text, lang: x.lang || "en" };
     for (const l of [LANG, "en", "fr", "ar"]) if (x[l]) return { text: x[l], lang: l };
     return { text: "", lang: "" };
@@ -555,6 +556,7 @@
     S.answers[id] = {
       answer: input.value,
       lang: tx.lang,
+      text: tx.text, // the exact wording they answered, in case they switch language before submitting
       at: nowISO(),
       sec: prev ? prev.sec : Math.round((now - lastAnswerTs) / 100) / 10,
       changes: prev ? prev.changes + 1 : 0
@@ -607,7 +609,7 @@
           taboo_id: id,
           answer: a.answer,
           shown_lang: a.lang,
-          shown_text: itemText(it).text,
+          shown_text: a.text || (a.lang && it[a.lang]) || it.text || itemText(it).text,
           scale_value: SCALE.includes(a.answer) ? SCALE.indexOf(a.answer) - 2 : null, // -2 strongly forbidden … +2 expected
           position: i + 1,
           sec: a.sec,

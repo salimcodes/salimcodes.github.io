@@ -42,7 +42,7 @@ The backend lives with the Taboo form: `../taboo/backend/Code.gs` (the relay, wh
 
 `taboos.js` holds the grid items: the Phase 1 taboos whose `Pick` is "Y" or "Y (NC)" (93), reworded and cleaned up into 88 items. It is generated, so don't edit it by hand. The decisions live in `tools/grid_items.csv`, one row per item:
 
-- **Actions, one at a time, in English:** "Eating eggs", "Sweeping at night". A taboo that names two acts is split in two (`<taboo_id>-1`, `-2`). Taboos given in another language use their English translation.
+- **Actions, one at a time, in English:** "Eating eggs", "Sweeping at night". A taboo that names two acts is split in two (`<taboo_id>-1`, `-2`). Taboos given in another language use their English translation. Each item also has French and Arabic wording (`grid_text_fr`, `grid_text_ar` in `tools/grid_items.csv`), shown when the page is in that language; every answer records the language and exact wording shown (`shown_lang`, `shown_text`).
 - **Similar taboos are merged** into one item, listing every Phase 1 taboo behind it in `source_taboo_ids`.
 - **Removed:** taboos whose act is a crime, violence or a violation of human rights (`action = remove`, with the reason).
 - **Attention checks:** items with `attention_check = 1` are shown twice in one set (see Rounds).
@@ -110,7 +110,7 @@ Participant IDs are shared with the Taboo form, so `grid/exports/*.csv` joins to
 ## Before launch
 
 - [x] Add the taboos to `taboos.js` (generated from the Phase 1 export).
-- [ ] Decide whether French and Arabic speakers should see the taboos translated. They are all shown in English for now.
+- [x] French and Arabic speakers see the taboos translated (from `grid_text_fr` / `grid_text_ar`). Have a native speaker check the wording.
 - [ ] Update the relay and the data repo (above), and send a test round.
 - [ ] Add `CONTACT_EMAIL` in `config.js`.
 - [ ] Have native speakers review the French (`i18n.js`) and Arabic (`i18n-ar.js`) text.

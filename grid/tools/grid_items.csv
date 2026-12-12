@@ -1,91 +1,91 @@
-﻿item_id,action,grid_text,categories,source_taboo_ids,attention_check,note
-3677d5df-654b-4e99-aa1f-d0a5722d4ec7,show,A man refusing his sister's children their mother's share of the family inheritance,family; gender; marriage,3677d5df-654b-4e99-aa1f-d0a5722d4ec7,0,
-2a4670da-7f74-446d-8741-47910d4efbce,show,A woman becoming a royal leader,gender; ceremony,2a4670da-7f74-446d-8741-47910d4efbce,0,
-994b3263-48ca-454f-b527-8b88fad54e84,show,Whistling in the evening,time; spirit,994b3263-48ca-454f-b527-8b88fad54e84,0,kept apart from 'Whistling' (any time): this one is only in the evening
-ac206f5d-c728-47a0-bc6e-172fa922075d,show,Sweeping at night,home; time; spirit,ac206f5d-c728-47a0-bc6e-172fa922075d,1,
-142cc931-b419-4453-9888-4dfa010f6d6d-1,show,Singing while bathing,body; speech,142cc931-b419-4453-9888-4dfa010f6d6d,0,split: singing / talking
-142cc931-b419-4453-9888-4dfa010f6d6d-2,show,Talking while bathing,body; speech,142cc931-b419-4453-9888-4dfa010f6d6d,0,split: singing / talking
-7872d36f-2f50-4ba2-92ad-a2af384206c7,show,Greeting an elder with the left hand,respect; gesture,7872d36f-2f50-4ba2-92ad-a2af384206c7,0,
-ebbc816b-c7ef-40d6-b6ce-1482b65ae317,show,Marrying an osu (outcast),marriage; family,ebbc816b-c7ef-40d6-b6ce-1482b65ae317,0,
-f80f6111-cb77-4c08-bbd9-0fbfdcfe4067,show,Asking for salt at night,food; time; spirit; hospitality,f80f6111-cb77-4c08-bbd9-0fbfdcfe4067,0,
-4301d13a-8f5d-4879-855e-df1bef0057b1,show,A woman eating an animal's testicles,food; gender,4301d13a-8f5d-4879-855e-df1bef0057b1,0,
-10725856-7217-4426-8ff5-71f53b1d5e37-1,show,Killing a snake that comes into the home,nature; home; spirit,10725856-7217-4426-8ff5-71f53b1d5e37,0,split: snake / bee
-10725856-7217-4426-8ff5-71f53b1d5e37-2,show,Killing a bee that comes into the home,nature; home; spirit,10725856-7217-4426-8ff5-71f53b1d5e37,0,split: snake / bee
-a1a2c873-1abc-4e70-a08f-bea14bf47b73,show,A woman who has borne a child seeing the initiates before their coming-out ceremony,ceremony; gender,a1a2c873-1abc-4e70-a08f-bea14bf47b73,0,
-ecda6e2f-8d4c-44cc-8c7e-f4b97a64dee0,show,Singing at night,time; speech; spirit,ecda6e2f-8d4c-44cc-8c7e-f4b97a64dee0,0,
-b5e28ea8-50fd-4c52-8037-d5efb125c83f,show,Whistling,spirit,b5e28ea8-50fd-4c52-8037-d5efb125c83f,0,kept apart from 'Whistling in the evening' and 'Whistling while cooking': this one is whistling at any time
-3561edb1-de14-4734-81df-d44d68226568,show,Leaving your shoes upside down,dress; home; spirit,3561edb1-de14-4734-81df-d44d68226568,0,
-51bbf4d3-c61f-4076-963d-dd9481d1073b,show,Eating pork,food; family; marriage,51bbf4d3-c61f-4076-963d-dd9481d1073b,0,
-ed20d92a-eba3-4836-b064-b57f5c9bd026,show,Going to the river at night,nature; time; spirit,ed20d92a-eba3-4836-b064-b57f5c9bd026,0,
-93f2615d-645f-4749-b391-ec30854a429f,show,Greeting an elder while standing,respect; gesture,93f2615d-645f-4749-b391-ec30854a429f,0,
-5dceebb7-3eb9-4920-8812-a34625bde16c,show,Taking a shower at night (around midnight),time; body; spirit,5dceebb7-3eb9-4920-8812-a34625bde16c,0,
-eec3e5c9-0f83-494f-a005-82e081406b38-1,show,A pregnant woman going out at night,pregnancy; time; spirit,eec3e5c9-0f83-494f-a005-82e081406b38,0,split: going out / mangoes
-eec3e5c9-0f83-494f-a005-82e081406b38-2,show,A pregnant woman eating mangoes,pregnancy; food,eec3e5c9-0f83-494f-a005-82e081406b38,0,split: going out / mangoes
-bbbf5a6d-ab83-485b-8af6-b0a5ac6fe456,show,"Marrying someone related to your family, even distantly",marriage; family,bbbf5a6d-ab83-485b-8af6-b0a5ac6fe456,0,
-c7d4cb34-6e69-4f93-9859-8b59cfe9fbdc,show,A man wearing a non-traditional hat in the presence of the King,dress; respect; gender; ceremony,c7d4cb34-6e69-4f93-9859-8b59cfe9fbdc,0,kept apart from 'A man wearing a hat at a funeral' and 'Greeting an elder with a hat on': different settings
-edb052df-2710-4e86-9f63-d35aa253bf6f,show,A teenage girl eating sheep offal (insides),food; gender,edb052df-2710-4e86-9f63-d35aa253bf6f,0,
-f8df7c2f-13d7-47cb-91fb-500c8b31921a,show,A teenage girl eating eggs,food; gender,f8df7c2f-13d7-47cb-91fb-500c8b31921a,0,
-efd8c8a6-bd75-4b7c-81cc-2585974432fd,show,A woman visiting the King with her head uncovered,dress; respect; gender,efd8c8a6-bd75-4b7c-81cc-2585974432fd,0,
-b1aae0ad-cbf6-45f6-9d4a-82519eb00568-1,show,A woman leaving her head uncovered at a funeral,death; dress; gender; ceremony,b1aae0ad-cbf6-45f6-9d4a-82519eb00568,0,split: women / men at funerals
-b1aae0ad-cbf6-45f6-9d4a-82519eb00568-2,show,A man wearing a hat at a funeral,death; dress; gender; ceremony,b1aae0ad-cbf6-45f6-9d4a-82519eb00568,0,split: women / men at funerals
-cc4720e1-c546-4cb0-9338-b75edff308e7,show,A child waiting for an elder to greet them first,respect; speech,cc4720e1-c546-4cb0-9338-b75edff308e7,0,kept apart from 'Greeting someone older than you before they greet you': the two say opposite things
-4e2bb7a5-598b-41b9-8110-ba1f82ea379d,show,A bride calling her father-in-law by his name,marriage; respect; speech; family,4e2bb7a5-598b-41b9-8110-ba1f82ea379d,0,
-fba6d7e6-93f5-4baf-88ed-2c6b1e584730,show,Washing clothes at night,time; home; dress,fba6d7e6-93f5-4baf-88ed-2c6b1e584730,0,
-7b3eb499-f943-45b6-8b8b-9fc362892433,show,A man making love to his wife after she has cheated,sex; marriage,7b3eb499-f943-45b6-8b8b-9fc362892433,0,
-ff61cb27-f490-477c-8f6c-46c5f8ca40e8,show,Offering a handshake to an elder before they offer theirs,respect; gesture,ff61cb27-f490-477c-8f6c-46c5f8ca40e8; 2813ce7d-46af-48c6-a638-2a63762e95b4,0,merged: two handshake-with-elders taboos
-e9c7b0c3-f6b9-4b16-9493-c7a137e56572,show,Eating snails,food,e9c7b0c3-f6b9-4b16-9493-c7a137e56572,0,kept apart from 'A pregnant woman eating snails': this one is everyone
-33ca66b0-b662-40b2-bb45-f0cef0719f2f,show,Eating with the left hand,food; gesture; respect,33ca66b0-b662-40b2-bb45-f0cef0719f2f,1,
-5a9e3636-a235-4875-b7fb-f134137ce1a2,show,Having sex before marriage,sex; marriage,5a9e3636-a235-4875-b7fb-f134137ce1a2,0,
-bd7cd037-f70e-4c93-845a-87a8782dc178,show,Having anal sex,sex,bd7cd037-f70e-4c93-845a-87a8782dc178,0,
-d5f6ddbb-4ba4-432a-bf55-447403255758,show,Having a same-sex relationship,sex; gender,d5f6ddbb-4ba4-432a-bf55-447403255758,0,
-4513455c-86cc-4939-ba84-60c2cc497605,show,Greeting someone older than you before they greet you,respect; speech,4513455c-86cc-4939-ba84-60c2cc497605,0,
-9d15843f-e105-4bc8-9768-711ff6c5ba78,show,Eating during a burial,death; food; ceremony,9d15843f-e105-4bc8-9768-711ff6c5ba78,0,
-d73cc37f-91f9-4eb6-954c-0e917eac8819,show,The groom's family doing the cooking during the dowry payment,marriage; food; family; ceremony; hospitality,d73cc37f-91f9-4eb6-954c-0e917eac8819,0,
-e3343ed1-915a-4c60-be0c-33d3517ae5f0,show,A pregnant woman walking in the sun without a safety pin on,pregnancy; spirit; dress,e3343ed1-915a-4c60-be0c-33d3517ae5f0,0,
-f7a39375-a2de-47c3-b1c2-2283e37b1a8f,show,Revealing your mother's name to strangers,family; speech,f7a39375-a2de-47c3-b1c2-2283e37b1a8f,0,Arabic original; English translation used
-bba06c33-167f-4bcc-b9cb-6d24194ab347,show,Eating dogs,food; nature,bba06c33-167f-4bcc-b9cb-6d24194ab347; e2a7fd27-6b7a-4b9a-a053-f03a6dccaa5a; 34b77096-7c32-4ca8-b99f-84329097456a,0,merged: three 'not eating dog' taboos
-ec7300b4-9f96-41e6-bce7-90b02ba364fd,show,Throwing away rice,food; spirit,ec7300b4-9f96-41e6-bce7-90b02ba364fd,0,
-bfab2cd5-afe0-4a6c-b7d2-196952eac66c,show,Shaking hands when saying goodbye,respect; gesture; spirit,bfab2cd5-afe0-4a6c-b7d2-196952eac66c,0,
-c3eef1c3-f6f7-4d3b-9816-b480f00d0c56,show,Parents burying their own children,death; family; ceremony,c3eef1c3-f6f7-4d3b-9816-b480f00d0c56,0,
-daaa62a5-1653-4b8d-9431-693e15b435b2,show,Marrying without the elders' consent,marriage; respect; family,daaa62a5-1653-4b8d-9431-693e15b435b2,0,
-679b0287-6279-48fa-912b-5d723780a070,show,Saying a coffin is beautiful,death; speech; spirit,679b0287-6279-48fa-912b-5d723780a070,0,
-859a8b01-012f-45e8-913a-1d1a081e21f6,show,Spitting right after walking past someone,respect; gesture,859a8b01-012f-45e8-913a-1d1a081e21f6,0,
-1d8c1a34-2ec1-4b9f-9397-617efb923d3a,show,A menstruating woman preparing food for others,body; food; gender,1d8c1a34-2ec1-4b9f-9397-617efb923d3a,0,
-9a7c5f18-70f0-4fe5-b9d4-3f9bab1769ae,show,Eating food directly from the pot,food; home; marriage,9a7c5f18-70f0-4fe5-b9d4-3f9bab1769ae; 08484773-a828-4cb4-96cd-42b9032e29e2,0,merged: two 'eating from the pot' taboos
-f91d542c-0839-4c67-ae4d-07ebd0e7329a,show,Sharing a meal with someone who is in mourning,death; food; hospitality,f91d542c-0839-4c67-ae4d-07ebd0e7329a,0,
-3f0a525a-5c27-4747-937d-6f59416db5d7,show,Eating in the dark,food; time; spirit,3f0a525a-5c27-4747-937d-6f59416db5d7,0,kept apart from 'Eating late at night': in the dark is not the same as late
-6b03f542-9c3a-478c-bc16-4262210d17fc,show,Eating kola nut before offering it to the elders,food; respect; hospitality,6b03f542-9c3a-478c-bc16-4262210d17fc,0,
-6919fbc4-97b3-41d0-9a24-80ba1ca61be4,show,A twin eating yam,food; family; spirit,6919fbc4-97b3-41d0-9a24-80ba1ca61be4,0,
-6998f48f-5a10-42f1-bb46-4bc2f7f1b400,show,Whistling while cooking,spirit; home,6998f48f-5a10-42f1-bb46-4bc2f7f1b400,0,
-b99ce785-1c2c-4e5a-acdf-e9fe6345b549,show,A pregnant woman eating snails,pregnancy; food,b99ce785-1c2c-4e5a-acdf-e9fe6345b549,0,
-97dba73f-30e8-4644-be07-ee12d81c9f1d,show,Leaving food on your plate,food; respect,97dba73f-30e8-4644-be07-ee12d81c9f1d,0,
-81a99348-c2f2-46d8-881f-4ae3f47f6542,show,A pregnant woman eating eggs,pregnancy; food,81a99348-c2f2-46d8-881f-4ae3f47f6542,0,
-26306c08-a16b-406c-8231-b6d6b0075d6c,show,Drinking coconut water,food; health,26306c08-a16b-406c-8231-b6d6b0075d6c,0,
-e2299e4e-de0a-436f-820e-de7cdf7e3047,show,A pregnant woman eating catfish,pregnancy; food; health,e2299e4e-de0a-436f-820e-de7cdf7e3047,0,
-9ff0c2ef-205d-4c91-8ccd-9f52e7198947,show,Eating late at night,food; time; spirit,9ff0c2ef-205d-4c91-8ccd-9f52e7198947,0,
-eb9d4877-6745-4174-9a65-180020b50409,show,Keeping dogs,nature; home,eb9d4877-6745-4174-9a65-180020b50409,0,
-65af3487-f173-4f5c-96a0-c79596e14ad6,show,Collecting rainwater,nature; home,65af3487-f173-4f5c-96a0-c79596e14ad6,0,
-1f336808-a3f0-43fe-b2c3-37ac7e66ae8e,show,Drinking rainwater,food; nature,1f336808-a3f0-43fe-b2c3-37ac7e66ae8e,0,kept apart from 'Collecting rainwater': drinking and collecting are separate acts
-e923ec8c-0670-4785-bcad-58a7b8873473,show,Greeting an elder with a hat on,respect; dress; gesture,e923ec8c-0670-4785-bcad-58a7b8873473; 318a9887-9bfc-482b-aa07-dbcdb9e6662f,0,merged: hat-greeting taboo (English) + first half of a French taboo
-a65d07a4-8ed8-4532-a53d-4fd0795cce4b,show,Standing in the doorway when entering someone's home,home; hospitality; spirit,a65d07a4-8ed8-4532-a53d-4fd0795cce4b,0,
-e30b6672-fccd-4502-a827-2234b44418e7,show,Pounding yam at night,food; time; spirit,e30b6672-fccd-4502-a827-2234b44418e7; 933f523d-c587-4eba-9657-23664898b89b,0,merged: two 'pounding at night' taboos (after 9pm / after 10pm)
-3b3ac3ba-6df3-45fd-b59a-e06b1b583cfe,show,Stepping on someone's feet,respect; gesture,3b3ac3ba-6df3-45fd-b59a-e06b1b583cfe,0,
-0f8cbee4-9927-4c8f-ba4e-2741fb8b99e5,show,Sitting on the family head's bed or chair without permission,respect; family; home,0f8cbee4-9927-4c8f-ba4e-2741fb8b99e5,0,
-44295618-2544-4089-9118-1cb3cc6d227c,show,Taking a pot off the stove while it is still covered,food; home,44295618-2544-4089-9118-1cb3cc6d227c,0,
-be5e2898-5ea6-49c0-bf25-be58cf7a14bd,show,Sitting with the sole of your foot facing someone's face,respect; gesture,be5e2898-5ea6-49c0-bf25-be58cf7a14bd,0,
-b9f28ec9-4d07-4ba5-924f-238cbae41c67,show,Going to the farm on a Thursday,spirit; time; nature,b9f28ec9-4d07-4ba5-924f-238cbae41c67,0,
-827a0f5c-589c-4316-9c07-4da8eeeeb92d,show,A woman getting pregnant outside marriage,pregnancy; sex; marriage,827a0f5c-589c-4316-9c07-4da8eeeeb92d,0,
-b79d709c-fd9a-451a-af05-eada42a8ed24,show,A woman dressing half-naked,dress; body; gender,b79d709c-fd9a-451a-af05-eada42a8ed24,0,
-318a9887-9bfc-482b-aa07-dbcdb9e6662f-2,show,A student wearing a hat in class,dress; respect,318a9887-9bfc-482b-aa07-dbcdb9e6662f,0,split from a French taboo (its first half merged into 'Greeting an elder with a hat on')
-ef48e185-a97d-4d1b-a128-8a595d1544bd,show,Calling an elder by their first name,respect; speech,ef48e185-a97d-4d1b-a128-8a595d1544bd; 4552fd4a-3587-408c-a9f6-63ecc600901c,0,merged: Malawian + French 'calling an elder by name' taboos
-04ead46d-f8ed-4f6d-9213-deb01b4db81e,show,A woman talking about sex in any form,sex; speech; gender,04ead46d-f8ed-4f6d-9213-deb01b4db81e,0,
-75f74398-8cda-4456-9b08-2b352a76a722,show,Contradicting an elder,respect; speech,75f74398-8cda-4456-9b08-2b352a76a722,0,
-a7d14106-561b-4f96-92d9-2699c5dc7f4c-1,show,A woman talking about what she endures in her marriage,marriage; speech; gender,a7d14106-561b-4f96-92d9-2699c5dc7f4c,0,split: talking about marriage / in-laws
-a7d14106-561b-4f96-92d9-2699c5dc7f4c-2,show,A woman going against her in-laws' wishes,marriage; family; respect,a7d14106-561b-4f96-92d9-2699c5dc7f4c,0,split: talking about marriage / in-laws
-63625e5d-ef6b-400b-8b87-56855d0ec8a0,show,Drinking palm wine (ẹmu),food,63625e5d-ef6b-400b-8b87-56855d0ec8a0,0,
-f0b7dfbf-7bb5-4c1a-a5b4-b45a01e515c6,show,Eating ìrú (fermented locust beans),food,f0b7dfbf-7bb5-4c1a-a5b4-b45a01e515c6,0,
-2f4c3090-d499-4f66-869e-2bac5b2911bb,show,Sleeping in the same bed before marriage,sex; marriage,2f4c3090-d499-4f66-869e-2bac5b2911bb,0,kept apart from 'Having sex before marriage': sharing a bed is a separate act
-8f9df8e1-bd1c-4cf2-a4bc-10de8d991d8d,show,Eating while walking,food; respect; gesture,8f9df8e1-bd1c-4cf2-a4bc-10de8d991d8d,0,
-a14b67ef-194d-4f68-b312-08b5e1fd998b,show,Eating eggs,food; marriage,a14b67ef-194d-4f68-b312-08b5e1fd998b,0,kept apart from 'A teenage girl eating eggs' and 'A pregnant woman eating eggs': different people
-632d2405-4a41-4e04-93ce-6f8942caa847,remove,,,632d2405-4a41-4e04-93ce-6f8942caa847; f22fe8bf-6011-4ec6-a1ea-02bd9df5b585; 3096d10f-e93d-4b47-b123-400db50a7d37,0,"crime: incest (sex with relatives) is a criminal offence in most of the source countries; the three incest taboos were merged, then removed"
-422152c4-2766-41c4-b4ea-735c2c885d54,remove,,,422152c4-2766-41c4-b4ea-735c2c885d54,0,violence: a man or boy hitting a woman or girl
+﻿item_id,action,grid_text,grid_text_fr,grid_text_ar,categories,source_taboo_ids,attention_check,note
+3677d5df-654b-4e99-aa1f-d0a5722d4ec7,show,A man refusing his sister's children their mother's share of the family inheritance,Un homme qui refuse aux enfants de sa sœur la part d'héritage familial de leur mère,أن يحرم رجلٌ أبناءَ أخته من نصيب أمهم في ميراث العائلة,family; gender; marriage,3677d5df-654b-4e99-aa1f-d0a5722d4ec7,0,
+2a4670da-7f74-446d-8741-47910d4efbce,show,A woman becoming a royal leader,Une femme qui devient cheffe royale,أن تصبح امرأةٌ زعيمةً ملكية,gender; ceremony,2a4670da-7f74-446d-8741-47910d4efbce,0,
+994b3263-48ca-454f-b527-8b88fad54e84,show,Whistling in the evening,Siffler le soir,الصفير في المساء,time; spirit,994b3263-48ca-454f-b527-8b88fad54e84,0,kept apart from 'Whistling' (any time): this one is only in the evening
+ac206f5d-c728-47a0-bc6e-172fa922075d,show,Sweeping at night,Balayer la nuit,الكنس ليلًا,home; time; spirit,ac206f5d-c728-47a0-bc6e-172fa922075d,1,
+142cc931-b419-4453-9888-4dfa010f6d6d-1,show,Singing while bathing,Chanter en se lavant,الغناء أثناء الاستحمام,body; speech,142cc931-b419-4453-9888-4dfa010f6d6d,0,split: singing / talking
+142cc931-b419-4453-9888-4dfa010f6d6d-2,show,Talking while bathing,Parler en se lavant,الكلام أثناء الاستحمام,body; speech,142cc931-b419-4453-9888-4dfa010f6d6d,0,split: singing / talking
+7872d36f-2f50-4ba2-92ad-a2af384206c7,show,Greeting an elder with the left hand,Saluer un aîné de la main gauche,تحية كبير السن باليد اليسرى,respect; gesture,7872d36f-2f50-4ba2-92ad-a2af384206c7,0,
+ebbc816b-c7ef-40d6-b6ce-1482b65ae317,show,Marrying an osu (outcast),Épouser un osu (paria),الزواج من «أوسو» (منبوذ),marriage; family,ebbc816b-c7ef-40d6-b6ce-1482b65ae317,0,
+f80f6111-cb77-4c08-bbd9-0fbfdcfe4067,show,Asking for salt at night,Demander du sel la nuit,طلب الملح ليلًا,food; time; spirit; hospitality,f80f6111-cb77-4c08-bbd9-0fbfdcfe4067,0,
+4301d13a-8f5d-4879-855e-df1bef0057b1,show,A woman eating an animal's testicles,Une femme qui mange les testicules d'un animal,أن تأكل امرأةٌ خصيتي حيوان,food; gender,4301d13a-8f5d-4879-855e-df1bef0057b1,0,
+10725856-7217-4426-8ff5-71f53b1d5e37-1,show,Killing a snake that comes into the home,Tuer un serpent qui entre dans la maison,قتل ثعبان يدخل البيت,nature; home; spirit,10725856-7217-4426-8ff5-71f53b1d5e37,0,split: snake / bee
+10725856-7217-4426-8ff5-71f53b1d5e37-2,show,Killing a bee that comes into the home,Tuer une abeille qui entre dans la maison,قتل نحلة تدخل البيت,nature; home; spirit,10725856-7217-4426-8ff5-71f53b1d5e37,0,split: snake / bee
+a1a2c873-1abc-4e70-a08f-bea14bf47b73,show,A woman who has borne a child seeing the initiates before their coming-out ceremony,Une femme ayant déjà eu un enfant qui voit les initiés avant leur cérémonie de sortie,أن ترى امرأةٌ سبق أن أنجبت المُلقَّنين قبل حفل خروجهم,ceremony; gender,a1a2c873-1abc-4e70-a08f-bea14bf47b73,0,
+ecda6e2f-8d4c-44cc-8c7e-f4b97a64dee0,show,Singing at night,Chanter la nuit,الغناء ليلًا,time; speech; spirit,ecda6e2f-8d4c-44cc-8c7e-f4b97a64dee0,0,
+b5e28ea8-50fd-4c52-8037-d5efb125c83f,show,Whistling,Siffler,الصفير,spirit,b5e28ea8-50fd-4c52-8037-d5efb125c83f,0,kept apart from 'Whistling in the evening' and 'Whistling while cooking': this one is whistling at any time
+3561edb1-de14-4734-81df-d44d68226568,show,Leaving your shoes upside down,Laisser ses chaussures à l'envers,ترك الحذاء مقلوبًا,dress; home; spirit,3561edb1-de14-4734-81df-d44d68226568,0,
+51bbf4d3-c61f-4076-963d-dd9481d1073b,show,Eating pork,Manger du porc,أكل لحم الخنزير,food; family; marriage,51bbf4d3-c61f-4076-963d-dd9481d1073b,0,
+ed20d92a-eba3-4836-b064-b57f5c9bd026,show,Going to the river at night,Aller à la rivière la nuit,الذهاب إلى النهر ليلًا,nature; time; spirit,ed20d92a-eba3-4836-b064-b57f5c9bd026,0,
+93f2615d-645f-4749-b391-ec30854a429f,show,Greeting an elder while standing,Saluer un aîné en restant debout,تحية كبير السن وأنت واقف,respect; gesture,93f2615d-645f-4749-b391-ec30854a429f,0,
+5dceebb7-3eb9-4920-8812-a34625bde16c,show,Taking a shower at night (around midnight),Prendre une douche la nuit (vers minuit),الاستحمام ليلًا (قرابة منتصف الليل),time; body; spirit,5dceebb7-3eb9-4920-8812-a34625bde16c,0,
+eec3e5c9-0f83-494f-a005-82e081406b38-1,show,A pregnant woman going out at night,Une femme enceinte qui sort la nuit,أن تخرج المرأة الحامل ليلًا,pregnancy; time; spirit,eec3e5c9-0f83-494f-a005-82e081406b38,0,split: going out / mangoes
+eec3e5c9-0f83-494f-a005-82e081406b38-2,show,A pregnant woman eating mangoes,Une femme enceinte qui mange des mangues,أن تأكل المرأة الحامل المانجو,pregnancy; food,eec3e5c9-0f83-494f-a005-82e081406b38,0,split: going out / mangoes
+bbbf5a6d-ab83-485b-8af6-b0a5ac6fe456,show,"Marrying someone related to your family, even distantly","Épouser quelqu'un de sa famille, même lointaine",الزواج من شخص تربطه قرابة بعائلتك، ولو بعيدة,marriage; family,bbbf5a6d-ab83-485b-8af6-b0a5ac6fe456,0,
+c7d4cb34-6e69-4f93-9859-8b59cfe9fbdc,show,A man wearing a non-traditional hat in the presence of the King,Un homme qui porte un chapeau non traditionnel en présence du roi,أن يرتدي رجلٌ قبعة غير تقليدية في حضرة الملك,dress; respect; gender; ceremony,c7d4cb34-6e69-4f93-9859-8b59cfe9fbdc,0,kept apart from 'A man wearing a hat at a funeral' and 'Greeting an elder with a hat on': different settings
+edb052df-2710-4e86-9f63-d35aa253bf6f,show,A teenage girl eating sheep offal (insides),Une adolescente qui mange des abats de mouton,أن تأكل فتاةٌ مراهقة أحشاء الخروف,food; gender,edb052df-2710-4e86-9f63-d35aa253bf6f,0,
+f8df7c2f-13d7-47cb-91fb-500c8b31921a,show,A teenage girl eating eggs,Une adolescente qui mange des œufs,أن تأكل فتاةٌ مراهقة البيض,food; gender,f8df7c2f-13d7-47cb-91fb-500c8b31921a,0,
+efd8c8a6-bd75-4b7c-81cc-2585974432fd,show,A woman visiting the King with her head uncovered,Une femme qui rend visite au roi tête nue,أن تزور امرأةٌ الملكَ مكشوفة الرأس,dress; respect; gender,efd8c8a6-bd75-4b7c-81cc-2585974432fd,0,
+b1aae0ad-cbf6-45f6-9d4a-82519eb00568-1,show,A woman leaving her head uncovered at a funeral,Une femme qui reste tête nue lors de funérailles,أن تبقى امرأةٌ مكشوفة الرأس في جنازة,death; dress; gender; ceremony,b1aae0ad-cbf6-45f6-9d4a-82519eb00568,0,split: women / men at funerals
+b1aae0ad-cbf6-45f6-9d4a-82519eb00568-2,show,A man wearing a hat at a funeral,Un homme qui porte un chapeau lors de funérailles,أن يرتدي رجلٌ قبعة في جنازة,death; dress; gender; ceremony,b1aae0ad-cbf6-45f6-9d4a-82519eb00568,0,split: women / men at funerals
+cc4720e1-c546-4cb0-9338-b75edff308e7,show,A child waiting for an elder to greet them first,Un enfant qui attend qu'un aîné le salue en premier,أن ينتظر طفلٌ أن يبدأه كبير السن بالتحية,respect; speech,cc4720e1-c546-4cb0-9338-b75edff308e7,0,kept apart from 'Greeting someone older than you before they greet you': the two say opposite things
+4e2bb7a5-598b-41b9-8110-ba1f82ea379d,show,A bride calling her father-in-law by his name,Une nouvelle mariée qui appelle son beau-père par son nom,أن تنادي العروسُ والدَ زوجها باسمه,marriage; respect; speech; family,4e2bb7a5-598b-41b9-8110-ba1f82ea379d,0,
+fba6d7e6-93f5-4baf-88ed-2c6b1e584730,show,Washing clothes at night,Laver le linge la nuit,غسل الملابس ليلًا,time; home; dress,fba6d7e6-93f5-4baf-88ed-2c6b1e584730,0,
+7b3eb499-f943-45b6-8b8b-9fc362892433,show,A man making love to his wife after she has cheated,Un homme qui fait l'amour à sa femme après qu'elle l'a trompé,أن يعاشر رجلٌ زوجته بعد أن خانته,sex; marriage,7b3eb499-f943-45b6-8b8b-9fc362892433,0,
+ff61cb27-f490-477c-8f6c-46c5f8ca40e8,show,Offering a handshake to an elder before they offer theirs,Tendre la main à un aîné avant qu'il ne tende la sienne,مدّ اليد لمصافحة كبير السن قبل أن يمدّ يده,respect; gesture,ff61cb27-f490-477c-8f6c-46c5f8ca40e8; 2813ce7d-46af-48c6-a638-2a63762e95b4,0,merged: two handshake-with-elders taboos
+e9c7b0c3-f6b9-4b16-9493-c7a137e56572,show,Eating snails,Manger des escargots,أكل الحلزون,food,e9c7b0c3-f6b9-4b16-9493-c7a137e56572,0,kept apart from 'A pregnant woman eating snails': this one is everyone
+33ca66b0-b662-40b2-bb45-f0cef0719f2f,show,Eating with the left hand,Manger de la main gauche,الأكل باليد اليسرى,food; gesture; respect,33ca66b0-b662-40b2-bb45-f0cef0719f2f,1,
+5a9e3636-a235-4875-b7fb-f134137ce1a2,show,Having sex before marriage,Avoir des relations sexuelles avant le mariage,ممارسة الجنس قبل الزواج,sex; marriage,5a9e3636-a235-4875-b7fb-f134137ce1a2,0,
+bd7cd037-f70e-4c93-845a-87a8782dc178,show,Having anal sex,Avoir des relations sexuelles anales,ممارسة الجنس الشرجي,sex,bd7cd037-f70e-4c93-845a-87a8782dc178,0,
+d5f6ddbb-4ba4-432a-bf55-447403255758,show,Having a same-sex relationship,Avoir une relation avec une personne du même sexe,إقامة علاقة مع شخص من الجنس نفسه,sex; gender,d5f6ddbb-4ba4-432a-bf55-447403255758,0,
+4513455c-86cc-4939-ba84-60c2cc497605,show,Greeting someone older than you before they greet you,Saluer quelqu'un de plus âgé avant qu'il ne vous salue,تحية من هو أكبر منك سنًّا قبل أن يحييك,respect; speech,4513455c-86cc-4939-ba84-60c2cc497605,0,
+9d15843f-e105-4bc8-9768-711ff6c5ba78,show,Eating during a burial,Manger pendant un enterrement,الأكل أثناء الدفن,death; food; ceremony,9d15843f-e105-4bc8-9768-711ff6c5ba78,0,
+d73cc37f-91f9-4eb6-954c-0e917eac8819,show,The groom's family doing the cooking during the dowry payment,La famille du marié qui fait la cuisine lors du versement de la dot,أن تتولى عائلة العريس الطبخ أثناء دفع المهر,marriage; food; family; ceremony; hospitality,d73cc37f-91f9-4eb6-954c-0e917eac8819,0,
+e3343ed1-915a-4c60-be0c-33d3517ae5f0,show,A pregnant woman walking in the sun without a safety pin on,Une femme enceinte qui marche au soleil sans épingle de sûreté sur elle,أن تمشي المرأة الحامل في الشمس دون أن تضع دبوسًا مشبكيًا,pregnancy; spirit; dress,e3343ed1-915a-4c60-be0c-33d3517ae5f0,0,
+f7a39375-a2de-47c3-b1c2-2283e37b1a8f,show,Revealing your mother's name to strangers,Révéler le nom de sa mère à des inconnus,الإفصاح عن اسم أمك للغرباء,family; speech,f7a39375-a2de-47c3-b1c2-2283e37b1a8f,0,Arabic original; English translation used
+bba06c33-167f-4bcc-b9cb-6d24194ab347,show,Eating dogs,Manger du chien,أكل الكلاب,food; nature,bba06c33-167f-4bcc-b9cb-6d24194ab347; e2a7fd27-6b7a-4b9a-a053-f03a6dccaa5a; 34b77096-7c32-4ca8-b99f-84329097456a,0,merged: three 'not eating dog' taboos
+ec7300b4-9f96-41e6-bce7-90b02ba364fd,show,Throwing away rice,Jeter du riz,رمي الأرز,food; spirit,ec7300b4-9f96-41e6-bce7-90b02ba364fd,0,
+bfab2cd5-afe0-4a6c-b7d2-196952eac66c,show,Shaking hands when saying goodbye,Se serrer la main pour se dire au revoir,المصافحة عند الوداع,respect; gesture; spirit,bfab2cd5-afe0-4a6c-b7d2-196952eac66c,0,
+c3eef1c3-f6f7-4d3b-9816-b480f00d0c56,show,Parents burying their own children,Des parents qui enterrent leurs propres enfants,أن يدفن الوالدان أبناءهما بأنفسهما,death; family; ceremony,c3eef1c3-f6f7-4d3b-9816-b480f00d0c56,0,
+daaa62a5-1653-4b8d-9431-693e15b435b2,show,Marrying without the elders' consent,Se marier sans le consentement des aînés,الزواج دون موافقة الكبار,marriage; respect; family,daaa62a5-1653-4b8d-9431-693e15b435b2,0,
+679b0287-6279-48fa-912b-5d723780a070,show,Saying a coffin is beautiful,Dire qu'un cercueil est beau,القول إن التابوت جميل,death; speech; spirit,679b0287-6279-48fa-912b-5d723780a070,0,
+859a8b01-012f-45e8-913a-1d1a081e21f6,show,Spitting right after walking past someone,Cracher juste après être passé à côté de quelqu'un,البصق مباشرة بعد المرور بجانب أحد,respect; gesture,859a8b01-012f-45e8-913a-1d1a081e21f6,0,
+1d8c1a34-2ec1-4b9f-9397-617efb923d3a,show,A menstruating woman preparing food for others,Une femme qui a ses règles et prépare à manger pour les autres,أن تُعدّ امرأةٌ حائض الطعام للآخرين,body; food; gender,1d8c1a34-2ec1-4b9f-9397-617efb923d3a,0,
+9a7c5f18-70f0-4fe5-b9d4-3f9bab1769ae,show,Eating food directly from the pot,Manger directement dans la marmite,الأكل مباشرة من القِدر,food; home; marriage,9a7c5f18-70f0-4fe5-b9d4-3f9bab1769ae; 08484773-a828-4cb4-96cd-42b9032e29e2,0,merged: two 'eating from the pot' taboos
+f91d542c-0839-4c67-ae4d-07ebd0e7329a,show,Sharing a meal with someone who is in mourning,Partager un repas avec une personne en deuil,مشاركة الطعام مع شخص في حداد,death; food; hospitality,f91d542c-0839-4c67-ae4d-07ebd0e7329a,0,
+3f0a525a-5c27-4747-937d-6f59416db5d7,show,Eating in the dark,Manger dans le noir,الأكل في الظلام,food; time; spirit,3f0a525a-5c27-4747-937d-6f59416db5d7,0,kept apart from 'Eating late at night': in the dark is not the same as late
+6b03f542-9c3a-478c-bc16-4262210d17fc,show,Eating kola nut before offering it to the elders,Manger de la noix de kola avant de l'offrir aux aînés,أكل جوز الكولا قبل تقديمه للكبار,food; respect; hospitality,6b03f542-9c3a-478c-bc16-4262210d17fc,0,
+6919fbc4-97b3-41d0-9a24-80ba1ca61be4,show,A twin eating yam,Un jumeau ou une jumelle qui mange de l'igname,أن يأكل التوأم اليام (البطاطا الأفريقية),food; family; spirit,6919fbc4-97b3-41d0-9a24-80ba1ca61be4,0,
+6998f48f-5a10-42f1-bb46-4bc2f7f1b400,show,Whistling while cooking,Siffler en cuisinant,الصفير أثناء الطبخ,spirit; home,6998f48f-5a10-42f1-bb46-4bc2f7f1b400,0,
+b99ce785-1c2c-4e5a-acdf-e9fe6345b549,show,A pregnant woman eating snails,Une femme enceinte qui mange des escargots,أن تأكل المرأة الحامل الحلزون,pregnancy; food,b99ce785-1c2c-4e5a-acdf-e9fe6345b549,0,
+97dba73f-30e8-4644-be07-ee12d81c9f1d,show,Leaving food on your plate,Laisser de la nourriture dans son assiette,ترك الطعام في الصحن,food; respect,97dba73f-30e8-4644-be07-ee12d81c9f1d,0,
+81a99348-c2f2-46d8-881f-4ae3f47f6542,show,A pregnant woman eating eggs,Une femme enceinte qui mange des œufs,أن تأكل المرأة الحامل البيض,pregnancy; food,81a99348-c2f2-46d8-881f-4ae3f47f6542,0,
+26306c08-a16b-406c-8231-b6d6b0075d6c,show,Drinking coconut water,Boire de l'eau de coco,شرب ماء جوز الهند,food; health,26306c08-a16b-406c-8231-b6d6b0075d6c,0,
+e2299e4e-de0a-436f-820e-de7cdf7e3047,show,A pregnant woman eating catfish,Une femme enceinte qui mange du poisson-chat,أن تأكل المرأة الحامل سمك السلور (القرموط),pregnancy; food; health,e2299e4e-de0a-436f-820e-de7cdf7e3047,0,
+9ff0c2ef-205d-4c91-8ccd-9f52e7198947,show,Eating late at night,Manger tard le soir,الأكل في وقت متأخر من الليل,food; time; spirit,9ff0c2ef-205d-4c91-8ccd-9f52e7198947,0,
+eb9d4877-6745-4174-9a65-180020b50409,show,Keeping dogs,Avoir des chiens,تربية الكلاب,nature; home,eb9d4877-6745-4174-9a65-180020b50409,0,
+65af3487-f173-4f5c-96a0-c79596e14ad6,show,Collecting rainwater,Recueillir l'eau de pluie,جمع مياه المطر,nature; home,65af3487-f173-4f5c-96a0-c79596e14ad6,0,
+1f336808-a3f0-43fe-b2c3-37ac7e66ae8e,show,Drinking rainwater,Boire l'eau de pluie,شرب مياه المطر,food; nature,1f336808-a3f0-43fe-b2c3-37ac7e66ae8e,0,kept apart from 'Collecting rainwater': drinking and collecting are separate acts
+e923ec8c-0670-4785-bcad-58a7b8873473,show,Greeting an elder with a hat on,Saluer un aîné en gardant son chapeau,تحية كبير السن وأنت تعتمر قبعة,respect; dress; gesture,e923ec8c-0670-4785-bcad-58a7b8873473; 318a9887-9bfc-482b-aa07-dbcdb9e6662f,0,merged: hat-greeting taboo (English) + first half of a French taboo
+a65d07a4-8ed8-4532-a53d-4fd0795cce4b,show,Standing in the doorway when entering someone's home,Rester debout sur le seuil en entrant chez quelqu'un,الوقوف عند عتبة الباب عند دخول بيت أحد,home; hospitality; spirit,a65d07a4-8ed8-4532-a53d-4fd0795cce4b,0,
+e30b6672-fccd-4502-a827-2234b44418e7,show,Pounding yam at night,Piler l'igname la nuit,دقّ اليام ليلًا,food; time; spirit,e30b6672-fccd-4502-a827-2234b44418e7; 933f523d-c587-4eba-9657-23664898b89b,0,merged: two 'pounding at night' taboos (after 9pm / after 10pm)
+3b3ac3ba-6df3-45fd-b59a-e06b1b583cfe,show,Stepping on someone's feet,Marcher sur les pieds de quelqu'un,الدوس على قدم أحد,respect; gesture,3b3ac3ba-6df3-45fd-b59a-e06b1b583cfe,0,
+0f8cbee4-9927-4c8f-ba4e-2741fb8b99e5,show,Sitting on the family head's bed or chair without permission,S'asseoir sur le lit ou la chaise du chef de famille sans permission,الجلوس على سرير ربّ العائلة أو كرسيه دون إذن,respect; family; home,0f8cbee4-9927-4c8f-ba4e-2741fb8b99e5,0,
+44295618-2544-4089-9118-1cb3cc6d227c,show,Taking a pot off the stove while it is still covered,Retirer une marmite du feu alors qu'elle est encore couverte,رفع القِدر عن النار وهي ما زالت مغطاة,food; home,44295618-2544-4089-9118-1cb3cc6d227c,0,
+be5e2898-5ea6-49c0-bf25-be58cf7a14bd,show,Sitting with the sole of your foot facing someone's face,S'asseoir avec la plante du pied tournée vers le visage de quelqu'un,الجلوس وباطن قدمك موجّه نحو وجه أحد,respect; gesture,be5e2898-5ea6-49c0-bf25-be58cf7a14bd,0,
+b9f28ec9-4d07-4ba5-924f-238cbae41c67,show,Going to the farm on a Thursday,Aller aux champs un jeudi,الذهاب إلى المزرعة يوم الخميس,spirit; time; nature,b9f28ec9-4d07-4ba5-924f-238cbae41c67,0,
+827a0f5c-589c-4316-9c07-4da8eeeeb92d,show,A woman getting pregnant outside marriage,Une femme qui tombe enceinte hors mariage,أن تحمل امرأةٌ خارج إطار الزواج,pregnancy; sex; marriage,827a0f5c-589c-4316-9c07-4da8eeeeb92d,0,
+b79d709c-fd9a-451a-af05-eada42a8ed24,show,A woman dressing half-naked,Une femme qui s'habille à moitié nue,أن ترتدي امرأةٌ ملابس تكشف نصف جسدها,dress; body; gender,b79d709c-fd9a-451a-af05-eada42a8ed24,0,
+318a9887-9bfc-482b-aa07-dbcdb9e6662f-2,show,A student wearing a hat in class,Un élève qui porte un chapeau en classe,أن يرتدي طالبٌ قبعة في الفصل,dress; respect,318a9887-9bfc-482b-aa07-dbcdb9e6662f,0,split from a French taboo (its first half merged into 'Greeting an elder with a hat on')
+ef48e185-a97d-4d1b-a128-8a595d1544bd,show,Calling an elder by their first name,Appeler un aîné par son prénom,مناداة كبير السن باسمه المجرد,respect; speech,ef48e185-a97d-4d1b-a128-8a595d1544bd; 4552fd4a-3587-408c-a9f6-63ecc600901c,0,merged: Malawian + French 'calling an elder by name' taboos
+04ead46d-f8ed-4f6d-9213-deb01b4db81e,show,A woman talking about sex in any form,Une femme qui parle de sexe sous quelque forme que ce soit,أن تتحدث امرأةٌ عن الجنس بأي شكل من الأشكال,sex; speech; gender,04ead46d-f8ed-4f6d-9213-deb01b4db81e,0,
+75f74398-8cda-4456-9b08-2b352a76a722,show,Contradicting an elder,Contredire un aîné,مخالفة كبير السن في الرأي,respect; speech,75f74398-8cda-4456-9b08-2b352a76a722,0,
+a7d14106-561b-4f96-92d9-2699c5dc7f4c-1,show,A woman talking about what she endures in her marriage,Une femme qui parle de ce qu'elle endure dans son mariage,أن تتحدث امرأةٌ عمّا تعانيه في زواجها,marriage; speech; gender,a7d14106-561b-4f96-92d9-2699c5dc7f4c,0,split: talking about marriage / in-laws
+a7d14106-561b-4f96-92d9-2699c5dc7f4c-2,show,A woman going against her in-laws' wishes,Une femme qui va à l'encontre des souhaits de sa belle-famille,أن تخالف امرأةٌ رغبات أهل زوجها,marriage; family; respect,a7d14106-561b-4f96-92d9-2699c5dc7f4c,0,split: talking about marriage / in-laws
+63625e5d-ef6b-400b-8b87-56855d0ec8a0,show,Drinking palm wine (ẹmu),Boire du vin de palme (ẹmu),شرب نبيذ النخيل (إيمو),food,63625e5d-ef6b-400b-8b87-56855d0ec8a0,0,
+f0b7dfbf-7bb5-4c1a-a5b4-b45a01e515c6,show,Eating ìrú (fermented locust beans),Manger de l'ìrú (graines de néré fermentées),أكل «إيرو» (بذور الخرّوب الأفريقي المخمّرة),food,f0b7dfbf-7bb5-4c1a-a5b4-b45a01e515c6,0,
+2f4c3090-d499-4f66-869e-2bac5b2911bb,show,Sleeping in the same bed before marriage,Dormir dans le même lit avant le mariage,النوم في السرير نفسه قبل الزواج,sex; marriage,2f4c3090-d499-4f66-869e-2bac5b2911bb,0,kept apart from 'Having sex before marriage': sharing a bed is a separate act
+8f9df8e1-bd1c-4cf2-a4bc-10de8d991d8d,show,Eating while walking,Manger en marchant,الأكل أثناء المشي,food; respect; gesture,8f9df8e1-bd1c-4cf2-a4bc-10de8d991d8d,0,
+a14b67ef-194d-4f68-b312-08b5e1fd998b,show,Eating eggs,Manger des œufs,أكل البيض,food; marriage,a14b67ef-194d-4f68-b312-08b5e1fd998b,0,kept apart from 'A teenage girl eating eggs' and 'A pregnant woman eating eggs': different people
+632d2405-4a41-4e04-93ce-6f8942caa847,remove,,,,,632d2405-4a41-4e04-93ce-6f8942caa847; f22fe8bf-6011-4ec6-a1ea-02bd9df5b585; 3096d10f-e93d-4b47-b123-400db50a7d37,0,"crime: incest (sex with relatives) is a criminal offence in most of the source countries; the three incest taboos were merged, then removed"
+422152c4-2766-41c4-b4ea-735c2c885d54,remove,,,,,422152c4-2766-41c4-b4ea-735c2c885d54,0,violence: a man or boy hitting a woman or girl
