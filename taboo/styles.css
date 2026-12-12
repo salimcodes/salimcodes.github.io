@@ -231,6 +231,8 @@ details.more summary { color: var(--accent-strong); font-size: 15px; }
 .taboo-text { margin: 0 0 6px; white-space: pre-wrap; word-break: break-word; }
 .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .taboo-body .tr { margin: 0 0 6px; color: var(--ink-2); font-style: italic; font-size: 14px; }
+.taboo-body .taboo-tr { color: var(--ink-2); font-size: 14px; border-inline-start: 3px solid var(--line, #ddd); padding-inline-start: 8px; }
+.taboo-body .taboo-tr small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
 .taboo-body .sub { margin: 0 0 4px; font-size: 13.5px; color: var(--ink-2); }
 .taboo-body .sub b { color: var(--ink); font-weight: 600; }
 .taboo-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }

@@ -66,7 +66,36 @@ const FORMS = {
     mirror: function (r) { mirrorGridToSheet_(r); }, count: "COUNT_GRID_RESPONSES", subs: "COUNT_GRID_SUBMISSIONS", empty: "no_responses" }
 };
 
+// Display-only machine translation of a participant's taboos when they switch the page to
+// French or Arabic. Nothing is stored; the submitted text is always the original.
+const TRANSLATE_TARGETS = { fr: 1, ar: 1, en: 1 };
+function translate_(body) {
+  const target = String(body.target || "");
+  if (!TRANSLATE_TARGETS[target]) return { ok: false, error: "bad_target" };
+  const texts = (Array.isArray(body.texts) ? body.texts : []).slice(0, LIMITS.maxTaboos)
+    .map(function (s) { return String(s == null ? "" : s).slice(0, LIMITS.maxText); });
+  const cache = CacheService.getScriptCache();
+  const out = texts.map(function (s) {
+    if (!s.trim()) return "";
+    const key = "tr:" + target + ":" + Utilities.base64EncodeWebSafe(
+      Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8));
+    const hit = cache.get(key);
+    if (hit != null) return hit;
+    try {
+      const r = LanguageApp.translate(s, "", target);
+      cache.put(key, r, 21600);
+      return r;
+    } catch (err) { return ""; }
+  });
+  return { ok: true, target: target, translations: out };
+}
+
 function doPost(e) {
+  // Translation needs no lock, user ID or consent: it reads nothing and writes nothing.
+  try {
+    const peek = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    if (peek && peek.action === "translate") return json_(translate_(peek));
+  } catch (err) { /* fall through: the main handler reports bad JSON */ }
   const lock = LockService.getScriptLock();
   try { lock.waitLock(25000); } catch (err) { return json_({ ok: false, error: "busy" }); }
   try {

@@ -67,6 +67,9 @@
   let S = store.get(KEY, null);
   if (!S || S.v !== 1) S = blankState();
   S.draft = Object.assign(blankTaboo(), S.draft || {});
+  S.profile = S.profile || { ethnic_groups: [], languages: [], religions: [] };
+  S.profile.ethnic_prefer_not = false; // ethnic group / tribe is now required
+  const hasEthnic = () => (S.profile.ethnic_groups || []).length > 0;
 
   const params = new URLSearchParams(location.search);
   if (params.get("ref")) S.ref = params.get("ref").slice(0, 60);
@@ -170,7 +173,7 @@
 
   /* ---------------------------------------------------------- step 0: consent */
   function initWelcome() {
-    const hasProfile = S.uid && S.consent && S.profile.country && (S.profile.languages || []).length;
+    const hasProfile = S.uid && S.consent && S.profile.country && (S.profile.languages || []).length && (S.profile.ethnic_groups || []).length;
     $("#returning").hidden = !hasProfile;
     if (hasProfile) $("#returningId").textContent = S.uid;
     if (paramUid && !hasProfile) {
@@ -184,7 +187,7 @@
         .catch(() => {});
     }
   }
-  $("#continueReturning").addEventListener("click", () => go(2));
+  $("#continueReturning").addEventListener("click", () => go(hasEthnic() ? 2 : 1));
   $("#startFresh").addEventListener("click", () => {
     const keepLang = LANG, keepRef = S.ref;
     S = blankState(); S.lang = keepLang; S.ref = keepRef; saveNow();
@@ -286,7 +289,7 @@
   }
 
   const ethnicTags = TagInput($("#ethnicTags"), () => S.profile.ethnic_groups || [], (a) => (S.profile.ethnic_groups = a), {
-    max: 6, isDisabled: () => !!S.profile.ethnic_prefer_not, onChange: save
+    max: 6, onChange: save
   });
   const langTags = TagInput($("#langTags"), () => S.profile.languages || [], (a) => (S.profile.languages = a), {
     max: 8, firstBadge: true, onChange: save
@@ -297,7 +300,6 @@
     $("#uidDisplay").textContent = S.uid || "";
     renderProfileSelects();
     $("#countryOther").value = p.country_other || "";
-    $("#ethnicPreferNot").checked = !!p.ethnic_prefer_not;
     $("#religionDetail").value = p.religion_detail || "";
     $("#region").value = p.region || "";
     $("#ageBand").value = p.age_band || "";
@@ -312,7 +314,7 @@
     const p = S.profile, f = $("#profileForm");
     p.country = $("#country").value;
     p.country_other = p.country === "__other" ? $("#countryOther").value.trim() : "";
-    p.ethnic_prefer_not = $("#ethnicPreferNot").checked;
+    p.ethnic_prefer_not = false; // ethnic group is required
     p.religions = $$('input[name="religion"]:checked', f).map((x) => x.value);
     p.religion_detail = $("#religionDetail").value.trim();
     p.religion_raised = $("#religionRaised").value;
@@ -333,7 +335,6 @@
       else if (tgt.checked) boxes.forEach((b) => { if (excl.includes(b.value)) b.checked = false; });
     }
     if (tgt.id === "country") updateCountryDependent();
-    if (tgt.id === "ethnicPreferNot") { S.profile.ethnic_prefer_not = tgt.checked; ethnicTags.render(); }
     collectProfile(); save();
   });
   $("#profileForm").addEventListener("input", debounce(() => { collectProfile(); save(); }, 300));
@@ -348,7 +349,7 @@
     let focus = null;
     if (!p.country) { errs.push(t("errCountry")); focus = focus || $("#country"); }
     else if (p.country === "__other" && !p.country_other) { errs.push(t("errCountryOther")); focus = focus || $("#countryOther"); }
-    if (!p.ethnic_prefer_not && !(p.ethnic_groups || []).length) { errs.push(t("errEthnic")); focus = focus || $("#ethnicInput"); }
+    if (!(p.ethnic_groups || []).length) { errs.push(t("errEthnic")); focus = focus || $("#ethnicInput"); }
     if (!(p.languages || []).length) { errs.push(t("errLang")); focus = focus || $("#langInput"); }
     if (!(p.religions || []).length) { errs.push(t("errReligion")); focus = focus || $("#religionGrid input"); }
     const box = $("#profileError");
@@ -688,6 +689,41 @@
     const box = $("#tabooError"); box.innerHTML = errs.map(esc).join("<br>"); box.hidden = false;
   }
 
+  /* --- machine translation of the participant's taboos (display only, FR / AR) --- */
+  const TR_CACHE = "afritaboo.tr.v1";
+  let trCache = store.get(TR_CACHE, {});
+  const trKey = (lang, s) => lang + "\u0000" + s;
+  const trGet = (s) => (LANG === "fr" || LANG === "ar") && s ? trCache[trKey(LANG, s)] : "";
+  const trPending = new Set();
+  let trUnavailable = false; // backend has no translate action (not yet redeployed): stop asking
+  async function translateTaboos() {
+    if (!ENDPOINT || trUnavailable || !(LANG === "fr" || LANG === "ar")) return;
+    const lang = LANG;
+    const texts = [...new Set(S.taboos.flatMap((x) => [x.text, x.consequence, x.context]).filter((s) => s && s.trim()))]
+      .filter((s) => !(trKey(lang, s) in trCache) && !trPending.has(trKey(lang, s)));
+    if (!texts.length) return;
+    texts.forEach((s) => trPending.add(trKey(lang, s)));
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "translate", target: lang, texts }), redirect: "follow"
+      });
+      const d = await res.json();
+      if (!d || !d.ok || !Array.isArray(d.translations)) { trUnavailable = true; return; }
+      texts.forEach((s, i) => { if (d.translations[i]) trCache[trKey(lang, s)] = d.translations[i]; });
+      const keys = Object.keys(trCache); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach((k) => delete trCache[k]);
+      store.set(TR_CACHE, trCache);
+      if (LANG === lang) { if (S.step === 2) renderList(); if (S.step === 3) renderReview(); }
+    } catch (e) { /* offline or backend without translate: show originals */ }
+    finally { texts.forEach((s) => trPending.delete(trKey(lang, s))); }
+  }
+  // Translated text, shown under the original only when it actually differs.
+  function trLine(s, cls) {
+    const tr = trGet(s);
+    if (!tr || tr.trim().toLowerCase() === String(s).trim().toLowerCase()) return "";
+    return `<p class="${cls} taboo-tr" dir="auto"><small>${esc(t("machineTr"))}</small> ${esc(tr)}</p>`;
+  }
+
   function tabooSummaryHTML(x, i, { actions = true, full = false } = {}) {
     const lang = x.text_language === "__mixed" ? t("codeSwitched") : x.text_language === "__other" ? x.text_language_other : x.text_language;
     const themes = x.themes.map((id) => `<span class="mini-chip">${esc(id === "other" && x.theme_other ? x.theme_other : themeLabel(id))}</span>`).join("");
@@ -696,13 +732,14 @@
       x.translation_en && `<p class="tr">“${esc(x.translation_en)}”</p>`,
       x.belongs_to && `<p class="sub"><b>${esc(t("belongsTo"))}</b> ${esc(x.belongs_to)}</p>`,
       x.applies_to.length && `<p class="sub"><b>${esc(t("appliesTo"))}</b> ${esc(x.applies_to.map((a) => opt("applies", a)).join(", "))}</p>`,
-      x.consequence && `<p class="sub"><b>${esc(t("consequence"))}</b> ${esc(x.consequence)}</p>`,
-      x.context && `<p class="sub"><b>${esc(t("context"))}</b> ${esc(x.context)}</p>`
+      x.consequence && `<p class="sub"><b>${esc(t("consequence"))}</b> ${esc(x.consequence)}</p>` + trLine(x.consequence, "sub"),
+      x.context && `<p class="sub"><b>${esc(t("context"))}</b> ${esc(x.context)}</p>` + trLine(x.context, "sub")
     ].filter(Boolean).join("") : "";
     return `<li class="taboo-item${S.editingId === x.id ? " editing" : ""}" data-id="${x.id}">
       <span class="num">${i + 1}</span>
       <div class="taboo-body">
-        <p class="taboo-text${full ? "" : " clamp"}">${esc(x.text)}</p>
+        <p class="taboo-text${full ? "" : " clamp"}" dir="auto">${esc(x.text)}</p>
+        ${trLine(x.text, "taboo-text")}
         ${extra}
         <div class="taboo-meta">${themes}<span class="meta-text">${meta}</span></div>
       </div>
@@ -717,6 +754,7 @@
     $("#emptyList").hidden = n > 0;
     $("#listEncourage").textContent = n === 0 ? "" : n < MIN_SUGGESTED ? t("encourage1") : t("encourage3");
     $("#toReview").disabled = n === 0 && !S.draft.text.trim();
+    translateTaboos();
   }
   $("#tabooList").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-act]"); if (!b) return;
@@ -756,7 +794,7 @@
     const rows = [
       ["rvCountry", countryDisplay()],
       ["rvYears", p.years_in_country ? t(YEARS[p.years_in_country]) : ""],
-      ["rvEthnic", p.ethnic_prefer_not ? t("preferNot") : (p.ethnic_groups || []).join(", ")],
+      ["rvEthnic", (p.ethnic_groups || []).join(", ")],
       ["rvLang", (p.languages || []).join(", ")],
       ["rvReligion", (p.religions || []).map(relLabel).join("; ") + (p.religion_detail ? " (" + p.religion_detail + ")" : "")],
       ["rvRaised", p.religion_raised ? relLabel(p.religion_raised) : ""],
@@ -768,6 +806,7 @@
     $("#reviewProfile").innerHTML = rows.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v || ng)}</dd></div>`).join("");
     $("#reviewList").innerHTML = S.taboos.map((x, i) => tabooSummaryHTML(x, i, { actions: false, full: true })).join("");
     $("#reviewCount").textContent = S.taboos.length;
+    translateTaboos();
     $("#feedback").value = S.feedback || "";
     $("#phase2Interest").checked = !!S.phase2;
     $("#submitError").hidden = true;
@@ -882,6 +921,7 @@
     const btn = $("#submitAll");
     if (btn.disabled) return;
     if (!S.taboos.length) { go(2); return; }
+    if (!hasEthnic()) { go(1); toast(t("errEthnic")); return; }
     const n = S.taboos.length;
     const honeypot = $("#hp_website").value;
     const payload = buildPayload();
@@ -948,7 +988,8 @@
   fillProfile(); // populates country-dependent suggestion lists, even for returning participants
   applyI18n();
   // Resume where the person left off (but never past consent, and never on the "done" screen).
-  const resume = S.consent ? Math.min(S.step || 0, 3) : 0;
+  let resume = S.consent ? Math.min(S.step || 0, 3) : 0;
+  if (resume >= 2 && !hasEthnic()) resume = 1; // ethnic group / tribe is required before adding taboos
   go(resume === 3 && !S.taboos.length ? 2 : resume, { noHistory: true });
   try { history.replaceState({ step: S.step }, "", location.search + "#" + ["welcome", "about-you", "taboos", "review", "done"][S.step]); } catch (e) { /* ignore */ }
   flushOutbox();
