@@ -187,6 +187,13 @@ dialog li { margin-bottom: .45rem; }
   .pill { display: none; }
   .mobile-tabs { top: 0; position: relative; }
   .msg { max-width: 92%; }
+  .toast { top: .5rem; bottom: auto; width: calc(100% - 1rem); justify-content: space-between; }
   .layout { padding: .4rem; }
   th, td { padding: .4rem .25rem; }
 }
+
+/* Sample messages in task cards */
+.sample { display: grid; grid-template-columns: 1fr auto; gap: .2rem .5rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .45rem .55rem; margin-top: .45rem; }
+.sample-lang { grid-column: 1 / -1; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.sample-text { font-size: .86rem; }
+.sub h3 { margin-top: .2rem; }

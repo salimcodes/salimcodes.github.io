@@ -8,7 +8,7 @@
   const DEMO_USER = 'demo';
   const DEMO_PASS = 'shop2027';
 
-  const STORE_KEY = 'quickdemo-shop-v1';
+  const STORE_KEY = 'quickdemo-shop-v2';
   const AUTH_KEY = 'quickdemo-auth-v1';
 
   const SHOP = {
@@ -37,11 +37,14 @@
     { id: 'chinchin', name: 'Chin chin 400g', aliases: ['chin chin', 'chinchin', 'chin-chin'], price: 3.8, stock: 11, threshold: 4, hist: [3, 4, 4, 5, 6, 7, 8, 10] }
   ];
 
+  // Wording follows the questionnaire's "Try the prototype" page
   const TASKS = [
-    { id: 1, title: 'Answer a customer enquiry', body: 'In <b>Customer chat</b>, ask the shop about a product (for example its price or whether it is in stock). Try English or Pidgin, or tap a suggestion. Watch the <b>enquiry agent</b> reply.', pane: 'chat' },
-    { id: 2, title: 'Confirm an order', body: 'As the customer, order something in the chat (e.g. "I want 2 garri and 1 palm oil"). Then open the <b>Owner dashboard → Approvals</b>, check what the <b>order agent</b> drafted, and approve it. The confirmation then appears in the chat.', pane: 'chat' },
-    { id: 3, title: 'Respond to a low-stock alert', body: 'In <b>Owner dashboard → Approvals</b>, find the <b>inventory agent</b>\'s low-stock alert. Look at its suggested reorder, change the quantity if you like, then approve or dismiss it. You can see all stock under <b>Stock</b>.', pane: 'owner', sub: 'approvals' },
-    { id: 4, title: 'Review the sales summary', body: 'Open <b>Owner dashboard → Sales insights</b> and read the <b>insights agent</b>\'s weekly summary and demand forecast. Then tap <b>"I\'ve reviewed this summary"</b> at the bottom.', pane: 'owner', sub: 'insights' }
+    { id: 1, title: 'Customer enquiry', body: 'Send the sample customer question below (in English <i>or</i> Pidgin) and read the <b>enquiry agent</b>\'s reply in the chat.', pane: 'chat',
+      samples: ['Hi, do you have ogbono? How much is it?', 'Abeg, una get egusi? How much?'] },
+    { id: 2, title: 'Order', body: 'Send the sample order below so the <b>order agent</b> records it. Then confirm it: open <b>Owner → Approvals</b>, check the order and press <b>Approve</b>.', pane: 'chat',
+      samples: ['I want to order 2 garri and 1 palm oil, delivery to G42 please', 'Abeg I wan buy 3 plantain chips and 1 crayfish, I go come carry am'] },
+    { id: 3, title: 'Stock', body: 'Open the <b>Stock</b> page, find the low-stock alert from the <b>inventory agent</b> and <b>approve or reject</b> its restock suggestion.', pane: 'owner', sub: 'stock' },
+    { id: 4, title: 'Sales summary', body: 'Open the <b>Weekly sales summary</b> from the <b>insights agent</b>, read it, and <b>approve or reject</b> the action it suggests (at the bottom of the summary).', pane: 'owner', sub: 'insights' }
   ];
 
   const CHIPS = [
@@ -78,6 +81,7 @@
     addChat({ from: 'bot', agent: 'Enquiry agent', text: `Hello! Welcome to ${SHOP.name} 👋\nI can tell you prices, check what's in stock and take your order, in English or Pidgin.`, why: 'Greeting message' });
     addLog('System', 'Demo started with fictional shop data');
     inventoryCheck(true);
+    suggestPromo();
     return st;
   }
 
@@ -274,7 +278,7 @@
     const ref = state.nextOrder++;
     state.approvals.unshift({ id: uid(), type: 'order', t: Date.now(), status: 'open', ref, customerText: text, pcm, lines, fulfilment: ful, unavailable });
     addLog('Order agent', `Drafted order #${ref} (${lines.map(l => l.qty + ' × ' + prod(l.id).name).join(', ')})`, 'waiting for owner');
-    notify(`Order #${ref} is waiting for your approval`, 'approvals');
+    notify(`Order #${ref} is waiting for your approval`, 'approvals', 'Confirm it');
     const totals = orderTotals(lines, ful);
     let msg = (pcm ? 'Thank you o! I don write down your order:\n' : "Thanks! I've noted your order:\n")
       + lines.map(l => { const p = prod(l.id); return `• ${l.qty} × ${p.name}: ${money(l.qty * p.price)}`; }).join('\n')
@@ -303,6 +307,16 @@
       addLog('Inventory agent', `Flagged low stock: ${p.name} (${p.stock} left, alert level ${p.threshold}). Suggested reordering ${suggested}.`, 'waiting for owner');
       if (!silent) notify(`Low stock: ${p.name}`, 'approvals');
     }
+  }
+
+  // Insights agent: suggests a promotion for the product whose sales have fallen most
+  function suggestPromo() {
+    const slow = state.products.map(p => ({ p, d: (p.hist[7] + p.hist[6]) - (p.hist[1] + p.hist[0]) })).sort((a, b) => a.d - b.d)[0].p;
+    const short = slow.name.replace(/ \d.*$/, '');
+    state.approvals.push({ id: uid(), type: 'promo', t: Date.now(), status: 'open', productId: slow.id,
+      text: `Hello from ${SHOP.short}! 🎉 This week only: 3 packs of ${short} for £3. Reply ORDER to get yours.`,
+      why: `${slow.name} sales have fallen from ${slow.hist[0]} to ${slow.hist[7]} a week over the last 8 weeks, and you have ${slow.stock} in stock. A small offer could move this stock before it goes stale.` });
+    addLog('Insights agent', `Weekly summary ready. Suggested a promotion for ${slow.name}.`, 'waiting for owner');
   }
 
   // Simple exponential smoothing, alpha 0.5
@@ -374,10 +388,10 @@
     commit();
   }
 
-  function dismissRestock(a) {
+  function rejectRestock(a) {
     const p = prod(a.productId);
-    a.status = 'dismissed'; a.resolvedAt = Date.now();
-    addLog('Owner', `Dismissed low-stock alert for ${p.name}`, 'dismissed');
+    a.status = 'rejected'; a.resolvedAt = Date.now();
+    addLog('Owner', `Rejected the restock suggestion for ${p.name}`, 'rejected');
     completeTask(3);
     commit();
   }
@@ -398,6 +412,14 @@
     a.text = txt; a.status = 'approved'; a.resolvedAt = Date.now();
     addChat({ from: 'promo', text: txt });
     addLog('Owner', 'Approved promotional message to 24 regular customers (simulated)', 'approved');
+    completeTask(4);
+    commit();
+  }
+
+  function rejectPromo(a) {
+    a.status = 'rejected'; a.resolvedAt = Date.now();
+    addLog('Owner', 'Rejected the promotion suggested by the insights agent', 'rejected');
+    completeTask(4);
     commit();
   }
 
@@ -441,12 +463,18 @@
     $('#taskList').innerHTML = TASKS.map(t => `
       <li class="task ${state.tasks[t.id] ? 'done' : ''} ${cur && cur.id === t.id ? 'current' : ''}">
         <div class="task-head"><span class="tick">${state.tasks[t.id] ? '✓' : t.id}</span>
-          <div><h3>${t.title}</h3><p>${t.body}</p>
-          ${state.tasks[t.id] ? '' : `<button class="btn small go" data-go="${t.pane}" data-sub="${t.sub || ''}">Go to ${t.pane === 'chat' ? 'customer chat' : 'owner dashboard'}</button>`}
+          <div><h3>Task ${t.id} · ${t.title}</h3><p>${t.body}</p>
+          ${t.samples && !state.tasks[t.id] ? t.samples.map((m, i) => `<div class="sample"><span class="sample-lang">${i ? 'Pidgin' : 'English'}</span><span class="sample-text">“${esc(m)}”</span><button class="btn small primary" data-sample="${t.id}-${i}">Send this</button></div>`).join('') : ''}
+          ${state.tasks[t.id] || t.samples ? '' : `<button class="btn small go" data-go="${t.pane}" data-sub="${t.sub || ''}">Open ${t.sub === 'stock' ? 'the Stock page' : 'the Weekly sales summary'}</button>`}
           </div></div>
       </li>`).join('');
     $('#doneBanner').hidden = !Object.values(state.tasks).every(Boolean);
     $$('#taskList [data-go]').forEach(b => b.onclick = () => { showPane(b.dataset.go); if (b.dataset.sub) showSub(b.dataset.sub); });
+    $$('#taskList [data-sample]').forEach(b => b.onclick = () => {
+      const [tid, i] = b.dataset.sample.split('-').map(Number);
+      showPane('chat');
+      sendCustomer(TASKS.find(t => t.id === tid).samples[i]);
+    });
   }
 
   function renderChat() {
@@ -500,7 +528,7 @@
         <p class="reason">Reorder ${open ? `<input class="qty" type="number" min="1" max="999" value="${a.qty}" aria-label="Reorder quantity"> ` : `<b>${a.qty}</b> `}from ${esc(SHOP.supplier)}.</p>
         <div class="field-label">Why</div>
         <p class="reason">You sell about ${a.forecast.toFixed(1)} a week (forecast from the last 8 weeks). ${a.suggested} covers about two weeks of sales plus a safety buffer of ${p.threshold}.</p>
-        ${open ? `<div class="actions"><button class="btn primary" data-act="approve">Approve reorder</button><button class="btn" data-act="dismiss">Dismiss for now</button></div>` : ''}
+        ${open ? `<div class="actions"><button class="btn primary" data-act="approve">Approve restock</button><button class="btn danger" data-act="reject">Reject</button></div>` : ''}
       </div>`;
     }
     if (a.type === 'handoff') {
@@ -514,11 +542,11 @@
     }
     if (a.type === 'promo') {
       return `<div class="card ${open ? '' : 'resolved'}" data-id="${a.id}">
-        <div class="card-top"><span class="card-type">📣 Promotion · Insights agent</span>${statusTag}</div>
-        <div class="field-label">Proposed action</div><p class="reason">Send this message to 24 regular customers (fictional).</p>
+        <div class="card-top"><span class="card-type">📣 Suggested action · Insights agent</span>${statusTag}</div>
+        <div class="field-label">Proposed action</div><p class="reason">Send this promotion to 24 regular customers (fictional). You can edit the wording before approving.</p>
         ${open ? `<textarea maxlength="400">${esc(a.text)}</textarea>` : `<div class="quote">${esc(a.text)}</div>`}
         <div class="field-label">Why</div><p class="reason">${esc(a.why)}</p>
-        ${open ? `<div class="actions"><button class="btn primary" data-act="approve">Approve and send</button><button class="btn" data-act="dismiss">Dismiss</button></div>` : ''}
+        ${open ? `<div class="actions"><button class="btn primary" data-act="approve">Approve and send</button><button class="btn danger" data-act="reject">Reject</button></div>` : ''}
       </div>`;
     }
     return '';
@@ -531,16 +559,29 @@
       `<p class="muted small-text">The agents ask you before anything that affects customers or stock. Each request shows what they saw, what they propose and why.</p>`
       + (open.length ? open.map(approvalCard).join('') : '<div class="empty">Nothing waiting for approval. New orders, low-stock alerts and messages for you will appear here.</div>')
       + (done.length ? `<details><summary>Earlier decisions (${done.length})</summary>${done.map(approvalCard).join('')}</details>` : '');
-    $$('#approvals .card').forEach(card => {
+    bindCards($('#approvals'));
+  }
+
+  function bindCards(container) {
+    $$('.card[data-id]', container).forEach(card => {
       const a = state.approvals.find(x => x.id === +card.dataset.id);
+      if (!a) return;
       card.querySelectorAll('[data-act]').forEach(btn => btn.onclick = () => {
         const act = btn.dataset.act;
         if (a.type === 'order') act === 'approve' ? approveOrder(a, card) : rejectOrder(a);
-        else if (a.type === 'restock') act === 'approve' ? approveRestock(a, card) : dismissRestock(a);
+        else if (a.type === 'restock') act === 'approve' ? approveRestock(a, card) : rejectRestock(a);
         else if (a.type === 'handoff') act === 'approve' ? sendOwnerReply(a, card) : dismissGeneric(a, 'a customer message');
-        else if (a.type === 'promo') act === 'approve' ? approvePromo(a, card) : dismissGeneric(a, 'the promotion suggestion');
+        else if (a.type === 'promo') act === 'approve' ? approvePromo(a, card) : rejectPromo(a);
       });
     });
+  }
+
+  // Open items of a type first; otherwise the most recent decision, so the outcome stays visible
+  function cardsOfType(type) {
+    const all = state.approvals.filter(a => a.type === type);
+    const open = all.filter(a => a.status === 'open');
+    if (open.length) return open;
+    return all.filter(a => a.status !== 'open').sort((x, y) => y.resolvedAt - x.resolvedAt).slice(0, 1);
   }
 
   function renderStock() {
@@ -550,8 +591,13 @@
       const tag = p.stock <= 0 ? '<span class="tag bad">⛔ Out</span>' : p.stock <= p.threshold ? '<span class="tag warn">⚠ Low</span>' : '<span class="tag">✓ OK</span>';
       return `<tr><td>${esc(p.name)}</td><td class="num">${money(p.price)}</td><td class="num"><span class="stock-bar ${cls}"><span style="width:${Math.min(100, p.stock / max * 100)}%"></span></span>${p.stock}</td><td class="num">${p.threshold}</td><td>${tag}</td></tr>`;
     }).join('');
-    $('#stock').innerHTML = `<p class="muted small-text">Live stock levels. The inventory agent updates these when you approve orders or restocks, and raises an alert when an item reaches its alert level.</p>
-      <table><thead><tr><th>Product</th><th class="num">Price</th><th class="num">In stock</th><th class="num">Alert at</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`;
+    const alerts = cardsOfType('restock');
+    $('#stock').innerHTML = `<h3>Low-stock alerts from the inventory agent</h3>
+      ${alerts.length ? alerts.map(approvalCard).join('') : '<div class="empty">No low-stock alerts right now.</div>'}
+      <h3 style="margin-top:1.2rem">All stock</h3>
+      <p class="muted small-text">Live stock levels. The inventory agent updates these when you approve orders or restocks, and raises an alert when an item reaches its alert level.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th class="num">Price</th><th class="num">In stock</th><th class="num">Alert at</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    bindCards($('#stock'));
   }
 
   function weekLabels() {
@@ -608,9 +654,8 @@
     }).join('');
 
     const liveUnits = Object.values(state.liveSales).reduce((s, n) => s + n, 0);
-    const promoOpen = state.approvals.some(a => a.type === 'promo' && a.status === 'open');
-    const promoDone = state.approvals.some(a => a.type === 'promo' && a.status !== 'open');
     const slow = falling[0];
+    const promos = cardsOfType('promo');
 
     $('#insights').innerHTML = `
       <p class="muted small-text">Weekly summary for w/c ${weeks[7]} (last full week), written by the insights agent from the shop's sales records.</p>
@@ -623,7 +668,7 @@
       <div class="summary"><strong>This week in plain words</strong>
         <p>Sales were ${money(last)}, ${change >= 0 ? 'up' : 'down'} ${Math.abs(change).toFixed(0)}% on the week before. Your top earners were ${top.map(t => esc(t.p.name)).join(', ')}.</p>
         ${rising.length ? `<p>Demand is rising for ${rising.slice(0, 3).map(t => esc(t.p.name)).join(' and ')} (likely the festive season), so keep enough in stock.</p>` : ''}
-        ${slow ? `<p>${esc(slow.p.name)} has been selling less for several weeks (${slow.p.hist[0]} → ${slow.p.hist[7]} a week). A small promotion might help.</p>` : ''}
+        ${slow ? `<p>${esc(slow.p.name)} has been selling less for several weeks (${slow.p.hist[0]} → ${slow.p.hist[7]} a week). I've suggested a small promotion at the bottom of this summary for you to approve or reject.</p>` : ''}
         ${lowCover.length ? `<p>Stock may run out in about a week or less for: ${lowCover.map(t => esc(t.p.name)).join(', ')}.</p>` : ''}
         ${liveUnits ? `<p>Since Monday, orders you approved in this demo added ${liveUnits} item${liveUnits > 1 ? 's' : ''} (${money(state.liveRevenue)}).</p>` : ''}
       </div>
@@ -631,11 +676,13 @@
       <div class="chart-wrap" id="chartWrap">${svg}<div class="chart-tip" hidden></div></div>
       <h3>Demand forecast by product</h3>
       <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th class="num">Sold last wk</th><th class="num">Change</th><th class="num">Forecast next wk</th><th class="num">In stock</th><th class="num">Stock lasts</th></tr></thead><tbody>${rows}</tbody></table></div>
-      ${slow && !promoOpen && !promoDone ? `<div class="card" style="margin-top:1rem"><b>Suggestion:</b> draft a promotion for ${esc(slow.p.name)}? It goes to Approvals first, so nothing is sent without you.<div class="actions"><button class="btn small" id="promoBtn">Draft promotion</button></div></div>` : ''}
       <details><summary>How the forecast works</summary>
         <p>The insights agent uses <b>simple exponential smoothing</b>: next week's forecast is a weighted average of past weeks, where each week counts half as much as the week after it (smoothing factor 0.5). Recent weeks therefore matter most. It suits short, up-and-down sales records, but it cannot know about events it hasn't seen, such as a sudden rush or a supplier delay, so treat it as a guide.</p>
       </details>
-      <div class="actions" style="margin-top:1.2rem">${state.tasks[4] ? '<span class="tag">✓ Task 4 done: summary reviewed</span>' : '<button class="btn primary" id="reviewedBtn">I\'ve reviewed this summary</button>'}</div>`;
+      <h3 style="margin-top:1.2rem">Action suggested by the insights agent</h3>
+      <p class="muted small-text">Nothing is sent to customers unless you approve it.</p>
+      ${promos.map(approvalCard).join('')}`;
+    bindCards($('#insights'));
 
     const wrap = $('#chartWrap'), tip = wrap.querySelector('.chart-tip');
     wrap.querySelectorAll('[data-tip]').forEach(r => {
@@ -644,12 +691,6 @@
       r.addEventListener('mouseleave', () => { tip.hidden = true; });
       r.addEventListener('click', e => { const b = wrap.getBoundingClientRect(); tip.hidden = false; tip.textContent = r.dataset.tip; tip.style.left = (e.clientX - b.left) + 'px'; tip.style.top = (e.clientY - b.top) + 'px'; });
     });
-    const rb = $('#reviewedBtn'); if (rb) rb.onclick = () => { completeTask(4); addLog('Owner', 'Reviewed the weekly sales summary', 'done'); commit(); };
-    const pb = $('#promoBtn'); if (pb) pb.onclick = () => {
-      state.approvals.unshift({ id: uid(), type: 'promo', t: Date.now(), status: 'open', text: `Hello from ${SHOP.short}! 🎉 This week only: 3 packs of ${slow.p.name.replace(/ \d.*$/, '')} for £3. Reply ORDER to get yours.`, why: `${slow.p.name} sales fell from ${slow.p.hist[0]} to ${slow.p.hist[7]} a week over 8 weeks.` });
-      addLog('Insights agent', `Drafted a promotion for ${slow.p.name}`, 'waiting for owner');
-      commit(); showSub('approvals');
-    };
   }
 
   function renderLog() {
@@ -659,6 +700,7 @@
 
   // ------------------------------------------------------------- navigation
   function showPane(name) {
+    $('#toast').hidden = true;
     $$('.mobile-tabs button').forEach(b => b.classList.toggle('active', b.dataset.pane === name));
     $$('.pane').forEach(p => p.classList.toggle('active', p.dataset.pane === name));
     fitChat();
@@ -673,6 +715,7 @@
     pane.style.height = Math.max(360, window.innerHeight - top - 12) + 'px';
   }
   function showSub(name) {
+    $('#toast').hidden = true;
     if (window.innerWidth <= 1100) showPane('owner');
     $$('.subtabs button').forEach(b => b.classList.toggle('active', b.dataset.sub === name));
     $$('.sub').forEach(s => { s.hidden = s.dataset.sub !== name; });
@@ -693,7 +736,7 @@
     t.hidden = false;
     t.querySelector('button').onclick = () => { t.hidden = true; target === 'chat' ? showPane('chat') : showSub('approvals'); };
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { t.hidden = true; }, 7000);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 5000);
   }
 
   // ------------------------------------------------------------- chat sending
