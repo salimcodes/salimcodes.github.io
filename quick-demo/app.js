@@ -59,6 +59,11 @@
 
   // ---------------------------------------------------------------- state
   let state;
+  let openTask = null;          // which task card is expanded (UI only); null = the current task
+  const openWhy = new Set();    // chat messages whose "Why this reply?" is expanded
+  const AGENT_CLASS = { 'Enquiry agent': 'ag-enq', 'Order agent': 'ag-ord', 'Inventory agent': 'ag-inv', 'Insights agent': 'ag-ins', 'Owner': 'ag-own', 'System': 'ag-sys' };
+  const agCls = name => AGENT_CLASS[name] || 'ag-sys';
+  const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7"/></svg>';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
@@ -439,6 +444,7 @@
   function completeTask(n) {
     if (state.tasks[n]) return;
     state.tasks[n] = true;
+    openTask = null;
     addLog('System', `Task ${n} completed`);
   }
 
@@ -451,7 +457,8 @@
 
   function renderHeader() {
     const done = Object.values(state.tasks).filter(Boolean).length;
-    $('#progressLabel').textContent = `Tasks done: ${done} of 4`;
+    $('#progressLabel').innerHTML = `<span class="dots">${TASKS.map(t => `<i class="${state.tasks[t.id] ? 'on' : ''}"></i>`).join('')}</span><span>${done} of 4 tasks</span>`;
+    $('#progressLabel').setAttribute('aria-label', `Tasks done: ${done} of 4`);
     const open = state.approvals.filter(a => a.status === 'open').length;
     for (const b of [$('#aBadge'), $('#mBadge')]) { b.hidden = !open; b.textContent = open; }
   }
@@ -460,15 +467,22 @@
 
   function renderTasks() {
     const cur = currentTask();
-    $('#taskList').innerHTML = TASKS.map(t => `
-      <li class="task ${state.tasks[t.id] ? 'done' : ''} ${cur && cur.id === t.id ? 'current' : ''}">
-        <div class="task-head"><span class="tick">${state.tasks[t.id] ? '✓' : t.id}</span>
-          <div><h3>Task ${t.id} · ${t.title}</h3><p>${t.body}</p>
-          ${t.samples && !state.tasks[t.id] ? t.samples.map((m, i) => `<div class="sample"><span class="sample-lang">${i ? 'Pidgin' : 'English'}</span><span class="sample-text">“${esc(m)}”</span><button class="btn small primary" data-sample="${t.id}-${i}">Send this</button></div>`).join('') : ''}
-          ${state.tasks[t.id] || t.samples ? '' : `<button class="btn small go" data-go="${t.pane}" data-sub="${t.sub || ''}">Open ${t.sub === 'stock' ? 'the Stock page' : 'the Weekly sales summary'}</button>`}
-          </div></div>
-      </li>`).join('');
+    const show = openTask === null ? (cur ? cur.id : null) : openTask;
+    $('#taskList').innerHTML = TASKS.map(t => {
+      const done = state.tasks[t.id], isCur = cur && cur.id === t.id, isOpen = show === t.id;
+      const samples = t.samples && !done ? t.samples.map((m, i) => `<div class="sample"><span class="sample-lang">${i ? 'Pidgin' : 'English'}</span><span class="sample-text">“${esc(m)}”</span><button class="btn small primary" data-sample="${t.id}-${i}">Send this message</button></div>`).join('') : '';
+      const go = done || t.samples ? '' : `<button class="btn small primary go" data-go="${t.pane}" data-sub="${t.sub || ''}">Open ${t.sub === 'stock' ? 'the Stock page' : 'the Weekly sales summary'} →</button>`;
+      return `<li class="step ${done ? 'done' : ''} ${isCur ? 'current' : ''}">
+        <button class="step-head" type="button" data-toggle="${t.id}" aria-expanded="${isOpen}">
+          <span class="step-dot">${done ? CHECK : t.id}</span>
+          <span class="step-title"><small>Task ${t.id}</small>${t.title}</span>
+          <span class="step-state">${done ? 'Done' : isCur ? 'Now' : ''}</span>
+        </button>
+        ${isOpen ? `<div class="step-body"><p>${t.body}</p>${samples}${go}</div>` : ''}
+      </li>`;
+    }).join('');
     $('#doneBanner').hidden = !Object.values(state.tasks).every(Boolean);
+    $$('#taskList [data-toggle]').forEach(b => b.onclick = () => { const id = +b.dataset.toggle; openTask = show === id ? -1 : id; renderTasks(); });
     $$('#taskList [data-go]').forEach(b => b.onclick = () => { showPane(b.dataset.go); if (b.dataset.sub) showSub(b.dataset.sub); });
     $$('#taskList [data-sample]').forEach(b => b.onclick = () => {
       const [tid, i] = b.dataset.sample.split('-').map(Number);
@@ -483,10 +497,11 @@
     body.innerHTML = state.chat.map(m => {
       if (m.from === 'note') return `<div class="day-note">${esc(m.text)}</div>`;
       if (m.from === 'customer') return `<div class="msg out">${esc(m.text)}<span class="meta">${hhmm(m.t)}</span></div>`;
-      if (m.from === 'owner') return `<div class="msg in owner"><span class="who">Owner (personal reply)</span>${esc(m.text)}<span class="meta">${hhmm(m.t)}</span></div>`;
-      if (m.from === 'promo') return `<div class="msg in promo"><span class="who">Promotion · approved by owner</span>${esc(m.text)}<span class="meta">${hhmm(m.t)}</span></div>`;
-      return `<div class="msg in"><span class="who">${esc(m.agent || 'Assistant')}</span>${esc(m.text)}<span class="meta">${m.ms ? (m.ms / 1000).toFixed(1) + 's reply · ' : ''}${hhmm(m.t)}</span>${m.why ? `<span class="why">Why: ${esc(m.why)}</span>` : ''}</div>`;
-    }).join('') + (typing ? '<div class="typing">Assistant is typing…</div>' : '');
+      if (m.from === 'owner') return `<div class="msg in ag-own"><span class="who"><i></i>Owner · personal reply</span>${esc(m.text)}<span class="meta">${hhmm(m.t)}</span></div>`;
+      if (m.from === 'promo') return `<div class="msg in ag-ins"><span class="who"><i></i>Offer · approved by the owner</span>${esc(m.text)}<span class="meta">${hhmm(m.t)}</span></div>`;
+      return `<div class="msg in ${agCls(m.agent)}"><span class="who"><i></i>${esc(m.agent || 'Assistant')}</span>${esc(m.text)}<span class="meta">${m.ms ? (m.ms / 1000).toFixed(1) + 's reply · ' : ''}${hhmm(m.t)}</span>${m.why ? `<details class="why" data-t="${m.t}" ${openWhy.has(m.t) ? 'open' : ''}><summary>Why this reply?</summary><p>${esc(m.why)}</p></details>` : ''}</div>`;
+    }).join('') + (typing ? '<div class="typing" aria-label="Assistant is typing"><span></span><span></span><span></span></div>' : '');
+    $$('details.why', body).forEach(d => d.addEventListener('toggle', () => { d.open ? openWhy.add(+d.dataset.t) : openWhy.delete(+d.dataset.t); }));
     if (nearBottom || typing || justSent) body.scrollTop = body.scrollHeight;
     justSent = false;
     const cur = currentTask();
@@ -509,8 +524,8 @@
         return `<tr><td>${esc(p.name)}${warn}</td><td class="num">${open ? `<input class="qty" type="number" min="0" max="999" value="${l.qty}" data-line="${idx}" aria-label="Quantity of ${esc(p.name)}">` : l.qty}</td><td class="num">${money(p.price)}</td></tr>`;
       }).join('');
       const reasons = a.lines.map(l => `“${esc(l.alias)}” → ${esc(prod(l.id).name)}, quantity ${l.explicit ? l.requested : '1 (no number given, so 1 assumed)'}`).join('; ');
-      return `<div class="card ${open ? '' : 'resolved'}" data-id="${a.id}">
-        <div class="card-top"><span class="card-type">🧾 Order #${a.ref} · Order agent</span>${statusTag}</div>
+      return `<div class="card ag-ord ${open ? '' : 'resolved'}" data-id="${a.id}">
+        <div class="card-top"><div><span class="agent-chip"><i></i>Order agent</span><span class="card-type">Order #${a.ref}</span></div>${statusTag}</div>
         <div class="field-label">Customer wrote (${a.pcm ? 'Pidgin' : 'English'})</div><div class="quote">${esc(a.customerText)}</div>
         <div class="field-label">Proposed order</div>
         <table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Price</th></tr></thead><tbody>${rows}</tbody></table>
@@ -521,8 +536,8 @@
     }
     if (a.type === 'restock') {
       const p = prod(a.productId);
-      return `<div class="card ${open ? '' : 'resolved'}" data-id="${a.id}">
-        <div class="card-top"><span class="card-type">📦 Low-stock alert · Inventory agent</span>${statusTag}</div>
+      return `<div class="card ag-inv ${open ? '' : 'resolved'}" data-id="${a.id}">
+        <div class="card-top"><div><span class="agent-chip"><i></i>Inventory agent</span><span class="card-type">Low-stock alert</span></div>${statusTag}</div>
         <p><b>${esc(p.name)}</b> is down to <b>${a.stockAtAlert}</b> (alert level ${p.threshold}).</p>
         <div class="field-label">Proposed action</div>
         <p class="reason">Reorder ${open ? `<input class="qty" type="number" min="1" max="999" value="${a.qty}" aria-label="Reorder quantity"> ` : `<b>${a.qty}</b> `}from ${esc(SHOP.supplier)}.</p>
@@ -532,8 +547,8 @@
       </div>`;
     }
     if (a.type === 'handoff') {
-      return `<div class="card ${open ? '' : 'resolved'}" data-id="${a.id}">
-        <div class="card-top"><span class="card-type">💬 Needs your reply · Enquiry agent</span>${statusTag}</div>
+      return `<div class="card ag-enq ${open ? '' : 'resolved'}" data-id="${a.id}">
+        <div class="card-top"><div><span class="agent-chip"><i></i>Enquiry agent</span><span class="card-type">A customer needs you</span></div>${statusTag}</div>
         <div class="field-label">Customer wrote</div><div class="quote">${esc(a.customerText)}</div>
         <div class="field-label">Why it came to you</div><p class="reason">This looks like a complaint, a change, or something the assistant wasn't sure about, so it didn't answer on its own.</p>
         ${open ? `<div class="field-label">Your reply</div><textarea placeholder="Type your reply to the customer" maxlength="400">${a.pcm ? 'Sorry about that o. Make I check am and get back to you today.' : "I'm sorry about that. Let me check and get back to you today."}</textarea>
@@ -541,8 +556,8 @@
       </div>`;
     }
     if (a.type === 'promo') {
-      return `<div class="card ${open ? '' : 'resolved'}" data-id="${a.id}">
-        <div class="card-top"><span class="card-type">📣 Suggested action · Insights agent</span>${statusTag}</div>
+      return `<div class="card ag-ins ${open ? '' : 'resolved'}" data-id="${a.id}">
+        <div class="card-top"><div><span class="agent-chip"><i></i>Insights agent</span><span class="card-type">Suggested action: a promotion</span></div>${statusTag}</div>
         <div class="field-label">Proposed action</div><p class="reason">Send this promotion to 24 regular customers (fictional). You can edit the wording before approving.</p>
         ${open ? `<textarea maxlength="400">${esc(a.text)}</textarea>` : `<div class="quote">${esc(a.text)}</div>`}
         <div class="field-label">Why</div><p class="reason">${esc(a.why)}</p>
@@ -556,7 +571,7 @@
     const open = state.approvals.filter(a => a.status === 'open');
     const done = state.approvals.filter(a => a.status !== 'open').sort((x, y) => y.resolvedAt - x.resolvedAt);
     $('#approvals').innerHTML =
-      `<p class="muted small-text">The agents ask you before anything that affects customers or stock. Each request shows what they saw, what they propose and why.</p>`
+      `<p class="muted">The agents ask you before anything that affects customers or stock. Each request shows what they saw, what they propose and why.</p>`
       + (open.length ? open.map(approvalCard).join('') : '<div class="empty">Nothing waiting for approval. New orders, low-stock alerts and messages for you will appear here.</div>')
       + (done.length ? `<details><summary>Earlier decisions (${done.length})</summary>${done.map(approvalCard).join('')}</details>` : '');
     bindCards($('#approvals'));
@@ -595,8 +610,8 @@
     $('#stock').innerHTML = `<h3>Low-stock alerts from the inventory agent</h3>
       ${alerts.length ? alerts.map(approvalCard).join('') : '<div class="empty">No low-stock alerts right now.</div>'}
       <h3 style="margin-top:1.2rem">All stock</h3>
-      <p class="muted small-text">Live stock levels. The inventory agent updates these when you approve orders or restocks, and raises an alert when an item reaches its alert level.</p>
-      <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th class="num">Price</th><th class="num">In stock</th><th class="num">Alert at</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      <p class="muted">Live stock levels. The inventory agent updates these when you approve orders or restocks, and raises an alert when an item reaches its alert level.</p>
+      <div class="table-wrap"><table><thead><tr><th>Product</th><th class="num">Price</th><th class="num">In stock</th><th class="num">Alert at</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     bindCards($('#stock'));
   }
 
@@ -639,12 +654,12 @@
       const isF = i === 8;
       const label = isF ? 'Next week (forecast)' : `w/c ${weeks[i]}`;
       const path = `M${x},${H - padB} V${top + 4} Q${x},${top} ${x + 4},${top} H${x + w - 4} Q${x + w},${top} ${x + w},${top + 4} V${H - padB} Z`;
-      return `<path d="${path}" fill="${isF ? 'url(#hatch)' : 'var(--bar)'}" ${isF ? 'stroke="var(--bar)" stroke-width="1.5" stroke-dasharray="4 3"' : ''}/>
+      return `<path d="${path}" fill="${isF ? 'url(#hatch)' : 'var(--leaf)'}" ${isF ? 'stroke="var(--leaf)" stroke-width="1.5" stroke-dasharray="4 3"' : ''}/>
         <rect x="${padL + i * bw}" y="${padT}" width="${bw}" height="${H - padT - padB}" fill="transparent" data-tip="${label}: ${money(v)}"/>
         <text class="axis" x="${x + w / 2}" y="${H - 8}" text-anchor="middle">${isF ? 'Next' : weeks[i]}</text>`;
     }).join('');
     const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly revenue for the last 8 weeks and next week's forecast">
-      <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e5f2ea"/><line x1="0" y1="0" x2="0" y2="6" stroke="#2f7d58" stroke-width="2"/></pattern></defs>
+      <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e3f1e9"/><line x1="0" y1="0" x2="0" y2="6" stroke="#1f7a55" stroke-width="2"/></pattern></defs>
       ${grid}<line x1="${padL}" x2="${W}" y1="${H - padB}" y2="${H - padB}" stroke="#c9cfcb"/>${bars}</svg>`;
 
     const arrow = d => d > 0 ? `<span class="trend-up">▲ ${d}</span>` : d < 0 ? `<span class="trend-down">▼ ${-d}</span>` : '<span>–</span>';
@@ -658,7 +673,7 @@
     const promos = cardsOfType('promo');
 
     $('#insights').innerHTML = `
-      <p class="muted small-text">Weekly summary for w/c ${weeks[7]} (last full week), written by the insights agent from the shop's sales records.</p>
+      <p class="muted">Weekly summary for w/c ${weeks[7]} (last full week), written by the insights agent from the shop's sales records.</p>
       <div class="kpis">
         <div class="kpi"><div class="label">Revenue last week</div><div class="value">${money(last)}</div><div class="delta">${change >= 0 ? '▲' : '▼'} ${Math.abs(change).toFixed(0)}% vs week before</div></div>
         <div class="kpi"><div class="label">Items sold</div><div class="value">${units}</div><div class="delta">across ${P.length} products</div></div>
@@ -675,12 +690,12 @@
       <h3>Weekly revenue</h3>
       <div class="chart-wrap" id="chartWrap">${svg}<div class="chart-tip" hidden></div></div>
       <h3>Demand forecast by product</h3>
-      <div style="overflow-x:auto"><table><thead><tr><th>Product</th><th class="num">Sold last wk</th><th class="num">Change</th><th class="num">Forecast next wk</th><th class="num">In stock</th><th class="num">Stock lasts</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Product</th><th class="num">Sold last wk</th><th class="num">Change</th><th class="num">Forecast next wk</th><th class="num">In stock</th><th class="num">Stock lasts</th></tr></thead><tbody>${rows}</tbody></table></div>
       <details><summary>How the forecast works</summary>
         <p>The insights agent uses <b>simple exponential smoothing</b>: next week's forecast is a weighted average of past weeks, where each week counts half as much as the week after it (smoothing factor 0.5). Recent weeks therefore matter most. It suits short, up-and-down sales records, but it cannot know about events it hasn't seen, such as a sudden rush or a supplier delay, so treat it as a guide.</p>
       </details>
       <h3 style="margin-top:1.2rem">Action suggested by the insights agent</h3>
-      <p class="muted small-text">Nothing is sent to customers unless you approve it.</p>
+      <p class="muted">Nothing is sent to customers unless you approve it.</p>
       ${promos.map(approvalCard).join('')}`;
     bindCards($('#insights'));
 
@@ -694,8 +709,8 @@
   }
 
   function renderLog() {
-    $('#log').innerHTML = `<p class="muted small-text">Everything the agents and you have done, newest first.</p>` + state.log.map(l =>
-      `<div class="log-row"><time>${hhmm(l.t)}</time><div><b>${esc(l.agent)}</b>: ${esc(l.text)}${l.status ? ` <span class="tag ${l.status.includes('waiting') ? 'warn' : l.status === 'rejected' || l.status === 'dismissed' ? 'grey' : ''}">${esc(l.status)}</span>` : ''}</div></div>`).join('');
+    $('#log').innerHTML = `<p class="muted">Everything the agents and you have done, newest first.</p>` + state.log.map(l =>
+      `<div class="log-row ${agCls(l.agent)}"><time>${hhmm(l.t)}</time><span class="log-dot"></span><div><b>${esc(l.agent)}</b> ${esc(l.text)}${l.status ? ` <span class="tag ${l.status.includes('waiting') ? 'warn' : l.status === 'rejected' || l.status === 'dismissed' ? 'grey' : ''}">${esc(l.status)}</span>` : ''}</div></div>`).join('');
   }
 
   // ------------------------------------------------------------- navigation
@@ -711,8 +726,8 @@
   function fitChat() {
     const pane = $('.pane-chat');
     if (window.innerWidth > 1100) { pane.style.height = ''; return; }
-    const top = $('.mobile-tabs').getBoundingClientRect().bottom + window.scrollY;
-    pane.style.height = Math.max(360, window.innerHeight - top - 12) + 'px';
+    const top = $('.topbar').offsetHeight, nav = $('.mobile-tabs').offsetHeight;
+    pane.style.height = Math.max(380, window.innerHeight - top - nav - 40) + 'px';
   }
   function showSub(name) {
     $('#toast').hidden = true;

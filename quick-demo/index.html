@@ -2,77 +2,102 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Shop Assistant Prototype (demo)</title>
+<meta name="theme-color" content="#0d3a2c">
+<title>Mama Tolu's · Shop Assistant Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <!-- ============ LOGIN ============ -->
-<section id="login" class="login-wrap" hidden>
-  <form id="loginForm" class="login-card" autocomplete="off">
-    <p class="eyebrow">Research prototype · fictional data only</p>
-    <h1>Multi-agent shop assistant</h1>
-    <p class="muted">Sign in with the shared demo login from the questionnaire.</p>
-    <label>Username <input id="loginUser" name="u" required autocapitalize="off" spellcheck="false"></label>
-    <label>Password <input id="loginPass" name="p" type="password" required></label>
-    <p id="loginError" class="error" hidden>That login doesn't match. Please check the questionnaire for the demo login.</p>
-    <button class="btn primary" type="submit">Open the prototype</button>
-    <p class="fine">This page is a demo. Please don't type real names, phone numbers, addresses or business details anywhere in it. Nothing you type leaves your browser.</p>
-  </form>
+<section id="login" class="login" hidden>
+  <div class="login-art">
+    <div class="pattern" aria-hidden="true"></div>
+    <div class="login-copy">
+      <p class="kicker">Research prototype · GCU Honours Project</p>
+      <h1>The shop assistant that <em>asks before it acts.</em></h1>
+      <p class="lede">Four AI agents share the everyday work of a small Nigerian-run shop in the UK. The owner stays in charge.</p>
+      <ul class="agent-roll">
+        <li class="ag-enq"><i></i>Enquiry agent<span>answers customers in English or Pidgin</span></li>
+        <li class="ag-ord"><i></i>Order agent<span>turns chat messages into orders</span></li>
+        <li class="ag-inv"><i></i>Inventory agent<span>watches stock and flags shortages</span></li>
+        <li class="ag-ins"><i></i>Insights agent<span>sums up the week's sales</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="login-panel">
+    <form id="loginForm" class="login-card" autocomplete="off">
+      <span class="seal" aria-hidden="true">MT</span>
+      <h2>Welcome</h2>
+      <p class="muted">Sign in with the demo login from the questionnaire.</p>
+      <label><span>Username</span><input id="loginUser" name="u" required autocapitalize="off" spellcheck="false"></label>
+      <label><span>Password</span><input id="loginPass" name="p" type="password" required></label>
+      <p id="loginError" class="error" hidden>That login doesn't match. Please check the questionnaire.</p>
+      <button class="btn primary block" type="submit">Open the prototype <span aria-hidden="true">→</span></button>
+      <p class="fine">Everything here is made up. Please don't type real names, phone numbers, addresses or business details. Nothing you type leaves your browser.</p>
+    </form>
+  </div>
 </section>
 
 <!-- ============ APP ============ -->
 <div id="app" hidden>
   <header class="topbar">
     <div class="brand">
-      <span class="logo" aria-hidden="true">MT</span>
-      <div>
+      <span class="seal small" aria-hidden="true">MT</span>
+      <div class="brand-text">
         <strong id="shopName"></strong>
-        <span class="pill">Fictional demo shop</span>
+        <span>Multi-agent assistant · demo shop with made-up data</span>
       </div>
     </div>
     <div class="top-actions">
       <span class="progress" id="progressLabel"></span>
-      <button class="btn ghost small" id="helpBtn" type="button">How it works</button>
-      <button class="btn ghost small" id="resetBtn" type="button">Reset demo</button>
+      <button class="icon-btn" id="helpBtn" type="button" title="How it works" aria-label="How it works">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="resetBtn" type="button" title="Reset demo" aria-label="Reset demo">
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
+      </button>
     </div>
   </header>
-
-  <nav class="mobile-tabs" role="tablist">
-    <button role="tab" data-pane="tasks" class="active">Tasks</button>
-    <button role="tab" data-pane="chat">Customer chat</button>
-    <button role="tab" data-pane="owner">Owner <span class="badge" id="mBadge" hidden></span></button>
-  </nav>
 
   <main class="layout">
     <!-- TASKS -->
     <section class="pane pane-tasks active" data-pane="tasks">
-      <h2>Your four tasks</h2>
-      <p class="muted small-text">You play two people: a <b>customer</b> messaging the shop, and the <b>shop owner</b> who supervises the assistant.</p>
-      <ol class="tasks" id="taskList"></ol>
+      <div class="pane-title">
+        <p class="kicker">Your trial</p>
+        <h2>Four short tasks</h2>
+        <p class="muted">You'll play two people: a <b>customer</b> chatting to the shop, and the <b>owner</b> who supervises the assistant.</p>
+      </div>
+      <ol class="steps" id="taskList"></ol>
       <div class="done-banner" id="doneBanner" hidden>
-        <strong>All four tasks done. Thank you!</strong>
-        <p>Feel free to keep exploring. When you're ready, go back to the questionnaire tab and continue with the questions.</p>
+        <strong>All four tasks done!</strong>
+        <p>Thank you. Feel free to keep exploring, then go back to the questionnaire tab to continue.</p>
       </div>
     </section>
 
     <!-- CHAT -->
     <section class="pane pane-chat" data-pane="chat">
+      <p class="stage-label">The customer's phone</p>
       <div class="phone">
+        <div class="phone-notch" aria-hidden="true"></div>
         <div class="chat-head">
-          <span class="avatar" aria-hidden="true">MT</span>
+          <span class="seal tiny" aria-hidden="true">MT</span>
           <div>
             <strong id="chatShopName"></strong>
-            <small>You are the customer · English or Pidgin</small>
+            <small><i class="online"></i>Assistant online · English or Pidgin</small>
           </div>
         </div>
         <div class="chat-body" id="chatBody" aria-live="polite"></div>
         <div class="chips" id="chips"></div>
         <form class="chat-input" id="chatForm" autocomplete="off">
-          <input id="chatText" placeholder="Type a message (English or Pidgin)" maxlength="300" aria-label="Message">
-          <button class="send" type="submit" aria-label="Send">➤</button>
+          <input id="chatText" placeholder="Message the shop…" maxlength="300" aria-label="Message">
+          <button class="send" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6.5 16-2.3-6.2L4 12Z"/></svg>
+          </button>
         </form>
       </div>
     </section>
@@ -80,12 +105,23 @@
     <!-- OWNER -->
     <section class="pane pane-owner" data-pane="owner">
       <div class="owner-head">
-        <h2>Owner dashboard</h2>
+        <div class="pane-title">
+          <p class="kicker">The owner's desk</p>
+          <h2>Nothing important happens without you</h2>
+        </div>
         <div class="subtabs" role="tablist">
-          <button data-sub="approvals" class="active">Approvals <span class="badge" id="aBadge" hidden></span></button>
-          <button data-sub="stock">Stock</button>
-          <button data-sub="insights">Weekly sales summary</button>
-          <button data-sub="log">Activity log</button>
+          <button data-sub="approvals" class="active">
+            <svg viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7"/></svg>Approvals <span class="badge" id="aBadge" hidden></span>
+          </button>
+          <button data-sub="stock">
+            <svg viewBox="0 0 24 24"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16Z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg>Stock
+          </button>
+          <button data-sub="insights">
+            <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 15v-4M12 15V7M17 15v-6"/></svg>Weekly sales summary
+          </button>
+          <button data-sub="log">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Activity log
+          </button>
         </div>
       </div>
       <div class="sub" data-sub="approvals" id="approvals"></div>
@@ -95,20 +131,33 @@
     </section>
   </main>
 
+  <nav class="mobile-tabs" role="tablist">
+    <button role="tab" data-pane="tasks" class="active">
+      <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>Tasks
+    </button>
+    <button role="tab" data-pane="chat">
+      <svg viewBox="0 0 24 24"><path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H8.5Z"/></svg>Customer
+    </button>
+    <button role="tab" data-pane="owner">
+      <svg viewBox="0 0 24 24"><path d="M4 20v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/><circle cx="12" cy="8" r="4"/></svg>Owner <span class="badge" id="mBadge" hidden></span>
+    </button>
+  </nav>
+
   <div class="toast" id="toast" hidden></div>
 
   <dialog id="helpDialog">
-    <h2>How the assistant works</h2>
-    <p>Four agents share the work, and you, the owner, stay in charge:</p>
-    <ul>
-      <li><b>Enquiry agent</b> answers questions about products, prices, opening hours and delivery, in English or Nigerian Pidgin, using only the shop's own product list.</li>
-      <li><b>Order agent</b> reads orders from chat messages and drafts them. <b>An order is only confirmed to the customer after you approve it.</b></li>
-      <li><b>Inventory agent</b> watches stock levels, flags low stock on the Stock page and suggests how much to restock. You approve or reject each suggestion.</li>
-      <li><b>Insights agent</b> writes a weekly sales summary, forecasts next week's demand and suggests an action, which you approve or reject.</li>
+    <div class="dialog-band" aria-hidden="true"></div>
+    <p class="kicker">How it works</p>
+    <h2>Four agents, one owner in charge</h2>
+    <ul class="agent-roll light">
+      <li class="ag-enq"><i></i>Enquiry agent<span>Answers questions about products, prices, opening hours and delivery, in English or Nigerian Pidgin, using only the shop's own product list.</span></li>
+      <li class="ag-ord"><i></i>Order agent<span>Reads orders from chat messages and drafts them. An order is only confirmed to the customer after you approve it.</span></li>
+      <li class="ag-inv"><i></i>Inventory agent<span>Watches stock, flags low stock on the Stock page and suggests how much to restock. You approve or reject each suggestion.</span></li>
+      <li class="ag-ins"><i></i>Insights agent<span>Writes a weekly sales summary, forecasts next week's demand and suggests an action, which you approve or reject.</span></li>
     </ul>
-    <p>Anything the assistant can't handle, such as complaints, is passed to you to answer.</p>
-    <p class="fine">Prototype note: this demo runs entirely in your browser with fictional data. The agents' behaviour is simulated for the trial, so replies are quick and no information is sent to any AI service.</p>
-    <form method="dialog"><button class="btn primary">Got it</button></form>
+    <p class="muted">Anything the assistant can't handle, such as a complaint, is passed to you to answer.</p>
+    <p class="fine">Prototype note: this demo runs entirely in your browser with made-up data. The agents' behaviour is simulated for the trial, so no information is sent to any AI service.</p>
+    <form method="dialog"><button class="btn primary">Let's start</button></form>
   </dialog>
 </div>
 
