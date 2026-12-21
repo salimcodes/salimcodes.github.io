@@ -362,3 +362,21 @@ p { margin: 0 0 12px; }
 .pub .pub-title { font-size: 11pt; line-height: 15pt; }
 .pub-authors { display: block; margin-top: 3px; font-size: 9.5pt; color: var(--soft); }
 .pub-authors u { text-decoration: none; font-weight: 600; color: var(--ink); }
+.pub-title a { color: inherit; }
+.pub-title a:hover { color: var(--link); text-decoration: none; }
+
+/* "More papers" toggle */
+.more-pubs > summary {
+  display: inline-block; list-style: none; cursor: pointer;
+  margin: 2px 0 6px; padding: 6px 16px;
+  font-size: 9.5pt; font-weight: 600; letter-spacing: 0.3pt;
+  color: var(--text); background: #f3f3f1; border-radius: 20px;
+  transition: background .15s, color .15s;
+}
+.more-pubs > summary::-webkit-details-marker { display: none; }
+.more-pubs > summary:hover { background: #e4e4e1; }
+.more-pubs > summary::after { content: " \2193"; }
+.more-pubs[open] > summary::after { content: " \2191"; }
+.more-pubs .less-label, .more-pubs[open] .more-label { display: none; }
+.more-pubs[open] .less-label { display: inline; }
+.more-pubs[open] > summary { margin-bottom: 22px; }
