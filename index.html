@@ -1,101 +1,171 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <title>Salim Oyinlola — Engineer, researcher & storyteller</title>
   <meta charset="utf-8">
+  <title>Salim Oyinlola</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ee">
-  <meta name="description" content="Salim Oyinlola is an engineer and AI researcher exploring intelligent systems, building communities, and collecting stories along the way.">
+  <meta name="description" content="Salim Oyinlola is an electrical and electronics engineering student and AI researcher at the University of Lagos.">
   <link rel="icon" type="image/png" href="assets/img/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/site.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
-<body class="page-home">
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <h1 class="logo"><a href="index.html">Salim Oyinlola</a></h1>
-      <ul class="navbar">
-        <li><a href="news.html">News</a></li>
-        <li><a href="registry.html">Registry</a></li>
-        <li><a href="memoirs.html">Memoirs</a></li>
-      </ul>
-    </nav>
+<body>
+
+  <!-- Sidebar (desktop) -->
+  <aside class="nav">
+    <img class="nav-img" src="assets/img/Salim.jpg" alt="Salim Oyinlola">
+    <div class="nav-name"><a href="index.html">Salim Oyinlola</a></div>
+    <div class="nav-role">EEE student &amp; AI researcher<br>University of Lagos</div>
+    <ul class="nav-links">
+      <li><a href="mailto:salimoyinlola@gmail.com">Email</a></li>
+      <li><a href="https://github.com/salimcodes" target="_blank" rel="noreferrer">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/salim-oyinlola/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+      <li><a href="https://twitter.com/SalimOyinlola" target="_blank" rel="noreferrer">Twitter</a></li>
+      <li><a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">YouTube</a></li>
+    </ul>
+    <ul class="nav-pages">
+      <li><a class="active" href="index.html">Home</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="registry.html">Registry</a></li>
+      <li><a href="memoirs.html">Memoirs</a></li>
+    </ul>
+  </aside>
+
+  <!-- Header (mobile) -->
+  <header class="nav-mobile">
+    <img src="assets/img/Salim.jpg" alt="Salim Oyinlola">
+    <div class="nav-name">Salim Oyinlola</div>
+    <div class="nav-mobile-row">
+      <a href="mailto:salimoyinlola@gmail.com">Email</a>
+      <a href="https://github.com/salimcodes" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/salim-oyinlola/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://twitter.com/SalimOyinlola" target="_blank" rel="noreferrer">Twitter</a>
+    </div>
+    <div class="nav-mobile-row pages">
+      <a href="news.html">News</a>
+      <a href="registry.html">Registry</a>
+      <a href="memoirs.html">Memoirs</a>
+    </div>
   </header>
 
-  <main>
-    <section class="home-hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Engineer · researcher · storyteller</p>
-        <h2 id="hero-title">Building useful things.<br><em>Making room for people.</em></h2>
-        <p class="hero-lede">I’m Salim, an electrical and electronics engineering student exploring how AI can help people make better decisions—in energy, agriculture, and beyond.</p>
-        <div class="hero-actions">
-          <a class="recommend-btn" href="#work">Explore my work</a>
-          <a class="text-link" href="mailto:salimoyinlola@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+  <main class="main">
+    <div class="content-grid">
+
+      <!-- BIO -->
+      <section class="gc-bio bio">
+        <p>Hi! I'm Salim, an undergraduate in Electrical &amp; Electronics Engineering at the <a href="https://unilag.edu.ng/" target="_blank" rel="noreferrer">University of Lagos</a>, where I work in the <a href="http://airol.unilag.edu.ng/" target="_blank" rel="noreferrer">Artificial Intelligence and Robotics Lab</a> under <a href="https://www.linkedin.com/in/chika-yinka-banjo/" target="_blank" rel="noreferrer">Dr. Chika Yinka-Banjo</a>. I'm an IEEE Computer Society Richard E. Merwin Scholar, and in 2025 I was a research intern at Iowa State University's <a href="https://trac-ai.iastate.edu/" target="_blank" rel="noreferrer">Translational AI Center</a> with <a href="https://www.engineering.iastate.edu/people/profile/soumiks/" target="_blank" rel="noreferrer">Dr. Soumik Sarkar</a>.</p>
+        <p>I'm interested in how AI can help people make better decisions, and in making sure it works for the people and cultures it's usually not built around. Lately I've been thinking about:</p>
+        <ul class="interests">
+          <li>Culturally grounded evaluation of language models, especially for African contexts</li>
+          <li>Computer vision for fine-grained understanding of human motion</li>
+          <li>Machine learning for energy and agriculture</li>
+        </ul>
+        <p>I also work as an ML/AI engineer at <a href="https://www.curacel.co/" target="_blank" rel="noreferrer">Curacel</a>, and I run <a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">Beyond the Classroom</a>, a show of student stories in tech. I write about the journey in my <a href="memoirs.html">memoirs</a>.</p>
+      </section>
+
+      <!-- NEWS RAIL -->
+      <aside class="gc-news">
+        <h2 class="updates-title">Updates</h2>
+        <div class="updates-scroll">
+          <div class="update-item"><span class="update-date">Nov 2025</span>Season two of <a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">Open Source Stories</a> is live: ten students across eight countries and seven schools.</div>
+          <div class="update-item"><span class="update-date">May 2025</span>Joined the <a href="https://trac-ai.iastate.edu/education/reu/" target="_blank" rel="noreferrer">TrAC REU</a> at Iowa State University with Dr. Soumik Sarkar.</div>
+          <div class="update-item"><span class="update-date">Apr 2025</span>Joined the ML/AI engineering team at <a href="https://www.curacel.co/" target="_blank" rel="noreferrer">Curacel</a>.</div>
+          <div class="update-item"><span class="update-date">Feb 2025</span>Spoke at Microsoft DevConnect 2025 on custom translation for Nigerian languages with Azure AI.</div>
+          <div class="update-item"><span class="update-date">Nov 2024</span>Our IEEE UNILAG team won the IEEE IAS Engineering Student Chapter Design Contest (Africa) again, with AgriTracka.</div>
+          <div class="update-item"><span class="update-date">Oct 2024</span><a href="https://youtube.com/playlist?list=PLmbXeEhgz7-7JZmnY8NmjXU31Q7BjbpzE" target="_blank" rel="noreferrer">Open Source Stories</a>, made with GitHub Education, went live.</div>
+          <div class="update-item"><span class="update-date">May 2024</span>Summer analyst at <a href="https://www.axxelagroup.com/" target="_blank" rel="noreferrer">Axxela</a>, where my interest in ML for energy began.</div>
+          <div class="update-item"><span class="update-date">Apr 2024</span>Season one of <a href="https://youtube.com/playlist?list=PLmbXeEhgz7-7Dw95weoKvh6O2U321A8wB" target="_blank" rel="noreferrer">Beyond the Classroom</a> launched.</div>
+          <div class="update-item"><span class="update-date">Jan 2024</span>Led our IEEE UNILAG team to win the IEEE IAS design contest (Africa).</div>
+          <div class="update-item"><span class="update-date">Sep 2023</span>Became Microsoft Certified: Azure AI Engineer Associate.</div>
+          <div class="update-item"><span class="update-date">Jul 2023</span>Joined the AI and Robotics Lab at the University of Lagos.</div>
+          <div class="update-item"><span class="update-date">Nov 2022</span>Accepted into the <a href="https://education.github.com/experts" target="_blank" rel="noreferrer">GitHub Campus Experts</a> program.</div>
+          <a class="updates-more" href="news.html">All news &rarr;</a>
         </div>
-        <div class="social" aria-label="Social profiles">
-          <a class="social-item" href="https://github.com/salimcodes" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-          <a class="social-item" href="https://www.linkedin.com/in/salim-oyinlola/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-          <a class="social-item" href="https://twitter.com/SalimOyinlola" target="_blank" rel="noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
-        </div>
-      </div>
-      <div class="hero-portrait">
-        <img src="assets/img/Salim.jpg" alt="Salim Oyinlola">
-        <span class="portrait-note">Lagos, Nigeria<br><span>Curious by default.</span></span>
-      </div>
-      <a class="scroll-cue" href="#work"><span aria-hidden="true">↓</span> Scroll to explore</a>
-    </section>
+      </aside>
 
-    <section class="work-section container" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">A few things I care about</p><h2 id="work-title">Work, words &amp; side quests</h2></div>
-        <span class="section-index">01 / 03</span>
-      </div>
-      <div class="project-grid">
-        <a class="project-card project-research" href="reading-the-serve/">
-          <span class="project-number">01 — Research</span>
-          <span class="project-icon" aria-hidden="true">⌁</span>
-          <h3>AI for decisions<br>that matter.</h3>
-          <p>Research across machine learning, intelligent systems, energy and agriculture.</p>
-          <span class="project-link">Explore research <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="project-card project-stories" href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">
-          <span class="project-number">02 — Community</span>
-          <img src="assets/img/btc-preview.jpg" alt="Beyond the Classroom, a student storytelling project" loading="lazy">
-          <h3>Beyond the Classroom</h3>
-          <p>Student stories that make ambitious paths feel a little more possible.</p>
-          <span class="project-link">Watch the stories <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="project-card project-writing" href="memoirs.html">
-          <span class="project-number">03 — Writing</span>
-          <span class="writing-mark" aria-hidden="true">“</span>
-          <h3>Notes from<br>the journey.</h3>
-          <p>Field notes on growing up, finding your people, and figuring it out as you go.</p>
-          <span class="project-link">Read the memoirs <span aria-hidden="true">↗</span></span>
-        </a>
-      </div>
-    </section>
+      <div class="gc-main">
 
-    <section class="about-strip">
-      <div class="container about-inner">
-        <p class="eyebrow">Currently</p>
-        <p>Studying Electrical &amp; Electronics Engineering at the <a href="https://unilag.edu.ng/" target="_blank" rel="noreferrer">University of Lagos</a>; affiliated with the AI and Robotics Laboratory. I’m an IEEE Computer Society Richard E. Merwin Scholar and an alum of the Iowa State University Translational AI Center REU.</p>
-        <a class="text-link" href="news.html">A little more about the journey <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
+        <!-- RESEARCH & PROJECTS -->
+        <section class="section">
+          <h2 class="section-title">Research &amp; Projects</h2>
 
-    <section class="latest container">
-      <div class="section-heading"><div><p class="eyebrow">Fresh from the notebook</p><h2>Recent news</h2></div><a class="text-link" href="news.html">All updates <span aria-hidden="true">→</span></a></div>
-      <ul class="list">
-        <li><span class="news-date">Nov ’25</span><div><strong>Open Source Stories, season two</strong><p>Ten students across eight countries share their journeys. Now live on <a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">YouTube</a>.</p></div></li>
-        <li><span class="news-date">May ’25</span><div><strong>Iowa State University REU</strong><p>Joined the Translational AI Center (TrAC) under Dr. Soumik Sarkar.</p></div></li>
-        <li><span class="news-date">Apr ’25</span><div><strong>Joined Curacel</strong><p>Building AI-powered infrastructure for insurance solutions.</p></div></li>
-      </ul>
-    </section>
+          <div class="pub-row">
+            <div class="pub-img"><a href="taboo/"><span class="tile">AfriTaboo</span></a></div>
+            <div class="pub-body">
+              <div class="pub-title"><a href="taboo/">AfriTaboo: A Person-Sourced Benchmark of African Cultural Taboos</a></div>
+              <div class="pub-venues"><span class="pub-venue">Ongoing</span><span class="pub-venue">LLM evaluation</span></div>
+              <div class="pub-desc">Collecting taboos from across African cultures, in contributors' own words, then mapping which ones are shared between cultures. The goal is to test whether language models understand them.</div>
+              <div class="pub-links"><a href="taboo/">contribute</a><a href="grid/">taboo grid</a></div>
+            </div>
+          </div>
+
+          <div class="pub-row">
+            <div class="pub-img"><a href="reading-the-serve/"><img src="reading-the-serve/media/hero.jpg" alt="A tennis player serving" loading="lazy"></a></div>
+            <div class="pub-body">
+              <div class="pub-title"><a href="reading-the-serve/">Reading the Serve: What Happens When AI Tries to Understand Tennis?</a></div>
+              <div class="pub-venues"><span class="pub-venue">Computer vision</span></div>
+              <div class="pub-desc">Can a model tell flat, slice and kick serves apart? Every model we tested landed at chance. This is the story of why.</div>
+              <div class="pub-links"><a href="reading-the-serve/">write-up</a><a href="slides/">slides</a></div>
+            </div>
+          </div>
+
+          <div class="pub-row">
+            <div class="pub-img"><a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer"><img src="assets/img/btc-preview.jpg" alt="Beyond the Classroom" loading="lazy"></a></div>
+            <div class="pub-body">
+              <div class="pub-title"><a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">Beyond the Classroom</a></div>
+              <div class="pub-venues"><span class="pub-venue">Community</span><span class="pub-venue">with GitHub Education</span></div>
+              <div class="pub-desc">A show of students building careers in tech. Its Open Source Stories series has featured students from eight countries.</div>
+              <div class="pub-links"><a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">youtube</a><a href="https://open.spotify.com/episode/469SZ0cl03awAKIVbBnep0" target="_blank" rel="noreferrer">spotify</a></div>
+            </div>
+          </div>
+
+          <div class="pub-row">
+            <div class="pub-img"><img src="assets/img/soundasabell-preview.jpg" alt="SoundAsABell Initiative" loading="lazy"></div>
+            <div class="pub-body">
+              <div class="pub-title">SoundAsABell Initiative</div>
+              <div class="pub-venues"><span class="pub-venue">UN Millennium Fellowship, 2021</span></div>
+              <div class="pub-desc">A mental health advocacy group I founded as a Millennium Fellow, working to dismantle stigma around mental illness among young Nigerians.</div>
+              <div class="pub-links"><a href="registry.html">more</a></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TALKS -->
+        <section class="section">
+          <h2 class="section-title">Talks</h2>
+          <div class="dated-list">
+            <div class="dated-row"><span>Bridging Language Gaps: Custom Translator for Nigerian Languages with Azure AI. <em>Microsoft DevConnect</em></span><span class="date">Feb 2025</span></div>
+            <div class="dated-row"><span>Transforming business with Azure Form Recognizer. <a href="https://youtu.be/kja1_wpP0sc" target="_blank" rel="noreferrer"><em>Global AI Conference</em></a></span><span class="date">Dec 2023</span></div>
+            <div class="dated-row"><span>LangChain and Large Language Models (workshop). <a href="https://devfest.dscunilag.dev/" target="_blank" rel="noreferrer"><em>DevFest Lagos, Student Edition</em></a></span><span class="date">Dec 2023</span></div>
+            <div class="dated-row"><span>Creating AI models with SQL using MindsDB. <a href="https://datafestafrica.com/" target="_blank" rel="noreferrer"><em>DataFest Africa</em></a></span><span class="date">Oct 2023</span></div>
+            <div class="dated-row"><span>Panel moderator, Open Source. <a href="https://salimoyinlola.medium.com/memoirs-of-salim-a-fireside-chat-with-four-of-the-biggest-names-in-the-african-tech-ecosystem-b78d3ed1a055" target="_blank" rel="noreferrer"><em>GitHub Octernship Career Fair, Lagos</em></a></span><span class="date">Apr 2023</span></div>
+            <div class="dated-row"><span>Deploying your resume with GitHub and Microsoft Azure. <em>Microsoft ADC, Lagos</em></span><span class="date">Mar 2023</span></div>
+          </div>
+        </section>
+
+        <!-- AWARDS -->
+        <section class="section">
+          <h2 class="section-title">Honors &amp; Awards</h2>
+          <div class="dated-list">
+            <div class="dated-row"><span>IEEE Computer Society Richard E. Merwin Scholar</span><span class="date"></span></div>
+            <div class="dated-row"><span>Winner, IEEE IAS Engineering Student Chapter Design Contest (Africa), AgriTracka</span><span class="date">2024</span></div>
+            <div class="dated-row"><span>Winner, IEEE IAS Engineering Student Chapter Design Contest (Africa)</span><span class="date">2024</span></div>
+            <div class="dated-row"><span>Gold Milestone, Microsoft Learn Student Ambassadors</span><span class="date">2023</span></div>
+            <div class="dated-row"><span>Runner-up, GitHub Global Hackathon</span><span class="date">2023</span></div>
+            <div class="dated-row"><span>Top 100, Hashnode Global Writeathon (Cloud Computing)</span><span class="date">2022</span></div>
+            <div class="dated-row"><span>Runner-up, Deepgram Global Hackathon</span><span class="date">2022</span></div>
+            <div class="dated-row"><span>Winner, Jemila Abubakar Memorial Essay Competition (1 of 486 entries)</span><span class="date">2022</span></div>
+            <div class="dated-row"><span>United Nations Millennium Fellow</span><span class="date">2021</span></div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          &copy; 2026 Salim Oyinlola. Design adapted from <a href="https://abdulhaim.github.io/" target="_blank" rel="noreferrer">Marwa Abdulhai</a>'s website.
+        </footer>
+      </div>
+    </div>
   </main>
-
-  <footer class="site-footer"><div class="container"><small>© <span id="year">2026</span> Salim Oyinlola</small><small>Lagos, Nigeria · Built with curiosity</small></div></footer>
 </body>
 </html>
