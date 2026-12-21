@@ -356,3 +356,9 @@ p { margin: 0 0 12px; }
 @media (max-width: 767px) {
   .news-row { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* PAPERS (text-only list) -------------------------------- */
+.pub { margin-bottom: 22px; }
+.pub .pub-title { font-size: 11pt; line-height: 15pt; }
+.pub-authors { display: block; margin-top: 3px; font-size: 9.5pt; color: var(--soft); }
+.pub-authors u { text-decoration: none; font-weight: 600; color: var(--ink); }
