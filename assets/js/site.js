@@ -45,6 +45,11 @@
         fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
           .then(function (r) {
             if (!r.ok) throw new Error();
+            return r.json().catch(function () { return {}; });
+          })
+          .then(function (data) {
+            // FormSubmit answers 200 with success "false" (e.g. before activation)
+            if (data && String(data.success) === "false") throw new Error();
             form.hidden = true;
             form.parentElement.querySelector(".modal-done").hidden = false;
             status.textContent = "";

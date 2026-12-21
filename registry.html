@@ -1,118 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <title>Salim Oyinlola - The Registry</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/site.css" />
-    <script src="assets/js/site.js" defer></script>
+  <meta charset="utf-8">
+  <title>Registry · Salim Oyinlola</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What Salim Oyinlola is reading, and the side projects he runs.">
+  <link rel="icon" type="image/png" href="assets/img/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
-<body class="page-registry">
-    <header class="site-header">
-        <nav class="nav container" aria-label="Main navigation">
-            <h1 class="logo"><a href="index.html">Salim Oyinlola</a></h1>
-            <ul class="navbar">
-                <li><a href="news.html">News</a></li>
-                <li><a href="registry.html">Registry</a></li>
-                <li><a href="memoirs.html">Memoirs</a></li>
-            </ul>
-        </nav>
-    </header>
+<body>
 
-    <div class="container">
-        <div class="page-title-area">
-            <h1>The Registry</h1>
-            <p>Tracking active pursuits, intellectual consumption, and community impact.</p>
-        </div>
+  <aside class="nav">
+    <img class="nav-img" src="assets/img/Salim.jpg" alt="Salim Oyinlola">
+    <div class="nav-name"><a href="index.html">Salim Oyinlola</a></div>
+    <div class="nav-role">EEE student &amp; AI researcher<br>University of Lagos</div>
+    <ul class="nav-links">
+      <li><a href="mailto:salimoyinlola@gmail.com">Email</a></li>
+      <li><a href="https://github.com/salimcodes" target="_blank" rel="noreferrer">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/salim-oyinlola/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+      <li><a href="https://twitter.com/SalimOyinlola" target="_blank" rel="noreferrer">Twitter</a></li>
+      <li><a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">YouTube</a></li>
+    </ul>
+    <ul class="nav-pages">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a class="active" href="registry.html">Registry</a></li>
+      <li><a href="memoirs.html">Memoirs</a></li>
+    </ul>
+  </aside>
 
-        <div class="hub-grid">
-            <div class="hub-section">
-                <h2>Reading List</h2>
-                
-                <div class="book-cat">
-                    <h3>📖 In-Progress</h3>
-                    <ul class="book-list">
-                        <li>"How Life Imitates Chess" - Garry Kasparov</li>
-                        <li>"Where Research Begins" - Thomas S. Mullaney and Christopher Rea</li>
-                    </ul>
-                </div>
-
-                <div class="book-cat">
-                    <h3>✅ Recently Completed</h3>
-                    <ul class="book-list">
-                        <li>"I think therefore I play" - Andrea Pirlo</li>
-                    </ul>
-                </div>
-
-                <div class="book-cat">
-                    <h3>⏳ Queued</h3>
-                    <ul class="book-list">
-                        <li>"Outliers" - Malcolm Gladwell</li>
-                        <li>"Atomic Habits" - James Clear</li>
-                        <li>"Working Backwards" - Colin Bryar and Bill Carr</li>
-                    </ul>
-                </div>
-
-                <button type="button" class="recommend-btn" data-open="recommend-dialog">Recommend a Book</button>
-
-                <dialog id="recommend-dialog" class="modal" aria-labelledby="recommend-title">
-                    <form class="modal-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-ajax>
-                        <button type="button" class="modal-close" data-close aria-label="Close">×</button>
-                        <p class="modal-kicker">The Registry · Reading List</p>
-                        <h3 id="recommend-title">Recommend a Book</h3>
-                        <p class="modal-lede">Got a book you think I should read? Tell me about it.</p>
-
-                        <label class="field">
-                            <span>Your email</span>
-                            <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-                        </label>
-                        <label class="field">
-                            <span>Book title &amp; author</span>
-                            <input type="text" name="book" placeholder="e.g. &quot;Outliers&quot; - Malcolm Gladwell" required maxlength="200">
-                        </label>
-                        <label class="field">
-                            <span>A short note on the book</span>
-                            <textarea name="note" rows="4" maxlength="500" placeholder="Why should I read it?" required></textarea>
-                            <small class="field-count" aria-live="polite">0 / 500</small>
-                        </label>
-                        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <input type="hidden" name="_subject" value="New book recommendation from salimcodes.github.io">
-
-                        <div class="modal-actions">
-                            <button type="submit" class="recommend-btn">Send Recommendation</button>
-                            <p class="form-status" role="status" aria-live="polite"></p>
-                        </div>
-                    </form>
-                    <div class="modal-done" hidden>
-                        <div class="done-mark" aria-hidden="true">✓</div>
-                        <h3>Thank you!</h3>
-                        <p>Your recommendation is in. I'll add it to the queue.</p>
-                        <button type="button" class="recommend-btn" data-close>Close</button>
-                    </div>
-                </dialog>
-            </div>
-
-            <div class="hub-section">
-                <h2>Sidequests</h2>
-                
-                <div class="sidequest-item">
-                    <img src="assets/img/btc-preview.jpg" alt="Beyond the Classroom" class="sidequest-img">
-                    <h4>Beyond the Classroom</h4>
-                    <p><strong>The Vision:</strong> Bridging the gap between academic theory and industry reality by documenting student success stories to inspire intentional career growth.</p>
-                    <a href="https://www.youtube.com/@btcwso" target="_blank" class="quest-link">EXPLORE THE CHANNEL →</a>
-                </div>
-
-                <div class="sidequest-item">
-                    <img src="assets/img/soundasabell-preview.jpg" alt="SoundAsABell Initiative" class="sidequest-img">
-                    <h4>The SoundAsABell Initiative</h4>
-                    <p><strong>The Mission:</strong> Advocating for mental health awareness in Nigeria. We work to dismantle stigma through education and open dialogue, a journey started as a UN Millennium Fellow.</p>
-                    <a href="https://www.linkedin.com/company/soundasabell-initiative/" target="_blank" class="quest-link">JOIN THE INITIATIVE →</a>
-                </div>
-            </div>
-        </div>
+  <header class="nav-mobile">
+    <img src="assets/img/Salim.jpg" alt="Salim Oyinlola">
+    <div class="nav-name"><a href="index.html">Salim Oyinlola</a></div>
+    <div class="nav-mobile-row">
+      <a href="mailto:salimoyinlola@gmail.com">Email</a>
+      <a href="https://github.com/salimcodes" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/salim-oyinlola/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://twitter.com/SalimOyinlola" target="_blank" rel="noreferrer">Twitter</a>
     </div>
+    <div class="nav-mobile-row pages">
+      <a href="index.html">Home</a>
+      <a href="news.html">News</a>
+      <a class="active" href="registry.html">Registry</a>
+      <a href="memoirs.html">Memoirs</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="pagewrap">
+      <h1 class="page-title">Registry</h1>
+      <p class="page-lede">Tracking active pursuits, intellectual consumption, and community impact.</p>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Reading List</h2>
+          <button type="button" class="btn" data-open="recommend-dialog">Recommend a book</button>
+        </div>
+        <div class="book-groups">
+          <div class="book-group">
+            <h3 class="subhead">In progress</h3>
+            <ul class="book-list">
+              <li><span class="book-title">How Life Imitates Chess</span><span class="book-author">Garry Kasparov</span></li>
+              <li><span class="book-title">Where Research Begins</span><span class="book-author">Thomas S. Mullaney and Christopher Rea</span></li>
+            </ul>
+          </div>
+          <div class="book-group">
+            <h3 class="subhead">Recently completed</h3>
+            <ul class="book-list">
+              <li><span class="book-title">I Think Therefore I Play</span><span class="book-author">Andrea Pirlo</span></li>
+            </ul>
+          </div>
+          <div class="book-group">
+            <h3 class="subhead">Queued</h3>
+            <ul class="book-list">
+              <li><span class="book-title">Outliers</span><span class="book-author">Malcolm Gladwell</span></li>
+              <li><span class="book-title">Atomic Habits</span><span class="book-author">James Clear</span></li>
+              <li><span class="book-title">Working Backwards</span><span class="book-author">Colin Bryar and Bill Carr</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Sidequests</h2>
+
+        <div class="pub-row">
+          <div class="pub-img"><a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer"><img src="assets/img/btc-preview.jpg" alt="Beyond the Classroom" loading="lazy"></a></div>
+          <div class="pub-body">
+            <div class="pub-title"><a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">Beyond the Classroom</a></div>
+            <div class="pub-venues"><span class="pub-venue">The vision</span></div>
+            <div class="pub-desc">Bridging the gap between academic theory and industry reality by documenting student success stories to inspire intentional career growth.</div>
+            <div class="pub-links"><a href="https://www.youtube.com/@btcwso" target="_blank" rel="noreferrer">explore the channel</a></div>
+          </div>
+        </div>
+
+        <div class="pub-row">
+          <div class="pub-img"><a href="https://www.linkedin.com/company/soundasabell-initiative/" target="_blank" rel="noreferrer"><img src="assets/img/soundasabell-preview.jpg" alt="SoundAsABell Initiative" loading="lazy"></a></div>
+          <div class="pub-body">
+            <div class="pub-title"><a href="https://www.linkedin.com/company/soundasabell-initiative/" target="_blank" rel="noreferrer">The SoundAsABell Initiative</a></div>
+            <div class="pub-venues"><span class="pub-venue">The mission</span></div>
+            <div class="pub-desc">Advocating for mental health awareness in Nigeria. We work to dismantle stigma through education and open dialogue, a journey started as a UN Millennium Fellow.</div>
+            <div class="pub-links"><a href="https://www.linkedin.com/company/soundasabell-initiative/" target="_blank" rel="noreferrer">join the initiative</a></div>
+          </div>
+        </div>
+      </section>
+
+<dialog id="recommend-dialog" class="modal" aria-labelledby="recommend-title">
+    <form class="modal-form" action="https://formsubmit.co/ajax/salimoyinlola@gmail.com" method="POST" data-ajax>
+        <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+        <p class="modal-kicker">The Registry · Reading List</p>
+        <h3 id="recommend-title">Recommend a Book</h3>
+        <p class="modal-lede">Got a book you think I should read? Tell me about it.</p>
+
+        <label class="field">
+            <span>Your email</span>
+            <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        </label>
+        <label class="field">
+            <span>Book title &amp; author</span>
+            <input type="text" name="book" placeholder="e.g. &quot;Outliers&quot; - Malcolm Gladwell" required maxlength="200">
+        </label>
+        <label class="field">
+            <span>A short note on the book</span>
+            <textarea name="note" rows="4" maxlength="500" placeholder="Why should I read it?" required></textarea>
+            <small class="field-count" aria-live="polite">0 / 500</small>
+        </label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="New book recommendation from salimcodes.github.io">
+        <input type="hidden" name="_template" value="table">
+
+        <div class="modal-actions">
+            <button type="submit" class="btn">Send recommendation</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+    </form>
+    <div class="modal-done" hidden>
+        <div class="done-mark" aria-hidden="true">✓</div>
+        <h3>Thank you!</h3>
+        <p>Your recommendation is in. I'll add it to the queue.</p>
+        <button type="button" class="btn" data-close>Close</button>
+    </div>
+</dialog>
+
+      <footer class="footer">
+        &copy; 2026 Salim Oyinlola. Design adapted from <a href="https://abdulhaim.github.io/" target="_blank" rel="noreferrer">Marwa Abdulhai</a>'s website.
+      </footer>
+    </div>
+  </main>
 </body>
 </html>
