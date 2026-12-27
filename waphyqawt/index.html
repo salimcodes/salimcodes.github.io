@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>London or Lagos?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A game for choosing between two graduate offers in two cities.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffcb2e'/><path d='M3 14 16 8l13 6-13 6z' fill='%231b1a2e'/><path d='M9 18v6q7 4 14 0v-6l-7 3z' fill='%231b1a2e'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="hud">
+  <div class="rank"><b id="rank"></b><span class="xpbar"><i id="xpfill"></i></span><span id="xp"></span></div>
+  <div class="tools">
+    <button id="blind" type="button" aria-pressed="false"></button>
+    <button id="sound" type="button" aria-pressed="true"></button>
+    <button id="reset" type="button">Start over</button>
+  </div>
+</header>
+
+<section class="scene" aria-label="A bridge with London at one end and Lagos at the other">
+  <h1>London or Lagos?</h1>
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky"><stop stop-color="#7f9bf2"/><stop offset=".5" stop-color="#f7c3c4"/><stop offset="1" stop-color="#ffb057"/></linearGradient>
+      <linearGradient id="sea"><stop stop-color="#3650b8"/><stop offset=".5" stop-color="#3b84a8"/><stop offset="1" stop-color="#0f8f8c"/></linearGradient>
+      <linearGradient id="stone"><stop stop-color="#f3e6cf"/><stop offset="1" stop-color="#c9ab8b"/></linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <circle cx="975" cy="190" r="92" fill="#ffdc7a" opacity=".5"/><circle cx="975" cy="190" r="66" fill="#fff0b3"/>
+    <g fill="#fff" opacity=".85" class="clouds">
+      <path d="M150 92q4-26 32-22 14-24 42-10 30-4 30 32z"/><path d="M1080 84q4-18 24-16 12-18 32-6 24 0 22 22z"/><path d="M470 118q4-16 20-14 12-14 28-4 18 0 18 18z" opacity=".7"/>
+    </g>
+    <g class="plane"><path d="M0 0h46q14 2 16 8-6 6-18 6H8L-4-8h8z" fill="#fff"/><path d="M22 8h16L20 28h-8z" fill="#d5dbf5"/><path d="M50 3h6l3 4h-9z" fill="#2a3fcf"/></g>
+    <!-- London, far -->
+    <g fill="#8090dc">
+      <path d="M0 330V236h40v-24h36v40h30v78zM206 330 232 120l24 210zM440 330v-74h34v-20h30v94z"/>
+      <path d="M118 330V232q4-52 24-66 20 14 24 66v98z"/>
+    </g>
+    <g fill="none" stroke="#5b6cc7" stroke-width="5"><circle cx="66" cy="222" r="56"/><path d="M66 222 36 332M66 222l30 110M10 222h112M66 166v112M27 183l78 78M105 183l-78 78" stroke-width="2.5"/></g>
+    <!-- Lagos, far -->
+    <g fill="#e98a5c">
+      <path d="M720 330v-62h36v-30h40v92zM930 330V190h44v140zM986 330V150l40-18v198zM1036 330v-96h46v96zM1092 330V174h42v156zM1142 330v-70h58v70z"/>
+    </g>
+    <g fill="#ffd98c" opacity=".8"><path d="M940 206h6v8h-6zM956 206h6v8h-6zM940 228h6v8h-6zM956 250h6v8h-6zM996 170h6v8h-6zM1010 194h6v8h-6zM996 218h6v8h-6zM1102 192h6v8h-6zM1116 214h6v8h-6zM1102 240h6v8h-6z"/></g>
+    <rect y="326" width="1200" height="94" fill="url(#sea)"/>
+    <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35" class="waves"><path d="M60 372h60M210 396h44M330 366h36M500 388h70M640 362h40M760 398h64M930 372h50M1090 392h60"/></g>
+    <!-- Tower Bridge -->
+    <path d="M0 214Q130 288 262 176M428 176Q510 262 566 286" fill="none" stroke="#5f8fe0" stroke-width="7"/>
+    <g stroke="#5f8fe0" stroke-width="2.5"><path d="M40 234v56M80 246v44M120 250v40M160 242v48M200 224v66M464 216v74M498 246v44M530 268v22"/></g>
+    <path d="M286 166h118v12H286zM286 188h118v8H286z" fill="#5f8fe0"/>
+    <g id="tw"><path d="M248 350V150h52v200z" fill="url(#stone)"/><path d="M242 150h64v-10h-64zM242 214h64v-7h-64z" fill="#fff4dd"/><path d="M250 140 274 92l24 48z" fill="#4b5c9e"/><path d="M274 92V74" stroke="#1b1a2e" stroke-width="3"/><path d="M244 140v-22l6-12 6 12v22zM292 140v-22l6-12 6 12v22z" fill="#c9ab8b"/><path d="M262 166h9v24h-9zM278 166h9v24h-9zM260 290v-38q14-18 28 0v38z" fill="#4b4468"/></g>
+    <use href="#tw" x="142"/>
+    <!-- Lekki-Ikoyi bridge -->
+    <g stroke="#fff" stroke-width="2.5" opacity=".95"><path d="M868 92 640 290M868 106 676 290M868 120 712 290M868 134 748 290M868 148 784 290M868 162 820 290M868 92l232 198M868 106l194 184M868 120l156 170M868 134l118 156M868 148l80 142M868 162l44 128"/></g>
+    <path d="M838 350 860 72h16l22 278h-20l-10-150-10 150z" fill="#f4f1ea"/><path d="M868 72h8l22 278h-20l-10-150z" fill="#cfc3b8"/>
+    <!-- deck -->
+    <path d="M0 288h1200v18H0z" fill="#2b2947"/><path d="M0 288h1200v4H0z" fill="#fff4dd"/>
+    <path d="M566 306h14v60h-14zM706 306h14v60h-14z" fill="#2b2947"/>
+    <!-- double decker -->
+    <g class="bus1"><rect width="84" height="52" y="-60" rx="7" fill="#d9263a"/><path d="M6-54h72v14H6zM6-32h50v14H6z" fill="#dfe8ff"/><path d="M62-32h16v24H62z" fill="#7a1220"/><circle cx="20" cy="-7" r="8" fill="#1b1a2e"/><circle cx="64" cy="-7" r="8" fill="#1b1a2e"/></g>
+    <!-- danfo -->
+    <g class="bus2"><path d="M0-8v-32q0-8 8-8h58q10 0 14 14l4 12v14z" fill="#ffcb2e"/><path d="M0-22h84v4H0zM0-14h84v4H0z" fill="#1b1a2e"/><path d="M8-42h16v14H8zM28-42h16v14H28zM48-42h16q6 6 8 14H48z" fill="#e6f4f4"/><circle cx="18" cy="-7" r="8" fill="#1b1a2e"/><circle cx="66" cy="-7" r="8" fill="#1b1a2e"/></g>
+    <!-- palms -->
+    <g fill="none" stroke-linecap="round"><path d="M1130 330q8-60-6-104M1010 330q-6-40 6-74" stroke="#6b3d2a" stroke-width="8"/><path d="M1124 226q-34-20-50 10M1124 226q-14-34-44-24M1124 226q8-36 40-28M1124 226q36-14 48 16M1016 256q-26-14-38 8M1016 256q-4-28-30-22M1016 256q14-26 34-14M1016 256q26-4 32 18" stroke="#0d6b52" stroke-width="9"/></g>
+    <!-- graduate -->
+    <g id="grad"><g class="bob">
+      <ellipse cx="0" cy="0" rx="24" ry="4" fill="#1b1a2e" opacity=".3"/>
+      <path class="leg l1" d="M-7-24V-3h-8" stroke="#1b1a2e" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="leg l2" d="M7-24V-3h8" stroke="#1b1a2e" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-14-62q14-8 28 0l9 42q-23 8-46 0z" fill="#5a2a82"/><path d="M0-65q8 0 14 3l9 42q-11 4-23 4z" fill="#43206a"/><path d="M-8-63 0-38l8-25" fill="none" stroke="#ffcb2e" stroke-width="5"/>
+      <path d="M14-54q14 8 14 24" stroke="#5a2a82" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-14-54q-14 8-14 22" stroke="#5a2a82" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <circle cx="28" cy="-27" r="5" fill="#7b4a2e"/><circle cx="-28" cy="-29" r="5" fill="#7b4a2e"/>
+      <rect x="18" y="-23" width="22" height="18" rx="3" fill="#e2452b"/><path d="M24-23v-4h10v4" stroke="#1b1a2e" stroke-width="2.5" fill="none"/>
+      <circle cx="0" cy="-79" r="16" fill="#7b4a2e"/><circle cx="-6" cy="-78" r="2.2" fill="#1b1a2e"/><circle cx="6" cy="-78" r="2.2" fill="#1b1a2e"/><path d="M-6-71q6 6 12 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M-15-86q15-8 30 0v-8h-30z" fill="#1b1a2e"/><path d="M-27-95 0-106l27 11L0-84z" fill="#2b2947"/><path d="M0-95l20 4v14" stroke="#ffcb2e" stroke-width="3" fill="none"/>
+    </g></g>
+  </svg>
+  <div class="ends"><span class="uk"><b>London</b> Bank of America</span><span id="lean" role="status"></span><span class="ng"><b>Lagos</b> McKinsey</span></div>
+</section>
+
+<nav id="stops" aria-label="Stops on the route"></nav>
+<main id="stage"></main>
+
+<section class="case">
+  <h2>Badges</h2>
+  <div id="badges"></div>
+</section>
+
+<footer>
+  <details>
+    <summary>Where the numbers come from</summary>
+    <p>Checked 27 December 2026. Both salaries, both living costs and every growth rate in the game are starter guesses, because neither firm publishes graduate pay for these roles. Replace them with your offer letters.</p>
+    <ul>
+      <li>UK settlement: 10 years by default from 27 January 2027, 5 if your sponsor pays you about £50,271 or more. <a href="https://freemovement.org.uk/statement-of-changes-hc-791-earned-settlement/">Free Movement</a>, <a href="https://chambers.com/articles/uk-immigration-rules-changes-hc-791-impact-on-uk-sponsors">Chambers</a>. Commentators still disagree on details of the earnings test, and more changes are planned, so check gov.uk.</li>
+      <li>Skilled Worker pay floor: £33,400 for new entrants, £41,700 generally, or the going rate for the job if higher. <a href="https://nhsemployers.org/articles/skilled-worker-route">NHS Employers</a>.</li>
+      <li>Nigerian income tax bands from January 2026, and rent relief of 20% of rent up to ₦500,000. <a href="https://taxsummaries.pwc.com/nigeria/individual">PwC</a>, <a href="https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2025/09/fa25-168.pdf.coredownload.inline.pdf">KPMG</a>.</li>
+      <li>Inner London room, bills usually included: £1,002 a month in Q3 2026. <a href="https://www.spareroom.co.uk/statistics/london-room-rents-q3-2026">SpareRoom</a>.</li>
+      <li>Lekki Phase 1 one-bed: about ₦4.5m a year in 2025. <a href="https://guardian.ng/?p=2757195">Guardian Nigeria</a>. Asking prices in 2026 run higher.</li>
+      <li>Exchange rate: December 2026 quotes ran from about ₦1,761 to ₦1,933 per pound. The game starts at ₦1,800.</li>
+      <li>UK tax uses the frozen £12,570 allowance, 20/40/45% bands and employee National Insurance. Pension contributions are left out on both sides.</li>
+    </ul>
+    <p>Notes on work culture, hours and career paths are general knowledge about banks and consultancies, not claims about your particular team. Ask people who work there.</p>
+  </details>
+  <p>Your answers stay in this browser. Nothing is sent anywhere.</p>
+</footer>
+
+<dialog id="ask"><h2>Start over?</h2><p>This clears your offers, answers and badges.</p><div class="row"><button id="resetYes" type="button" class="go">Clear everything</button><button id="resetNo" type="button">Keep playing</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="game.js"></script>
+</body>
+</html>
